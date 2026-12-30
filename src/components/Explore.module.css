@@ -93,3 +93,6 @@ li[data-on] > .body p { opacity: 1; translate: 0 0; transition: opacity .4s line
   .track.track.track.track .body { grid-template-rows: 1fr; visibility: visible; } .track.track.track.track .body p { min-height: 0; opacity: 1; translate: none; }
   .track.track.track.track :is(.nav, .sign) { display: none; }
 }
+
+/* the credit has to be read over the keyboard, the paper and the lamp */
+.track:not([data-mode='light']) .credit { padding: 6px 11px; background: rgb(0 0 0 / .74); color: var(--t89); }

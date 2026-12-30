@@ -29,3 +29,6 @@
 .intro { display: grid; gap: 14px; max-width: 62ch; color: var(--t80); }
 @media (max-width: 860px) { .hero { padding: 120px 24px 34px; min-height: 66svh; } .main { padding-inline: 24px; } .blockHead { grid-template-columns: 1fr; } }
 @media (max-aspect-ratio: 85/100) { .wide { display: none; } .tall { display: block; } .picture::after { background: linear-gradient(0deg, rgb(0 0 0 / .9), rgb(0 0 0 / .6) 45%, rgb(0 0 0 / .42) 78%, rgb(0 0 0 / .4)); } }
+
+/* in a low and narrow window the introduction reaches the bright part of the picture */
+@media (max-width: 1000px) and (min-aspect-ratio: 85/100) { .picture::after { background: linear-gradient(90deg, rgb(0 0 0 / .84), rgb(0 0 0 / .7) 62%, rgb(0 0 0 / .25)), linear-gradient(0deg, rgb(0 0 0 / .5), transparent 40%); } }

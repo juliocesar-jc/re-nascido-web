@@ -67,3 +67,6 @@
   .changes { padding-block: 100px 80px; } .faq { padding-block: 40px 110px; }
   .changes > div { position: static; }
 }
+
+/* the notice of the fan project has to be read over any part of the scene */
+.fan { text-wrap: balance; padding: 7px 12px; background: rgb(0 0 0 / .72); color: var(--t89); }
