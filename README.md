@@ -55,6 +55,8 @@ npm run check
 
 Quando sai uma versão nova do launcher, basta mudar `src/project.ts` e a página de novidades.
 
+Ao trocar uma imagem das páginas, dê a ela um nome novo: as versões reduzidas ficam guardadas por até um mês.
+
 ### Variáveis
 
 | Nome | Para quê |
