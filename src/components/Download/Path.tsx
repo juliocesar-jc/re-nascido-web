@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Capture } from '../parts'
 import s from './Path.module.css'
 
@@ -42,14 +42,19 @@ function Shot({ view, on, hand }: { view: Extract<View, { src: string }>; on: bo
  * is the one in the middle of the window. On a phone, and without JavaScript, every step has its own picture.
  */
 export function Path({ steps, caption, drawing }: { steps: Step[]; caption: string; drawing: string }) {
-  const list = useRef<HTMLOListElement>(null), [now, setNow] = useState(0)
+  const list = useRef<HTMLOListElement>(null), stage = useRef<HTMLDivElement>(null), held = useRef(false), [now, setNow] = useState(0)
   useEffect(() => {
     const all = [...list.current!.children]
     // asks every step, because a jump (a link, the End key) goes over some of them; a closed path goes back to the start
-    const o = new IntersectionObserver(() => setNow(list.current?.offsetParent ? Math.max(0, all.findLastIndex((li) => li.getBoundingClientRect().top < innerHeight / 2)) : 0), { rootMargin: '-50% 0px -50% 0px' })
+    const o = new IntersectionObserver(() => {
+      held.current = !!stage.current?.contains(document.activeElement)
+      setNow(list.current?.offsetParent ? Math.max(0, all.findLastIndex((li) => li.getBoundingClientRect().top < innerHeight / 2)) : 0)
+    }, { rootMargin: '-50% 0px -50% 0px' })
     all.forEach((li) => o.observe(li))
     return () => o.disconnect()
   }, [])
+  // the keyboard may be on the picture that goes away: it stays on the stage
+  useLayoutEffect(() => { if (held.current) stage.current?.querySelector<HTMLElement>(':scope > [data-on] button')?.focus({ preventScroll: true }) }, [now])
   const seen = steps[now].view, lastPicture = steps.findLastIndex(({ view }) => 'src' in view)
   // steps on the same screen share one picture, so the camera slides from row to row
   const pictures = [...new Map(steps.flatMap(({ view }) => 'src' in view ? [[view.src, view] as const] : []))].map(([src, v]) => 'src' in seen && seen.src === src ? seen : v)
@@ -69,7 +74,7 @@ export function Path({ steps, caption, drawing }: { steps: Step[]; caption: stri
         ))}
       </ol>
       <figure className={s.shared}>
-        <div className={s.stage}>
+        <div ref={stage} className={s.stage}>
           {pictures.map((v) => <div key={v.src} className={s.layer} data-on={v === seen || undefined} inert={v !== seen}><Shot view={v} on={v === seen} /></div>)}
           {steps.map(({ id, view }, i) => 'drawing' in view && <div key={id} className={s.layer} data-on={i === now || undefined} inert={i !== now}><div className={s.drawing} data-on={i === now || undefined}>{view.drawing}</div></div>)}
         </div>

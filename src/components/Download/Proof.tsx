@@ -1,12 +1,13 @@
 'use client'
 
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import s from './Proof.module.css'
 
 /** Copies `text` and says so in its own place. */
 function Copy({ text, children }: { text: string; children: ReactNode }) {
   const t = useTranslations('page-guide.proof'), [said, setSaid] = useState<'copied' | 'failed' | null>(null), timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
   const copy = async () => {
     let answer: 'copied' | 'failed' = 'copied'
     try { await navigator.clipboard.writeText(text) } catch { answer = 'failed' }

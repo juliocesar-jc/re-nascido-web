@@ -33,7 +33,7 @@
 .speak { padding-top: calc(20 * var(--u)); border-top: 1px solid var(--line-thin); }
 .speak > p { color: var(--t89); }
 .speak > [role='group'] { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 0; border-top: 1px solid var(--line-thin); }
-.speak button { justify-content: center; padding: 0 6px; }
+.speak [role='group'] > button { justify-content: center; padding: 0 6px; }
 .speak .still { margin-top: 22px; }
 html[data-motion='paused'] .view :is(.plane, i) { transition: none; }
 

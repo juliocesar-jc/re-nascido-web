@@ -1,8 +1,9 @@
 .get { margin-top: calc(10 * var(--u)); }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(30 * var(--u)) calc(46 * var(--u)); }
 .contents { min-width: 0; }
-/* titles stop below the bar and the row of the index */
+/* titles, and what the keyboard gets to, stop below the bar and the row of the index */
 .contents :is(h2, h3)[id] { scroll-margin-top: 126px; }
+@media (max-width: 1179px) { .contents :is(a, button, input, summary) { scroll-margin-top: 120px; } }
 @media (min-width: 1180px) { .layout { grid-template-columns: calc(158 * var(--u)) minmax(0, 1fr); } .contents :is(h2, h3)[id] { scroll-margin-top: calc(52px + 7svh); } }
 
 .part { padding-top: calc(74 * var(--u)); }

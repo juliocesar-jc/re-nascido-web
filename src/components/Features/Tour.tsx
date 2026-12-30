@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Capture } from '../parts'
 import { useShort } from '../Screen'
 import s from './Tour.module.css'
@@ -37,7 +37,7 @@ const Look = createContext(() => {})
  * is about: every element with data-screen (and data-area) says which screen, and where in it. The mouse or the focus on a part also calls it.
  */
 export function Tour({ shots, children }: { shots: Shot[]; children: ReactNode }) {
-  const root = useRef<HTMLDivElement>(null), [now, setNow] = useState({ screen: shots[0].id, area: '' })
+  const root = useRef<HTMLDivElement>(null), big = useRef<HTMLDivElement>(null), held = useRef(false), [now, setNow] = useState({ screen: shots[0].id, area: '' })
   const look = useCallback((to?: HTMLElement) => {
     // the last scroll of a page that is closing may still ask, and a picture seen whole stays until it is closed
     if (!root.current || root.current.querySelector('dialog[open]')) return
@@ -45,6 +45,7 @@ export function Tour({ shots, children }: { shots: Shot[]; children: ReactNode }
     const e = to ?? steps.findLast((x) => x.getBoundingClientRect().top < innerHeight * .5) ?? steps[0]
     steps.forEach((x) => x.toggleAttribute('data-on', x === e))
     const { screen = '', area = '' } = e.dataset
+    held.current = !!big.current?.contains(document.activeElement)
     setNow((n) => n.screen === screen && n.area === area ? n : { screen, area })
   }, [])
   useEffect(() => {
@@ -54,11 +55,13 @@ export function Tour({ shots, children }: { shots: Shot[]; children: ReactNode }
     look(); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); e.addEventListener('pointerover', enter); e.addEventListener('focusin', over)
     return () => { cancelAnimationFrame(id); removeEventListener('scroll', f); removeEventListener('resize', f); e.removeEventListener('pointerover', enter); e.removeEventListener('focusin', over) }
   }, [look])
+  // the keyboard may be on the picture that goes away: it stays on the picture
+  useLayoutEffect(() => { if (held.current) big.current?.querySelector<HTMLElement>('[data-on] > button')?.focus({ preventScroll: true }) }, [now.screen])
   const area = now.area ? now.area.split(' ').map(Number) as Area : undefined
   return (
     <div className={s.tour} ref={root}>
       <div><Look value={look}>{children}</Look></div>
-      <div className={`${s.view} ${s.big}`}>{shots.map((x) => <Plane key={x.id} shot={x} area={x.id === now.screen ? area : undefined} on={x.id === now.screen} />)}</div>
+      <div ref={big} className={`${s.view} ${s.big}`}>{shots.map((x) => <Plane key={x.id} shot={x} area={x.id === now.screen ? area : undefined} on={x.id === now.screen} />)}</div>
     </div>
   )
 }

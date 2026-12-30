@@ -21,6 +21,8 @@
 .rail [aria-pressed='true']::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -1px; height: 2px; background: #fff; }
 .rail [aria-pressed='true'] span { color: var(--t80); }
 .rail button:focus-visible { outline-offset: -4px; }
+/* the keyboard stops below the tabs */
+.rail ~ * :is(a, button) { scroll-margin-top: 126px; }
 
 /* ---------- a version ---------- */
 .version > header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: calc(28 * var(--u)); align-items: end; padding-top: calc(64 * var(--u)); }

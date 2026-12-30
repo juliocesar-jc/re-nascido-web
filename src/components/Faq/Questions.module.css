@@ -103,7 +103,7 @@
   .side nav small { display: none; }
   .sheet, .sheet:nth-child(n) { margin-inline: -16px; }
   .sheet { padding: 28px 16px 20px; }
-  .sheet h2, .sheet details { scroll-margin-top: 118px; }
+  .sheet h2, .sheet details, .sheet :is(summary, a, button) { scroll-margin-top: 118px; }
   .sheet details { --out: 10px; }
   .sheet summary { min-height: 58px; gap: 18px; }
 }

@@ -102,7 +102,7 @@ button.see:hover::after { translate: 0 4px; }
   .part h4 { line-height: 1.4; padding-top: 2px; }
 }
 @media (max-width: 999px) {
-  .moments { margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; user-select: none; }
+  .moments { margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; user-select: none; }
   .moments::-webkit-scrollbar { display: none; }
   /* a plus that lies down when the row is open */
   .list h3 button::before, .list h3 button::after { content: ''; position: absolute; right: 16px; top: calc(50% - .7px); width: 13px; height: 1.4px; background: currentColor; transition: rotate .35s var(--ease); }
