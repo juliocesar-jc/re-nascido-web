@@ -1,0 +1,36 @@
+.canvas { position: fixed; z-index: 0; inset: 0; width: 100vw; height: 100lvh; max-width: none; background: #050607; }
+.canvas[data-mode='light'] { display: none; }
+.page { position: relative; z-index: 1; }
+
+.track { position: relative; height: calc(var(--screens) * 100svh); }
+/* tracks lie over each other where they are joined: the track itself never takes a click or a swipe, only what is in turn inside of it */
+.track:not([data-mode='light']) { pointer-events: none; }
+/* joined to the track above: the two share one window of scroll, where the camera goes from one set to the other */
+.track[data-from]:not([data-mode='light']) { margin-top: -100svh; }
+.track:is([data-phase='in'], [data-phase='out']):not([data-mode='light']) .pinned > :not(.still) { opacity: 0 !important; pointer-events: none !important; }
+.track:is([data-phase='in'], [data-phase='out']):not([data-mode='light']) .pinned > :not(.still) * { pointer-events: none !important; }
+/* over the dark edge of the next section (home/Curtain): the picture sinks into it, the texts and the download button do not */
+.pinned { position: sticky; z-index: 3; top: 0; height: 100svh; min-height: 560px; overflow: hidden; pointer-events: none; }
+:where(.pinned > :not(.still)) { pointer-events: auto; }
+.still { position: absolute; z-index: -1; inset: 0; background: #050607 var(--still) 50% 50% / cover; transition: opacity .9s linear, visibility 0s .9s; }
+.track[data-mode='3d'] .still { opacity: 0; visibility: hidden; }
+@media (max-aspect-ratio: 85/100), (max-width: 760px) { .track .still { background-image: var(--still-tall); } }
+/* the 3D opens from the dark: while it loads there is nothing to show, and nothing to download */
+@media (scripting: enabled) { .track:not([data-mode='light']) .still { background: none; } }
+
+/* light version: the still stays behind while the contents scroll as normal sections */
+.track[data-mode='light'] { height: auto; background: #000; }
+.track[data-mode='light'] .pinned { position: relative; z-index: auto; height: auto; min-height: 0; overflow: clip; }
+.track[data-mode='light'] .still { position: sticky; z-index: 0; top: 0; height: 100svh; min-height: 560px; margin-bottom: calc(-1 * max(100svh, 560px)); mask: linear-gradient(#000 60%, transparent); }
+.track[data-mode='light'] .pinned > :not(.still) { position: relative; z-index: 3; }
+/* the still stands behind while the texts go up over it: a shade goes up with them. The gate has its own (Finale.module.css) */
+.track[data-mode='light']:not([data-stage='gate']) .pinned::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .62), rgb(0 0 0 / .42) 42%, transparent 66%); }
+@media (max-aspect-ratio: 85/100), (max-width: 760px) { .track[data-mode='light']:not([data-stage='gate']) .pinned::before { background: linear-gradient(transparent var(--clear, 34svh), rgb(0 0 0 / .68) calc(var(--clear, 34svh) + 26svh)); } }
+@media (scripting: none) {
+  .canvas { display: none; }
+  .track[data-from] { margin-top: 0 !important; }
+  .track, .pinned { height: auto; min-height: 0; } .pinned { position: relative; }
+  .still { height: 100svh; }
+  /* past the title screen the words come below the picture, not over it */
+  .track:is([data-stage='terminal'], [data-stage='gate']) .still { position: relative; height: 58svh; mask: linear-gradient(#000 60%, transparent); }
+}

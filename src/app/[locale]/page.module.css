@@ -1,0 +1,69 @@
+
+/* ---------- title screen ---------- */
+.rail { position: absolute; left: calc(var(--margin) - 12 * var(--u)); top: calc(10 * var(--u)); width: calc(46 * var(--u)); height: calc(100% - 40 * var(--u)); background: #e8ecee; mask: url(/ink/rail.webp) 50% 0 / 100% 100% no-repeat; animation: flicker 4.8s ease-in-out infinite alternate; }
+@keyframes flicker { from { opacity: .82; } to { opacity: .95; } }
+.title { padding: calc(62 * var(--u)) 0 0 calc(var(--margin) + 83 * var(--u)); }
+.title h1 { max-width: calc(500 * var(--u)); }
+.dashes { width: calc(423 * var(--u)); height: calc(22 * var(--u)); margin-left: calc(-57 * var(--u)); background: #e8ecee; mask: url(/ink/dashes.webp) 0 0 / 100% 100% no-repeat; }
+.logo { width: calc(400 * var(--u)); height: auto; margin: calc(6 * var(--u)) 0 0 calc(-4 * var(--u)); }
+.title h1 { margin-top: calc(18 * var(--u)); font: 400 calc(28 * var(--u))/1.15 var(--title); letter-spacing: -.01em; color: var(--t97); }
+.lead { margin: calc(12 * var(--u)) 0 calc(20 * var(--u)); max-width: calc(440 * var(--u)); color: var(--t80); font-size: max(17px, calc(17.6 * var(--u))); line-height: 1.42; }
+.title > ul { margin-top: calc(14 * var(--u)); }
+/* a dark base, so that the line does not look like dirt over the windows */
+.ecg { background: rgb(0 0 0 / .5); }
+.corner { position: absolute; right: calc(var(--margin) - 0 * var(--u)); top: calc(22 * var(--u)); display: grid; justify-items: end; gap: calc(18 * var(--u)); }
+.fan { position: absolute; right: var(--margin); bottom: calc(20 * var(--u)); width: calc(400 * var(--u)); text-align: right; color: var(--t78); font-size: 15px; line-height: 1.4; text-shadow: 0 0 10px #000, 0 0 3px #000; }
+
+@media (max-aspect-ratio: 85/100), (max-width: 760px) {
+  .rail { left: 2px; width: 30px; opacity: .5; }
+  .corner { right: 12px; top: 8px; }
+  .ecg { display: none !important; }
+  .title { position: absolute; inset: auto 24px 84px; padding: 0; }
+  .dashes { display: none; }
+  .logo { width: min(100%, 420px); margin-left: -2px; }
+  .title h1 { max-width: none; font-size: clamp(24px, 7.2vw, 38px); margin-top: 14px; }
+  .lead { max-width: 44ch; margin: 10px 0 18px; }
+  .title > a { width: 100%; }
+  .title > ul { display: none; }
+  .fan { left: 24px; right: 24px; bottom: 16px; width: auto; text-align: left; font-size: 14px; }
+}
+/* short windows: the menu gives way before the button does */
+@media (max-height: 640px) and (min-width: 761px) { .title > ul li:nth-child(n+4) { display: none; } }
+@media (max-height: 580px) and (min-width: 761px) { .title > ul li:nth-child(n+3) { display: none; } }
+/* a narrow and short window, like a computer at 200% zoom: from the top, so that the button is in it */
+@media (max-width: 760px) and (max-height: 559px) { .title { inset: 56px 24px auto; } .logo { width: min(100%, 290px); } }
+/* a phone on its side: the name, the sentence and the button in one window */
+@media (max-height: 480px) and (min-width: 761px) { .title { padding-top: 26px; } .title .dashes { display: none; } .title .logo { width: 290px; margin-top: 0; } .title h1 { margin-top: 12px; font-size: 25px; } .title .lead { margin: 8px 0 14px; } }
+
+/* ---------- sections ---------- */
+/* a title that somebody links to lands below the fixed bar */
+.big { scroll-margin-top: 96px; font: 400 clamp(32px, min(48 * var(--u), 11.6vw), 72px)/1.08 var(--title); letter-spacing: -.022em; color: var(--t97); }
+
+.trailer { padding: calc(150 * var(--u)) 0 calc(60 * var(--u)); scroll-margin-top: -60px; }
+.trailer > div:first-child, .trailer > :global(.caption) { padding-inline: var(--margin); }
+.trailer > div:first-child { margin-bottom: calc(36 * var(--u)); }
+.policy { color: var(--t89); border-bottom: 1px solid #6b6b6b; }
+
+.changes { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: calc(80 * var(--u)); padding: calc(170 * var(--u)) var(--margin) calc(150 * var(--u)); }
+.changes > div { display: grid; gap: 22px; align-content: start; justify-items: start; position: sticky; top: 120px; align-self: start; }
+.changes li { padding: calc(24 * var(--u)) 0; border-top: 1px solid var(--line); color: var(--t89); }
+.changes li:last-child { border-bottom: 1px solid var(--line); }
+
+.faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: calc(80 * var(--u)); padding: calc(60 * var(--u)) var(--margin) calc(170 * var(--u)); }
+.faq > div:last-child { display: grid; justify-items: start; }
+.faq details { width: 100%; }
+.faq details:first-child { border-top: 1px solid var(--line-thin); }
+.faq summary { list-style: none; cursor: pointer; font-size: max(17.5px, calc(18 * var(--u))); padding-block: 14px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-left: 16px; border: solid #a3a3a3; border-width: 0 1.4px 1.4px 0; rotate: 45deg; transition: rotate .3s var(--ease); }
+.faq details[open] summary { color: #fff; }
+.faq details[open] summary::after { rotate: 225deg; }
+.faq details p { padding: 14px calc(20 * var(--u)) 28px; max-width: 62ch; }
+.faq > div > a { margin-top: 30px; }
+
+@media (max-width: 860px) {
+  .trailer { padding-top: 96px; } .trailer > div:first-child, .trailer > :global(.caption) { padding-inline: 24px; }
+  .changes, .faq { grid-template-columns: 1fr; gap: 30px; padding-inline: 24px; }
+  .changes { padding-block: 100px 80px; } .faq { padding-block: 40px 110px; }
+  .changes > div { position: static; }
+}

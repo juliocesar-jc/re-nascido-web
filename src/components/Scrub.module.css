@@ -1,0 +1,5 @@
+.track { position: relative; height: calc(var(--screens) * 100svh); }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.track[data-flat] { height: auto; }
+.track[data-flat] .stage { position: relative; height: auto; overflow: visible; }
+@media (scripting: none) { .track { height: auto; } .stage { position: relative; height: auto; overflow: visible; } }

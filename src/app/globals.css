@@ -1,0 +1,83 @@
+/* Visual language of the RE:NASCIDO launcher, on a 1280x720 grid: 1u = one launcher pixel. */
+:root {
+  --u: clamp(1px, min(100vw / 1280, 100svh / 720), 1.5px);
+  --margin: max(20px, calc(50vw - 569 * var(--u)));
+  --bg: #000;
+  --t100: #fff;
+  --t97: #f7f7f7;
+  --t89: #e3e3e3;
+  --t80: #ccc;
+  --t78: #c7c7c7;
+  --t70: #b3b3b3;
+  --t63: #a1a1a1;
+  --t57: #919191;
+  --line: #3b3b3b;
+  --line-thin: #252525;
+  --key: #abb3bc;
+  --red: #c6002b;
+  --ease: cubic-bezier(.215, .61, .355, 1);
+  --title: var(--f-cutive), 'Courier New', monospace;
+  --ui: var(--f-saira), 'Arial Narrow', sans-serif;
+  --body: var(--f-hind), Arial, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; scrollbar-color: #4a4a4a #000; }
+body { background: var(--bg); color: var(--t78); font: 400 max(17px, calc(17.5 * var(--u)))/1.5 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, canvas, svg { display: block; max-width: 100%; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+p { text-wrap: pretty; }
+b { font-weight: 500; color: var(--t97); }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* what the keyboard walks to never stops under the fixed bar */
+a, button, input, summary, [tabindex='0'] { scroll-margin-block: 72px 24px; }
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+::selection { background: #fff; color: #000; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 100; top: 12px; left: 12px; padding: 10px 16px; background: #fff; color: #000; translate: 0 -80px; }
+.skip:focus { translate: 0 0; }
+
+/* ---------- pieces of the launcher ---------- */
+.h2 { font: 400 clamp(26px, calc(34 * var(--u)), 48px)/1.12 var(--title); color: var(--t97); letter-spacing: -.01em; }
+.link { position: relative; display: inline-flex; align-items: center; gap: .55em; color: var(--t97); border-bottom: 1px solid #6b6b6b; padding-bottom: 3px; transition: border-color .2s; }
+.link::after { content: ''; width: .42em; height: .42em; border: solid currentColor; border-width: 1.4px 1.4px 0 0; rotate: 45deg; transition: translate .2s var(--ease); }
+/* a finger needs more height than the letters have */
+.link::before { content: ''; position: absolute; inset: -9px 0; }
+.link:hover { border-color: #fff; }
+.link:hover::after { translate: 4px 0; }
+.caption { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--t63); }
+
+.red { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; min-width: min(100%, calc(300 * var(--u))); padding: 0 28px; background: var(--red); color: #fff; font: 400 max(18px, calc(18 * var(--u)))/1 var(--ui); letter-spacing: .02em; transition: background .2s; position: relative; overflow: hidden; }
+.red::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 120% at 50% 130%, rgb(255 255 255 / .4), transparent 70%); opacity: 0; transition: opacity .25s; }
+.red:hover::after, .red:focus-visible::after { opacity: 1; }
+.red[aria-disabled='true'] { background: #2a2a2c; color: var(--t70); cursor: default; }
+
+kbd { display: inline-grid; place-items: center; height: 20px; min-width: 19px; padding: 0 5px; background: var(--key); color: #0d0d0d; font: 400 14.5px/1 var(--ui); }
+
+.group-title { height: calc(26.7 * var(--u)); min-height: 27px; width: min(100%, calc(271.4 * var(--u))); padding-left: 8px; display: flex; align-items: center; color: #9a9a9a; font: 400 max(16px, calc(16.4 * var(--u)))/1 var(--ui); background: linear-gradient(#2b2b2d 1px, transparent 1px), linear-gradient(#121216, #1a1b1f 50%, #232426); clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 100%, 0 100%); }
+
+.row { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: max(46px, calc(45.33 * var(--u))); padding: 0 calc(20 * var(--u)); border-bottom: 1px solid var(--line-thin); color: #bfbfbf; font: 500 max(16.5px, calc(16.3 * var(--u)))/1.21 var(--body); text-align: left; transition: color .15s; }
+button.row:hover { color: #fff; }
+.row[aria-current='true'], .row[aria-selected='true'], .row:is(summary):hover, .row[data-on] {
+  --v: rgb(255 255 255 / .28) 1px, rgb(255 255 255 / .17) 2px, rgb(255 255 255 / .09) 4px, rgb(255 255 255 / .05) 8px, transparent 18px;
+  color: #fff; overflow: hidden; outline: 1.3px solid rgb(255 255 255 / .42); outline-offset: -1.3px;
+  background: linear-gradient(to bottom, var(--v)), linear-gradient(to top, var(--v)), linear-gradient(to right, var(--v)), linear-gradient(to left, var(--v)), rgb(255 255 255 / .045);
+}
+.row[aria-selected='true']::after { content: ''; position: absolute; left: 0; bottom: -24px; width: 640px; height: 48px; pointer-events: none; background: radial-gradient(closest-side, #fff, rgb(255 255 255 / .56) 25%, rgb(255 255 255 / .25) 50%, rgb(255 255 255 / .06) 75%, transparent); opacity: .35; animation: shine 5s linear infinite; }
+/* the frame of a chosen row is decoration: the keyboard focus has its own ring */
+.row:focus-visible, .row[aria-selected='true']:focus-visible { overflow: visible; outline: 2px solid #fff; outline-offset: 3px; }
+@keyframes shine { 0% { translate: -40% 0; opacity: 0; } 25% { opacity: .35; } 50% { translate: 0 0; opacity: .7; } 75% { opacity: .35; } to { translate: 40% 0; opacity: 0; } }
+
+/* everything endless stops when the visitor asks for it */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+html[data-motion='paused'] *, html[data-motion='paused'] *::before, html[data-motion='paused'] *::after { animation: none !important; }
+
+/* a list under the mouse while it is dragged (src/drag.ts) */
+[data-dragging] { cursor: grabbing; user-select: none; }
+[data-dragging] * { cursor: grabbing !important; }

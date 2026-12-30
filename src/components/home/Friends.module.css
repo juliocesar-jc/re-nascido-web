@@ -1,0 +1,78 @@
+.scene { background: #000; }
+.scene > div { display: grid; grid-template-columns: minmax(0, 1fr); }
+.head { position: absolute; z-index: 3; left: var(--margin); right: var(--margin); top: calc(78 * var(--u)); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 14px calc(50 * var(--u)); align-items: end; transition: opacity .6s linear, translate .8s var(--ease); }
+.head h2 { font: 400 clamp(32px, calc(46 * var(--u)), 70px)/1.06 var(--title); letter-spacing: -.02em; color: var(--t100); }
+.head p { max-width: 48ch; color: var(--t80); }
+
+/* the two monitors: the one in turn comes forward, the other steps back into the dark */
+.table { position: absolute; inset: 0; }
+.pc { position: absolute; top: 29.5%; width: min(56%, 88svh); transition: scale 1.1s var(--ease), translate 1.1s var(--ease), opacity .8s linear, filter .8s linear; will-change: scale, translate; }
+.pc[data-side='a'] { left: var(--margin); transform-origin: 0 60%; }
+.pc[data-side='b'] { right: var(--margin); transform-origin: 100% 60%; }
+.glass { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #040506; outline: 1px solid #45494c; box-shadow: 0 0 0 9px #0b0c0d, 0 0 0 10px #34383a; }
+.glass img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s linear, scale 1.4s var(--ease); }
+.pc figcaption { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--t70); font: 400 max(15.5px, calc(16 * var(--u)))/1 var(--ui); }
+.pc figcaption::before { content: ''; width: 5px; height: 5px; background: currentColor; }
+.scene:is([data-step='0'], [data-step='1']) img[data-steps~='1'], .scene[data-step='2'] img[data-steps~='2'], .scene[data-step='3'] img[data-steps~='3'], .scene[data-step='4'] img[data-steps~='4'] { opacity: 1; }
+.scene:is([data-step='0'], [data-step='1'], [data-step='3']) .pc[data-side='a'], .scene[data-step='2'] .pc[data-side='b'] { scale: .62; opacity: .34; filter: brightness(.7); }
+.scene:is([data-step='0'], [data-step='1'], [data-step='3']) .pc[data-side='b'], .scene[data-step='2'] .pc[data-side='a'] { z-index: 2; }
+/* the row that matters: the chosen server, the request */
+.scene[data-step='2'] .pc[data-side='a'] img[data-steps~='2'], .scene[data-step='3'] .pc[data-side='b'] img[data-steps~='3'] { scale: 1.34; transform-origin: 6% 16%; }
+
+/* the request that travels from one PC to the other */
+.wire { position: absolute; z-index: 1; left: 0; right: 0; top: 52%; width: 100%; height: 2px; overflow: visible; }
+.wire path { fill: none; stroke: #2c3033; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.wire path + path { stroke: #7fc98a; stroke-dasharray: .22 1.3; stroke-dashoffset: .22; opacity: 0; }
+.scene[data-step='3'] .wire path + path { opacity: 1; stroke-dashoffset: -1.1; transition: stroke-dashoffset 1.2s var(--ease), opacity .2s; }
+
+/* both screens become the same match */
+.match { position: absolute; z-index: 3; inset: 0; clip-path: inset(25% 22% 25% 22%); opacity: 0; transition: clip-path 1.25s cubic-bezier(.65, 0, .2, 1), opacity .4s linear; }
+.match img { object-fit: cover; scale: 1.12; transition: scale 2.4s var(--ease); }
+/* the last layer covers the ammunition of the game, that is where the link stands */
+.match::after { content: ''; position: absolute; inset: 0; background: radial-gradient(44% 40% at 88% 100%, rgb(0 0 0 / .93) 46%, transparent), linear-gradient(90deg, rgb(0 0 0 / .86), rgb(0 0 0 / .3) 46%, transparent 70%), linear-gradient(0deg, #000, transparent 26%, transparent 74%, #000); }
+.scene[data-step='4'] .match { clip-path: inset(0); opacity: 1; }
+.scene[data-step='4'] .match img { scale: 1; }
+.scene[data-step='4'] .head { opacity: 0; translate: 0 -20px; }
+
+.steps { position: absolute; z-index: 4; left: var(--margin); bottom: calc(46 * var(--u)); width: min(calc(520 * var(--u)), 46vw); }
+.steps li { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(18 * var(--u)) calc(22 * var(--u)) calc(20 * var(--u)) 0; opacity: 0; translate: 0 22px; transition: opacity .35s linear, translate .7s var(--ease); }
+.steps h3 { font: 400 clamp(22px, calc(27 * var(--u)), 40px)/1.15 var(--title); color: var(--t100); }
+.steps p { margin-top: 8px; color: var(--t89); text-shadow: 0 0 12px #000; }
+.scene:is([data-step='0'], [data-step='1']) [data-n='1'], .scene[data-step='2'] [data-n='2'], .scene[data-step='3'] [data-n='3'], .scene[data-step='4'] [data-n='4'] { opacity: 1; translate: none; transition-delay: .25s; }
+.table::after { content: ''; position: absolute; z-index: 2; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgb(0 0 0 / .92) 62%); pointer-events: none; }
+.foot { position: absolute; z-index: 5; right: var(--margin); bottom: calc(46 * var(--u)); display: grid; justify-items: end; gap: 12px; max-width: 40vw; text-align: right; }
+.foot :global(.caption) { margin: 0; }
+
+@media (max-width: 860px), (max-aspect-ratio: 85/100) {
+  .head { left: 24px; right: 24px; top: 74px; grid-template-columns: 1fr; }
+  .head h2 { font-size: clamp(26px, 7.6vw, 36px); } .head p { font-size: 16px; line-height: 1.4; }
+  .pc { top: 35.5%; width: calc(100vw - 48px); }
+  .pc[data-side='a'] { left: 24px; } .pc[data-side='b'] { right: 24px; }
+  .scene:is([data-step='0'], [data-step='1'], [data-step='3']) .pc[data-side='a'], .scene[data-step='2'] .pc[data-side='b'] { opacity: 0; scale: .8; }
+  .scene .pc[data-side] img[data-steps] { scale: 1.7; transform-origin: 6% 12%; }
+  .pc figcaption { margin-top: 18px; } .match img { object-position: 19% 50%; }
+  .match::after { background: linear-gradient(0deg, #000 14%, rgb(0 0 0 / .5) 46%, transparent 70%, rgb(0 0 0 / .6)); }
+  .steps { left: 24px; right: 24px; width: auto; bottom: 118px; } .steps li { padding-right: 0; }
+  .foot { left: 24px; right: 24px; bottom: 18px; justify-items: start; max-width: none; text-align: left; gap: 8px; }
+  .table::after { height: 58%; }
+}
+/* small phones: smaller screens, so that the words do not stand on them */
+@media (max-width: 860px) and (max-height: 700px) {
+  .head { gap: 8px; } .pc { top: 34%; width: min(calc(100vw - 48px), 42svh); } .pc figcaption { display: none; }
+  .steps h3 { font-size: 22px; } .steps p { margin-top: 5px; font-size: 16px; line-height: 1.4; }
+}
+/* without JavaScript, or in a very short window: a plain list of steps with the two PCs above, side by side */
+.scene[data-flat] > div > *, .scene[data-flat] .steps li { position: static; opacity: 1; translate: none; max-width: none; }
+.scene[data-flat] .head { opacity: 1; translate: none; }
+.scene[data-flat] > div { padding: 80px max(24px, var(--margin)); gap: 30px; }
+.scene[data-flat] .steps { width: auto; display: grid; gap: 14px; }
+.scene[data-flat] .table { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding: 0 10px; }
+.scene[data-flat] .table::after, .scene[data-flat] :is(.match, .wire) { display: none; }
+.scene[data-flat] .pc[data-side] { position: static; width: auto; scale: 1; opacity: 1; filter: none; }
+.scene[data-flat] .pc[data-side] img[data-steps] { scale: 1; opacity: 0; }
+.scene[data-flat] .pc[data-side] img[data-steps~='3'] { opacity: 1; }
+@media (scripting: none) {
+  .scene > div { padding: 80px var(--margin); gap: 30px; }
+  .head, .steps, .steps li, .foot { position: static; width: auto; max-width: none; opacity: 1; translate: none; }
+  .table { display: none; }
+}

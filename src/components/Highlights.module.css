@@ -1,0 +1,61 @@
+.section { position: relative; background: #000; padding: calc(120 * var(--u)) 0 calc(110 * var(--u)); overflow: hidden; }
+.title { padding: 0 var(--margin); font: 400 clamp(32px, min(48 * var(--u), 11.6vw), 72px)/1.08 var(--title); letter-spacing: -.022em; color: var(--t97); }
+.carousel { margin-top: calc(38 * var(--u)); }
+
+.strip { --w: min(calc(100vw - 2 * var(--margin)), calc(67svh * 16 / 9)); position: relative; display: flex; gap: calc(18 * var(--u)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--margin); scroll-padding: 0 var(--margin); cursor: grab; user-select: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip[data-free] { scroll-snap-type: none; }
+.strip[data-drag] { cursor: grabbing; }
+.strip:focus-visible { outline: none; }
+.strip:focus-visible li[data-on]::after { box-shadow: inset 0 0 0 2px #fff; }
+
+.strip li { position: relative; flex: none; width: var(--w); aspect-ratio: 16 / 9; scroll-snap-align: start; overflow: hidden; background: #050607; isolation: isolate; }
+.strip :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s linear, filter .8s linear; pointer-events: none; }
+.strip video { opacity: 0; }
+.strip video[data-ready] { opacity: 1; }
+/* out of its turn a panel is in the dark, like the rooms around the one you are in */
+.strip li:not([data-on]) :is(img, video) { filter: brightness(.34) saturate(.25); }
+.strip li::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / .94) 3%, rgb(0 0 0 / .8) 24%, rgb(0 0 0 / .3) 44%, transparent 60%); }
+.strip li::after { content: ''; position: absolute; z-index: 3; inset: 0; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); pointer-events: none; transition: box-shadow .3s; }
+.strip p { position: absolute; z-index: 2; left: calc(34 * var(--u)); right: calc(34 * var(--u)); bottom: calc(28 * var(--u)); max-width: 21em; color: var(--t97); font: 400 clamp(21px, calc(29 * var(--u)), 43px)/1.18 var(--title); letter-spacing: -.012em; text-wrap: balance; transition: opacity .5s linear .15s, translate .9s var(--ease) .1s; }
+.strip li:not([data-on]) p { opacity: .0; translate: 0 14px; transition-delay: 0s; }
+
+.controls { display: flex; align-items: flex-end; gap: calc(8 * var(--u)); margin-top: calc(20 * var(--u)); padding: 0 var(--margin); }
+.square { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--t89); box-shadow: inset 0 0 0 1px var(--line); transition: background .2s, color .2s, opacity .2s; }
+.square:hover { background: #fff; color: #000; }
+.square[aria-disabled='true'] { opacity: .35; cursor: default; background: none; color: var(--t89); }
+.square [data-arrow] { width: 9px; height: 9px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; rotate: 45deg; margin-left: -4px; }
+.square [data-arrow='left'] { rotate: -135deg; margin: 0 0 0 4px; }
+.square [data-play] { width: 11px; height: 13px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 100% 50%, 0 100%); }
+.square[data-playing] [data-play] { clip-path: polygon(0 0, 32% 0, 32% 100%, 68% 100%, 68% 0, 100% 0, 100% 100%, 0 100%); }
+
+/* the marks are the ones under a value in the launcher; the current one says its name and fills up */
+.marks { display: flex; gap: calc(6 * var(--u)); margin-right: auto; }
+.marks button { display: grid; align-content: end; justify-items: start; gap: 9px; width: calc(30 * var(--u)); height: 44px; padding-bottom: 6px; overflow: hidden; color: var(--t97); font: 400 max(16px, calc(15.5 * var(--u)))/1 var(--ui); white-space: nowrap; transition: width .7s cubic-bezier(.65, 0, .2, 1); }
+.marks button[data-on] { width: calc(134 * var(--u)); }
+.marks span { opacity: 0; transition: opacity .2s linear; }
+.marks [data-on] span { opacity: 1; transition: opacity .4s linear .35s; }
+.marks b { display: block; width: 100%; height: 3px; background: #434343; transition: background .2s; }
+.marks button:hover b { background: #8a8a8a; }
+.marks [data-past] b { background: #8f8f8f; }
+.marks i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.marks button:focus-visible { outline-offset: -2px; }
+.credit { padding: 0 var(--margin); margin-top: calc(16 * var(--u)); }
+@media (prefers-reduced-motion: reduce) { .marks [data-on] i { transform: none; } }
+html[data-motion='paused'] .marks [data-on] i { transform: none; }
+
+@media (max-width: 760px) {
+  .strip { --w: calc(100vw - 58px); gap: 10px; }
+  .strip li { aspect-ratio: 4 / 5; }
+  .strip li :is(img, video) { height: 74%; }
+  .strip li[data-panel='f8'] :is(img, video) { object-position: 88% 0; }
+  .strip li:is([data-panel='friends'], [data-panel='program'], [data-panel='languages'], [data-panel='code']) :is(img, video) { object-position: 0 0; }
+  .strip li[data-panel='bots'] :is(img, video) { object-position: 62% 0; }
+  .strip li::before { background: linear-gradient(0deg, #000 25.5%, rgb(0 0 0 / .55) 36%, transparent 54%); }
+  .strip p { left: 20px; right: 20px; bottom: 20px; font-size: 23px; }
+  .controls { flex-wrap: wrap; }
+  .marks { width: 100%; margin: 0 0 6px; gap: 5px; }
+  .marks button { width: 24px; }
+  .marks button[data-on] { width: 118px; }
+}
+@media (scripting: none) { .controls { display: none; } .strip li p { opacity: 1 !important; translate: none !important; } .strip li img { filter: none !important; } }

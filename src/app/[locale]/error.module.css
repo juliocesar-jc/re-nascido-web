@@ -1,0 +1,4 @@
+.broken { min-height: 100svh; display: grid; place-content: center; gap: 20px; padding: 24px; max-width: 40em; margin: auto; }
+.broken p { color: var(--t89); }
+.broken div { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: 8px; }
+.broken button { height: 48px; padding: 0 24px; background: var(--red); color: #fff; font: 400 18px/1 var(--ui); }

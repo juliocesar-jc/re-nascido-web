@@ -1,0 +1,85 @@
+.section { position: relative; background: #000; padding: calc(150 * var(--u)) var(--margin) calc(130 * var(--u)); overflow: clip; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px 40px; }
+.head h2 { font: 400 clamp(32px, min(48 * var(--u), 11.6vw), 72px)/1.1 var(--title); letter-spacing: -.022em; color: var(--t97); }
+.head > p { color: var(--t70); }
+
+.desk { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) calc(250 * var(--u)); grid-template-rows: 1fr auto; gap: 0 calc(38 * var(--u)); margin-top: calc(34 * var(--u)); }
+.sheet, .rooms { grid-area: 1 / 1 / 3 / 2; aspect-ratio: 1840 / 1160; margin-left: calc(-30 * var(--u)); rotate: -.9deg; }
+.sheet { position: relative; background: url(/map/paper.webp) 50% 50% / 100% 100%; filter: drop-shadow(0 calc(26 * var(--u)) calc(30 * var(--u)) rgb(0 0 0 / .8)); }
+/* the lamp over the table */
+.desk::before { content: ''; position: absolute; left: -20%; top: -16%; width: 105%; height: 130%; background: radial-gradient(closest-side, rgb(255 214 150 / .13), transparent); pointer-events: none; }
+.sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.wash { mix-blend-mode: multiply; }
+.wash path { fill: #b8402c; opacity: .8; transition: fill .5s linear, opacity .35s linear; }
+.wash path[data-done] { fill: #3f6f93; }
+.wash path[data-on] { opacity: 1; }
+.hatch path { fill: url(#map-lines); mix-blend-mode: multiply; }
+.hatch path[data-done] { fill: none; }
+.wall path { fill: none; stroke: #17110a; stroke-width: 13; stroke-linejoin: miter; }
+.wall path + path { stroke: #8d7e5d; stroke-width: 3.4; }
+.ink path { fill: none; stroke: #1c150c; stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; opacity: .82; }
+.solid path { fill: #17110a; }
+.grid path { fill: none; stroke: #3a2f1c; stroke-width: 2.4; opacity: .7; }
+.plate { position: absolute; left: 65.2%; bottom: 5.3%; display: grid; gap: 3px; color: #1c150c; font: 400 max(14px, calc(17 * var(--u)))/1.1 var(--title); }
+.plate span { font: 400 max(13px, calc(13.5 * var(--u)))/1.2 var(--ui); }
+
+/* red pencil around the way out */
+.pencil { position: absolute; left: 40.6%; top: 74.4%; width: 18.8%; color: #a3190f; mix-blend-mode: multiply; }
+.pencil svg:first-child { position: static; height: auto; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; opacity: .85; }
+.pencil svg:last-child { left: 108%; top: 74%; width: 96%; height: auto; rotate: -5deg; stroke-width: .62; opacity: .92; display: none; }
+
+/* light that goes to the room under the pointer: the paper around it gets darker */
+@property --sx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --sy { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+.sheet { transition: --sx .7s var(--ease), --sy .7s var(--ease); }
+.sheet::before, .sheet::after { content: ''; position: absolute; inset: 0; mask: url(/map/paper.webp) 50% 50% / 100% 100%; pointer-events: none; }
+.sheet::before { z-index: 1; background: radial-gradient(30% 36% at var(--sx) var(--sy), rgb(255 228 176 / .7), rgb(255 214 150 / .24) 52%, transparent); mix-blend-mode: soft-light; }
+.sheet::after { background: radial-gradient(50% 60% at var(--sx) var(--sy), transparent, rgb(0 0 0 / .42)); mix-blend-mode: multiply; }
+.you { position: absolute; width: 15px; height: 13px; margin-left: -7px; background: #0b0805; clip-path: polygon(0 0, 100% 0, 50% 100%); animation: here 1.6s ease-in-out infinite; }
+@keyframes here { 50% { translate: 0 -5px; } }
+
+/* labels glued on the plan: strips of lighter paper with typewriter letters */
+.rooms { position: relative; }
+.rooms li { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; }
+.rooms a { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 44px; padding: 9px calc(18 * var(--u)); text-align: center; }
+/* the whole middle of the room answers to the pointer, not only the strip */
+.rooms a::after { content: ''; position: absolute; inset: calc(-34 * var(--u)) calc(-30 * var(--u)); }
+.rooms a::before { content: ''; position: absolute; z-index: -1; inset: 0; background: #d9cfb6; mask: url(/ink/paper.webp) 0 0 / 100% 100%; transition: background .25s; }
+.rooms b { max-width: 8.4em; min-width: min-content; color: #14100a; font: 400 max(14.5px, calc(15 * var(--u)))/1.16 var(--title); letter-spacing: -.02em; text-wrap: balance; }
+.rooms li:nth-child(odd) { rotate: -1.2deg; }
+.rooms li:nth-child(3n) { rotate: 1.6deg; }
+.rooms li[data-on] a::before { background: #fdf7e6; }
+.rooms a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 2px #000; }
+.rooms :is(small, em) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.info { align-self: center; padding-top: calc(20 * var(--u)); }
+.info > div { animation: page .32s linear; }
+@keyframes page { from { opacity: 0; } }
+.info p { color: var(--t78); text-wrap: pretty; }
+.state { display: flex; align-items: center; gap: 10px; font: 400 max(15.5px, calc(15.5 * var(--u)))/1.2 var(--ui); }
+.state::before, .legend p::before { content: ''; flex: none; width: 12px; height: 12px; background: #c04330; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); }
+.info[data-done] .state::before, .legend p[data-key='done']::before { background: #4b82ab; }
+.info .name { margin: calc(12 * var(--u)) 0 calc(10 * var(--u)); color: var(--t97); font: 400 clamp(24px, calc(29 * var(--u)), 44px)/1.12 var(--title); letter-spacing: -.02em; }
+.info .enter { margin-top: calc(14 * var(--u)); color: var(--t70); font-size: 16px; }
+.legend { display: grid; gap: 8px; padding-top: calc(16 * var(--u)); border-top: 1px solid var(--line); color: var(--t78); font: 400 15.5px/1.3 var(--ui); }
+.legend p { display: flex; align-items: center; gap: 10px; }
+.legend small { margin-top: 4px; color: var(--t63); font: 400 14px/1.4 var(--body); }
+
+@media (max-width: 900px) {
+  .section { padding-inline: 24px; }
+  .head > p { width: 100%; }
+  .desk { display: block; margin-top: 26px; }
+  .sheet { margin: 0 -14px; }
+  .sheet .plate, .sheet::before, .sheet::after { display: none; }
+  .rooms { aspect-ratio: auto; rotate: none; margin: 26px 0 0; border-top: 1px solid var(--line); }
+  .rooms li, .rooms li:nth-child(n) { position: relative; left: auto; top: auto; translate: none; rotate: none; border-bottom: 1px solid var(--line-thin); }
+  .rooms a { display: grid; place-items: start; place-content: start; padding: 14px 0 14px 28px; text-align: left; }
+  .rooms a::after { inset: 0; }
+  .rooms a::before { left: 0; right: auto; top: 20px; bottom: auto; width: 12px; height: 12px; mask: none; background: #c04330 !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); }
+  .rooms li[data-done] a::before { background: #4b82ab !important; }
+  .rooms b { display: block; max-width: none; color: var(--t97); font: 400 20px/1.25 var(--title); }
+  .rooms small { position: static; display: block; width: auto; height: auto; clip-path: none; margin-top: 4px; color: var(--t78); font-size: 16px; line-height: 1.4; }
+  .info { display: none; }
+  .legend { margin-top: 22px; padding: 0; border: 0; }
+}

@@ -1,0 +1,5 @@
+.curtain { position: relative; z-index: 2; background: #000; }
+.curtain::before, .curtain:not([data-last])::after { content: ''; position: absolute; left: 0; right: 0; height: 72svh; pointer-events: none; }
+.curtain::before { bottom: calc(100% - 1px); background: linear-gradient(transparent, rgb(0 0 0 / .42) 36%, rgb(0 0 0 / .86) 72%, #000); }
+.curtain:not([data-last])::after { top: calc(100% - 1px); background: linear-gradient(#000, rgb(0 0 0 / .86) 28%, rgb(0 0 0 / .42) 64%, transparent); }
+@media (scripting: none) { .curtain::before, .curtain::after { display: none !important; } }

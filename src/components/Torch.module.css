@@ -1,0 +1,21 @@
+.dark { position: relative; background: #000; }
+.contents { position: relative; }
+/* behind the contents, which must be transparent for the wall to show */
+.layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hole { --r: clamp(240px, 25vw, 420px); position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); overflow: hidden; opacity: 0; transition: opacity .45s linear; mask: radial-gradient(closest-side, #000 34%, rgb(0 0 0 / .68) 60%, rgb(0 0 0 / .18) 82%, transparent); background: radial-gradient(closest-side, rgb(255 226 180 / .13), rgb(255 226 180 / .05) 60%, transparent); will-change: transform; }
+.dark[data-lit] .hole { opacity: 1; }
+.wall { position: absolute; left: var(--r); top: var(--r); width: 0; height: 0; color: rgb(240 230 210 / .82); }
+.wall::before { content: ''; position: absolute; left: 0; top: 0; width: 100vw; height: 4000px; background: url(/ink/wall.webp) 0 0 / 1500px auto; opacity: .42; }
+.wall svg { position: absolute; max-width: none; }
+.first { left: 4vw; top: 46px; width: min(30vw, 470px); rotate: -3deg; }
+.second { left: 63vw; top: 520px; width: min(27vw, 400px); rotate: 4deg; color: rgb(226 70 54 / .95); }
+.pulse { left: 58vw; top: 150px; width: 34vw; opacity: .7; }
+.steps { left: 3vw; top: 600px; width: 44vw; rotate: -8deg; opacity: .5; }
+.tally { left: 86vw; top: 380px; width: 120px; opacity: .7; rotate: -5deg; }
+.arrow { left: 50vw; top: 760px; width: 56px; opacity: .7; }
+.dark[data-side='right'] .first { left: 60vw; top: 70px; rotate: 3deg; }
+.dark[data-side='right'] .second { left: 5vw; top: 430px; rotate: -4deg; }
+.dark[data-side='right'] .pulse { left: 6vw; top: 180px; }
+.dark[data-side='right'] .steps { left: 50vw; top: 640px; rotate: 172deg; }
+.dark[data-side='right'] .tally { left: 47vw; top: 330px; }
+.dark[data-side='right'] .arrow { left: 34vw; top: 700px; }

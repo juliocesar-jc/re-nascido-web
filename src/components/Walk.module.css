@@ -1,0 +1,60 @@
+/* out of its turn a text is only transparent: hidden would take it away from keyboards and screen readers */
+.title { position: absolute; inset: 0; transition: opacity .35s linear; }
+.walk:not([data-part='0']) .title { opacity: 0; pointer-events: none; }
+
+.speech, .bots, .medals { position: absolute; left: calc(var(--margin) + 83 * var(--u)); }
+.speech, .bots { opacity: 0; translate: 0 calc(18 * var(--u)); pointer-events: none; transition: opacity .5s linear, translate .7s var(--ease); }
+.speech { bottom: 18svh; width: min(calc(600 * var(--u)), 86vw); color: var(--t97); font: 400 clamp(24px, calc(35 * var(--u)), 54px)/1.18 var(--title); letter-spacing: -.012em; text-wrap: balance; text-shadow: 0 0 24px rgb(0 0 0 / .8); }
+.t3 { bottom: 9svh; }
+.bots { bottom: 12svh; width: min(calc(470 * var(--u)), 86vw); display: grid; gap: calc(14 * var(--u)); justify-items: start; }
+.walk[data-part='1'] .t1, .walk[data-part='2'] .t2, .walk[data-part='3'] .t3 { opacity: 1; translate: none; pointer-events: auto; }
+.note { font-size: 14.5px; color: var(--t63); }
+
+.rows { width: 100%; border-top: 1px solid var(--line-thin); background: rgb(0 0 0 / .45); }
+.row { padding-right: 0; border-color: rgb(255 255 255 / .16); color: var(--t89); }
+.value { display: grid; grid-template-columns: 44px calc(150 * var(--u)) 44px; align-items: stretch; align-self: stretch; }
+.value button { display: grid; place-items: center; color: var(--t89); }
+.value button:hover { color: #fff; background: rgb(255 255 255 / .1); }
+.value button[aria-disabled='true'] { color: #555; cursor: default; background: none; }
+.middle { display: grid; align-content: center; justify-items: center; gap: 6px; color: #fff; }
+.marks { display: flex; gap: 3px; }
+.marks i { width: calc(22 * var(--u)); height: 2.6px; background: #4a4a4a; }
+.marks i[data-on] { background: #d0d0d0; }
+
+.medals { top: 0; height: 100%; width: min(calc(430 * var(--u)), 86vw); display: grid; align-content: center; gap: calc(26 * var(--u)); opacity: 0; transition: opacity .5s linear; }
+.passage:not([data-part='0'], [data-part='6']) .medals { opacity: 1; }
+.medals li { padding: calc(13 * var(--u)) 0; border-top: 1px solid rgb(255 255 255 / .2); color: var(--t80); opacity: .28; transition: opacity .5s linear; }
+.medals li b { display: block; color: #fff; font: 400 max(20px, calc(21 * var(--u)))/1.3 var(--title); }
+.passage:is([data-part='2'], [data-part='3'], [data-part='4'], [data-part='5']) li:nth-child(1), .passage:is([data-part='3'], [data-part='4'], [data-part='5']) li:nth-child(2), .passage:is([data-part='4'], [data-part='5']) li:nth-child(3) { opacity: 1; }
+.open { color: var(--t97); font: 400 max(20px, calc(23 * var(--u)))/1.3 var(--title); opacity: 0; transition: opacity .6s linear; }
+.passage[data-part='5'] .open { opacity: 1; }
+
+@media (max-aspect-ratio: 85/100), (max-width: 760px) {
+  .speech, .bots, .medals { left: 24px; right: 24px; width: auto; }
+  .speech { bottom: 14svh; }
+  .bots { bottom: 7svh; gap: 12px; }
+  .value { grid-template-columns: 44px minmax(72px, 112px) 44px; }
+  .marks i { width: calc(16 * var(--u)); }
+  .medals { align-content: end; padding-bottom: 6svh; gap: 12px; }
+  .medals li { padding: 8px 0; }
+}
+
+/* light version: normal sections over the still */
+.walk[data-mode='light'] .title { height: 100svh; min-height: 560px; opacity: 1; pointer-events: auto; }
+.walk[data-mode='light'] :is(.speech, .bots) { inset: auto; margin: 0 0 14svh calc(var(--margin) + 83 * var(--u)); opacity: 1; translate: none; pointer-events: auto; }
+.walk[data-mode='light'] .t1 { margin-top: 14svh; }
+/* the still has no flashlights to turn on */
+.walk[data-mode='light'] :is(.rows, .note) { display: none; }
+.passage[data-mode='light'] .medals { left: 0; height: auto; min-height: 100svh; margin-left: calc(var(--margin) + 83 * var(--u)); opacity: 1; }
+.passage[data-mode='light'] { --clear: 0svh; }
+.passage[data-mode='light'] :is(li, .open) { opacity: 1; }
+@media (max-aspect-ratio: 85/100), (max-width: 760px) { .walk[data-mode='light'] :is(.speech, .bots), .passage[data-mode='light'] .medals { margin-inline: 24px; } }
+
+@media (scripting: none) {
+  .title, .speech, .bots, .medals { position: relative; }
+  .title { min-height: 100svh; padding-bottom: 90px; }
+  .speech, .bots, .medals { inset: auto; margin: 0 0 12svh max(24px, var(--margin)); max-width: calc(100vw - 48px); opacity: 1; translate: none; pointer-events: auto; }
+  .medals :is(li, .open) { opacity: 1; }
+  .passage > div > div:first-child { position: relative; height: 58svh; mask: linear-gradient(#000 60%, transparent); }
+  .rows, .note { display: none; }
+}

@@ -1,0 +1,9 @@
+.door { position: relative; min-height: 88svh; display: grid; align-items: end; padding: 150px var(--margin) calc(80 * var(--u)); isolation: isolate; overflow: clip; }
+.door > img { z-index: -2; object-fit: cover; object-position: 62% 50%; }
+.door::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .86), rgb(0 0 0 / .58) 46%, transparent 78%), linear-gradient(0deg, #000, transparent 46%); }
+.door > div { display: grid; gap: 18px; justify-items: start; max-width: 34em; }
+.door h1 { font: 400 clamp(38px, min(64 * var(--u), 12.6vw), 96px)/1.03 var(--title); letter-spacing: -.02em; color: var(--t100); }
+.door p { color: var(--t89); }
+.ways { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 10px; }
+/* the words stand over the lit door there */
+@media (max-width: 860px) { .door { padding: 120px 24px 56px; } .door::before { background: linear-gradient(0deg, #000 6%, rgb(0 0 0 / .74) 56%, transparent 86%); } }

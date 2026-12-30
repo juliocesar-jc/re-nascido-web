@@ -1,0 +1,60 @@
+.scene { background: #000; }
+.game { position: absolute; inset: 0; }
+.game img { object-fit: cover; object-position: 30% 40%; transition: opacity 1s linear, filter .7s linear; scale: calc(1.1 - var(--p, 0) * .1); }
+.game img + img { opacity: 0; }
+.game::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .8), rgb(0 0 0 / .32) 46%, rgb(0 0 0 / .1) 64%), linear-gradient(0deg, #000, transparent 34%, transparent 80%, #000); }
+.scene:is([data-step='1'], [data-step='2'], [data-step='3']) .game img { filter: brightness(.72); }
+.scene[data-step='3'] .game img + img { opacity: 1; }
+
+.panels { position: absolute; right: var(--margin); top: 50%; width: min(calc(384 * var(--u)), 34vw); aspect-ratio: 880 / 1180; translate: 0 -50%; }
+.panels img { position: absolute; inset: 0; width: 100%; height: auto; box-shadow: 0 22px 70px rgb(0 0 0 / .8); translate: 46px 0; opacity: 0; transition: translate .55s var(--ease), opacity .3s linear; }
+.scene:is([data-step='1'], [data-step='2']) .panels img:first-child, .scene[data-step='3'] .panels img:last-child { translate: 0 0; opacity: 1; }
+
+.text { position: absolute; left: var(--margin); top: 50%; translate: 0 -50%; width: min(calc(520 * var(--u)), 46vw); }
+.text h2 { font: 400 clamp(34px, calc(52 * var(--u)), 78px)/1.04 var(--title); letter-spacing: -.02em; color: var(--t100); text-shadow: 0 0 30px rgb(0 0 0 / .6); }
+/* the key goes down when the panel opens */
+.key { --h: calc(9 * var(--u)); display: inline-grid; margin: calc(30 * var(--u)) 0 calc(26 * var(--u)); height: calc(62 * var(--u)); min-width: calc(84 * var(--u)); background: linear-gradient(#c9d0d7, #a3acb5); color: #0c0d0e; font: 400 calc(27 * var(--u))/1 var(--ui); box-shadow: 0 var(--h) 0 #5d656c, 0 calc(var(--h) + 1px) 0 #000, 0 calc(var(--h) + 18px) 30px rgb(0 0 0 / .7); transition: translate .16s var(--ease), box-shadow .16s var(--ease), background .3s; }
+.scene:is([data-step='1'], [data-step='2'], [data-step='3']) .key { translate: 0 calc(6 * var(--u)); box-shadow: 0 calc(3 * var(--u)) 0 #5d656c, 0 calc(3 * var(--u) + 1px) 0 #000, 0 10px 18px rgb(0 0 0 / .6); background: linear-gradient(#fff, #dfe4e8); }
+.text ol { position: relative; min-height: 9.5em; }
+.text li { position: absolute; inset: 0 0 auto; opacity: 0; translate: 0 18px; transition: opacity .3s linear, translate .6s var(--ease); }
+.text h3 { font: 400 clamp(20px, calc(24 * var(--u)), 34px)/1.2 var(--title); color: var(--t100); }
+.text p { margin-top: 8px; max-width: 44ch; color: var(--t89); text-shadow: 0 0 12px #000; }
+.scene[data-step='1'] [data-n='1'], .scene[data-step='2'] [data-n='2'], .scene[data-step='3'] [data-n='3'] { opacity: 1; translate: none; }
+
+.foot { position: absolute; left: var(--margin); right: var(--margin); bottom: calc(26 * var(--u)); display: grid; grid-template-columns: minmax(0, 44ch) minmax(0, 1fr) auto; gap: 8px 40px; align-items: end; color: var(--t80); font-size: 15px; line-height: 1.4; }
+.foot :global(.caption) { margin: 0; }
+.foot button:not(:hover) { background: rgb(0 0 0 / .74); }
+
+@media (max-width: 860px), (max-aspect-ratio: 85/100) {
+  .game img { object-position: 18% 40%; }
+  .game::after { background: linear-gradient(0deg, #000 26%, rgb(0 0 0 / .3) 62%, rgb(0 0 0 / .75)); }
+  .panels { right: 50%; top: 21%; width: min(62vw, 42svh * .75); translate: 50% 0; }
+  .text { left: 24px; right: 24px; top: 74px; width: auto; translate: none; height: calc(100svh - 74px); }
+  .key { position: absolute; right: 0; top: 4px; margin: 0; height: 46px; min-width: 62px; font-size: 20px; --h: 6px; }
+  .text h2 { max-width: 74%; font-size: clamp(24px, 7.2vw, 36px); }
+  .text ol { position: absolute; left: 0; right: 0; bottom: 148px; min-height: 9em; }
+  .text li { inset: auto 0 0; }
+  .text p { font-size: 16px; line-height: 1.42; }
+  .foot { left: 24px; right: 24px; bottom: 16px; grid-template-columns: 1fr; gap: 10px; } .foot p:first-child { font-size: 14px; } .foot :global(.caption) { display: none; }
+}
+@media (max-width: 860px) and (max-height: 700px) { .foot p:first-child { display: none; } .text ol { bottom: 84px; } }
+/* in a very short window: what F8 does, the match, and the two pages of the panel, one below the other */
+.scene[data-flat] > div > *, .scene[data-flat] .text li { position: static; opacity: 1; translate: none; width: auto; height: auto; }
+.scene[data-flat] > div { display: grid; gap: 30px; padding-bottom: 60px; }
+.scene[data-flat] .game { position: relative; height: 50vw; overflow: hidden; }
+.scene[data-flat] :is(.text, .foot, .panels) { padding: 0 max(24px, var(--margin)); }
+.scene[data-flat] .text { order: -1; display: grid; justify-items: start; padding-top: 60px; }
+.scene[data-flat] .text h2 { max-width: none; }
+.scene[data-flat] .key { position: static; margin: 18px 0 26px; translate: none; }
+.scene[data-flat] .text ol { position: static; display: grid; gap: 18px; min-height: 0; }
+.scene[data-flat] .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); align-items: start; gap: 24px; aspect-ratio: auto; }
+.scene[data-flat] .panels img { position: static; opacity: 1; translate: none; }
+@media (scripting: none) {
+  .scene > div { display: grid; gap: 30px; padding-bottom: 60px; }
+  .game { position: relative; height: 50vw; overflow: hidden; }
+  .text, .text ol, .text li, .key, .foot, .panels { position: static; width: auto; height: auto; min-height: 0; max-width: none; opacity: 1; translate: none; }
+  .text { order: -1; display: grid; justify-items: start; padding-top: 80px; } .text h2 { max-width: none; } .key { height: 46px; margin: 18px 0 26px; }
+  .text ol { display: grid; gap: 18px; }
+  .text, .foot, .panels { padding-inline: max(24px, var(--margin)); }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); align-items: start; gap: 24px; aspect-ratio: auto; } .panels img { position: static; opacity: 1; translate: none; }
+}
