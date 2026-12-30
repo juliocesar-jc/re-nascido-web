@@ -131,6 +131,12 @@ export function Panel() {
 /** Capture of the program. Click to see it whole. */
 export function Capture({ src, alt, w = 1280, h = 720, sizes, className, preload }: { src: string; alt: string; w?: number; h?: number; sizes: string; className?: string; preload?: boolean }) {
   const t = useTranslations(), d = useRef<HTMLDialogElement>(null)
+  // a turned tablet may hide the place where the picture was: a picture that nobody sees must not hold the page
+  useEffect(() => {
+    const f = () => { const x = d.current; if (x?.open && !x.getClientRects().length) x.close() }
+    addEventListener('resize', f)
+    return () => removeEventListener('resize', f)
+  }, [])
   return (
     <>
       <button type="button" className={`${s.capture} ${className ?? ''}`} onClick={() => d.current?.showModal()} aria-label={`${t('enlarge')}: ${alt}`}>
