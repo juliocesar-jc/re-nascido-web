@@ -1,0 +1,789 @@
+{
+  "meta": {
+    "title": "Funções do launcher, tela por tela",
+    "description": "Tudo o que o RE:NASCIDO 1.0.0 faz, com imagens do programa: bots e os 33 ajustes deles, partidas com amigos, painel F8, Passe Premium, conquistas e mais."
+  },
+  "title": "O launcher, tela por tela",
+  "lead": "Tudo o que o RE:NASCIDO 1.0.0 faz, com imagens do próprio programa. Cada parte diz o que a opção muda, como ela já vem e o que ela não faz.",
+  "index": {
+    "label": "Funções desta página",
+    "names": {
+      "menu": "Menu principal",
+      "bots": "Jogar com bots",
+      "difficulty": "Dificuldade",
+      "custom": "Personalizada",
+      "host": "Hospedar",
+      "join": "Entrar",
+      "password": "Sala com senha",
+      "friends": "Amigos",
+      "panel": "Painel F8",
+      "look": "Visual",
+      "source": "Origem do jogo",
+      "account": "Conta no máximo",
+      "pass": "Passe e pacotes",
+      "achievements": "Conquistas",
+      "test": "Testar tudo",
+      "controller": "Teclas e controle",
+      "languages": "Idiomas",
+      "update": "Atualizar"
+    }
+  },
+  "caption": "Telas do RE:NASCIDO 1.0.0, com nomes de exemplo. Imagens do jogo: Capcom.",
+  "alts": {
+    "menu": "Menu principal do RE:NASCIDO, com Jogar com bots, Hospedar para amigos, Entrar no jogo de um amigo, Amigos, Opções e Sair. No canto, o nome Ana e o estado Pronto para jogar.",
+    "setup": "Tela Preparar o jogo, com Seu nome, Origem do jogo e Preparar e continuar.",
+    "request": "Tela Hospedar para amigos, com Dani pedindo para entrar e os botões Aceitar e Recusar.",
+    "host": "Tela Hospedar para amigos, com Beto e Caio procurando partida e Dani com o jogo aberto.",
+    "join": "Tela Entrar no jogo de um amigo, com o servidor de Ana aberto e a sala de Eva com 3 de 6 pessoas.",
+    "friends": "Tela Amigos, com Beto, Caio e Dani em Conhecidos e Gabi em Bloqueados.",
+    "overlay-bots": "Painel F8 sobre uma partida com bots, com Bots, Mapa, Duração e Dificuldade.",
+    "overlay-friends": "Painel F8 sobre uma partida, com o aviso Dani quer entrar e as opções Aceitar Dani e Recusar Dani.",
+    "f8-guest": "Painel F8 no servidor de Ana, só com Voltar ao jogo e Abrir o RE:NASCIDO.",
+    "options-game": "Opções, aba Jogo, com a origem, o visual, a abertura e a seção Conta e desbloqueios.",
+    "achievements": "Tela Conquistas, com 5 de 12 liberadas.",
+    "options-system": "Opções, aba Sistema, com o idioma, os testes, o painel no jogo e o programa.",
+    "test-everything": "Resultado de Testar tudo: Tudo certo, com jogo, visual, endereço, servidor, rede, firewall e painel em ordem.",
+    "advanced": "Tela Avançado, com Quem hospeda, Conteúdo do jogo e as opções do servidor e do atalho.",
+    "play-ready": "Tela Jogar com bots, com Bots, Dificuldade, Mapa, Duração, Nomes e personagens e Abrir o jogo.",
+    "host-closed": "Tela Hospedar para amigos antes de abrir, com a rede Radmin VPN, Amigos e Abrir servidor e jogar.",
+    "host-room": "Tela Hospedar para amigos com a senha da sala, 4821Q, e Beto, Caio e Dani na sala.",
+    "friend": "Tela de Beto, com Apelido, Quando quiser entrar, Tirar do servidor e Tirar da lista.",
+    "options-bots-who": "Opções, aba Bots, com o comportamento e o nome e o personagem de cada bot."
+  },
+  "menu": {
+    "title": "Um menu curto para tudo",
+    "intro": "O launcher é um programa só, e tudo sai deste menu. No canto direito ficam o seu nome e um monitor de batimentos, que mostra o estado do servidor.",
+    "items": [
+      [
+        "Jogar com bots",
+        "Liga o servidor só neste PC e abre o jogo.",
+        "bots"
+      ],
+      [
+        "Hospedar para amigos",
+        "Abre a sua partida para quem está na mesma rede que você.",
+        "host"
+      ],
+      [
+        "Entrar no jogo de um amigo",
+        "Mostra quem está com o servidor aberto na sua rede.",
+        "join"
+      ],
+      [
+        "Amigos",
+        "Quem você conhece, quem está hospedando e quem está bloqueado.",
+        "friends"
+      ],
+      [
+        "Opções",
+        "O jogo, os bots, o idioma, o painel F8 e os testes.",
+        "look"
+      ],
+      [
+        "Desligar servidor",
+        "Só aparece com o servidor ligado e fechado para os amigos.",
+        ""
+      ],
+      [
+        "Sair",
+        "Fecha o programa e desliga o servidor. Se há amigos nele, ou se o jogo está aberto, pergunta antes.",
+        ""
+      ]
+    ]
+  },
+  "setup": {
+    "title": "Na primeira vez",
+    "intro": "A tela Preparar o jogo aparece uma vez só. Depois, tudo o que está nela fica em Opções.",
+    "rows": [
+      [
+        "Seu nome",
+        "até 16 caracteres",
+        "O nome que os seus amigos veem na lista de servidores e dentro do jogo."
+      ],
+      [
+        "Origem do jogo",
+        "padrão: Steam",
+        "Diz se o jogo está na Steam ou em uma pasta do PC. Se ele não está na Steam, o launcher procura nas pastas mais comuns. <source>Veja o que muda em cada caso</source>."
+      ],
+      [
+        "Preparar e continuar",
+        "",
+        "Coloca o visual do RE:NASCIDO no jogo, guarda as suas escolhas e segue para o menu."
+      ]
+    ]
+  },
+  "bots": {
+    "title": "Jogar com bots",
+    "intro": "De 1 a 5 bots entram com você na Partida Padrão. Eles andam pelo mapa, miram, atiram, recarregam, esquivam, usam habilidades e buscam ervas, munição e cápsulas de vírus.",
+    "rows": [
+      [
+        "Bots",
+        "padrão: 5",
+        "Quantos bots jogam com você. Com o servidor já ligado, um número novo só vale depois de reiniciar o servidor."
+      ],
+      [
+        "Dificuldade",
+        "padrão: Difícil",
+        "Quatro níveis prontos e um que você monta. Vale na hora, até no meio da partida. <difficulty>Compare os níveis</difficulty>."
+      ],
+      [
+        "Mapa",
+        "padrão: Aleatório",
+        "Delegacia de Raccoon City, Casa dos Baker, Vilarejo, Tutorial, Área de treino ou Aleatório. O próprio programa avisa que escolher o mapa é experimental. Em Tutorial e Área de treino não há armas especiais pelo mapa, então todos já começam com uma."
+      ],
+      [
+        "Duração",
+        "padrão: 5 minutos",
+        "1, 2, 3, 4, 5, 7, 10, 15, 20 ou 30 minutos. O relógio do jogo conta a partir do tempo escolhido, a começar pela próxima partida."
+      ],
+      [
+        "Abrir o jogo",
+        "",
+        "Liga o servidor só neste PC e abre o jogo. Dentro dele, vá em Partida Padrão > Organizar partida."
+      ],
+      [
+        "Nomes e personagens",
+        "em Opções, aba Bots",
+        "Cada bot tem o seu nome e o seu personagem: Leon, Claire, Hunk, Jill, Ada, Chris, Umber Eyes, Canine, Lobo, Night Howl ou Tundra. Se você não escolher, sai um aleatório."
+      ]
+    ],
+    "more": "Comportamento, na mesma aba",
+    "list": [
+      "<b>Atiram.</b> Vem ligado. Sem ele, os bots só andam e esquivam.",
+      "<b>Atiram andando.</b> Vem ligado: eles trocam de lugar entre uma rajada e outra. Sem ele, ficam parados durante a troca de tiros.",
+      "<b>Munição infinita.</b> Vem desligada. Com ela, os bots nunca precisam recarregar.",
+      "<b>Viram criatura ao morrer.</b> Vem ligado. Sem cápsulas, o bot volta como Fat Molded. Com uma, Hunter, Jack ou Lycan. Com duas, Super Tyrant ou Nemesis."
+    ]
+  },
+  "difficulty": {
+    "title": "A bancada dos bots",
+    "intro": "Escolha um nível e veja os números que o programa usa nele. No launcher ou no painel F8, a troca vale na hora e não reinicia o servidor."
+  },
+  "bench": {
+    "level": "Dificuldade",
+    "levels": [
+      "Fácil",
+      "Médio",
+      "Difícil",
+      "Pesadelo"
+    ],
+    "custom": "Personalizada",
+    "sentence": "O bot vê você e espera <b>{react} s</b>. Dispara até <b>{burst} tiros</b>, a {fire} por segundo. Para por <b>{pause} s</b> e começa de novo.<sr> Em 6 segundos, {total} tiros.</sr>",
+    "shots": "tiros em 6 segundos",
+    "sees": "vê você",
+    "plain": "{name}",
+    "ofCreature": "{name} (BOW)",
+    "names": {
+      "brains": "Inteligência",
+      "hunt": "Preferência por jogadores",
+      "gang": "Bots no mesmo alvo",
+      "grudge": "Rancor",
+      "miss": "Tiros errados",
+      "spread": "Imprecisão da mira",
+      "fire": "Tiros por segundo",
+      "burst": "Tiros por rajada",
+      "pause": "Pausa entre rajadas",
+      "reload": "Recarregar com",
+      "range": "Alcance",
+      "react": "Tempo de reação",
+      "track": "Velocidade da mira",
+      "lead": "Antecipação do alvo",
+      "memory": "Memória do alvo",
+      "speed": "Velocidade correndo",
+      "aim": "Velocidade mirando",
+      "near": "Distância mínima",
+      "far": "Distância máxima",
+      "roll": "Chance de esquiva",
+      "dodge": "Intervalo entre esquivas",
+      "evade": "Esquiva de criaturas",
+      "skill": "Uso de habilidades",
+      "arms": "Chance de arma especial",
+      "capsules": "Chance de cápsula",
+      "items": "Busca por itens",
+      "bowSkill": "Uso de habilidades",
+      "bowThink": "Espera entre habilidades",
+      "bowCombo": "Golpes seguidos",
+      "bowRest": "Descanso entre sequências",
+      "bowSpeed": "Velocidade",
+      "bowReact": "Tempo de reação",
+      "bowMemory": "Memória do alvo"
+    },
+    "about": {
+      "brains": "O quanto o bot pensa como um jogador experiente: cerca o alvo, espera a hora certa, recua quando está mal e emenda habilidades. Também reage mais rápido e acerta mais os tiros difíceis.",
+      "hunt": "Quanto maior, mais ele prefere pessoas a outros bots. Em zero, tanto faz. Abaixo de zero, prefere bots.",
+      "gang": "Quantos bots podem ir atrás do mesmo alvo ao mesmo tempo.",
+      "grudge": "O quanto cada morte deixa o bot com raiva de quem o matou. Ele procura mais essa pessoa e mira melhor nela.",
+      "miss": "Parte das rajadas que o bot erra de propósito.",
+      "spread": "Até que distância do alvo podem ir os tiros das outras rajadas.",
+      "fire": "A velocidade dos tiros dentro de uma rajada.",
+      "burst": "Cada rajada tem entre a metade e o total desse número.",
+      "pause": "A menor pausa entre duas rajadas. A maior chega a 2,5 vezes esse tempo.",
+      "reload": "Com quantos tiros sobrando ele aproveita uma pausa para recarregar. Em zero, só quando acaba.",
+      "range": "De que distância ele atira.",
+      "react": "O tempo até abrir fogo em quem acabou de ver. Pode levar até 0,4 s a mais.",
+      "track": "A rapidez com que a mira acompanha um alvo.",
+      "lead": "O quanto ele compensa o movimento do alvo.",
+      "memory": "Por quanto tempo ele fica em alerta depois de perder alguém de vista.",
+      "speed": "A velocidade do bot quando corre.",
+      "aim": "Não tem efeito na versão 1.0.0. A escala está no programa, mas os bots não usam esse número.",
+      "near": "O mais perto que ele gosta de ficar.",
+      "far": "O mais longe que ele gosta de ficar. É sempre pelo menos 1 m maior que a mínima.",
+      "roll": "A chance de rolar quando alguém mira nele.",
+      "dodge": "O tempo entre uma esquiva e a próxima.",
+      "evade": "A chance de rolar para longe quando uma criatura chega muito perto.",
+      "skill": "A disposição para usar as habilidades do personagem.",
+      "arms": "A chance de ganhar uma arma especial em cada vida. Na Delegacia, na Casa dos Baker e no Vilarejo, só depois que a primeira aparecer no mapa.",
+      "capsules": "A chance de ganhar uma cápsula de vírus em cada vida. Com mais cápsulas, a criatura é mais forte.",
+      "items": "Até onde ele vai atrás de ervas e munição. Cápsulas e armas especiais ele busca sempre.",
+      "bowSkill": "A disposição da criatura para usar as habilidades dela.",
+      "bowThink": "Quanto ela demora, em média, para usar uma habilidade que já está pronta.",
+      "bowCombo": "Quantos golpes ela dá antes de descansar.",
+      "bowRest": "Quanto ela descansa depois de uma sequência. É a hora de fugir ou de revidar.",
+      "bowSpeed": "100% é a velocidade da criatura no jogo.",
+      "bowReact": "Quanto ela demora para reagir. Nos níveis prontos, é zero.",
+      "bowMemory": "Por quanto tempo ela ainda procura quem sumiu de vista."
+    },
+    "lists": "Listas de ajustes",
+    "groups": {
+      "both": "Os dois lados",
+      "human": "Humano",
+      "bow": "BOW"
+    },
+    "ready": "Com os números de {level}. Mexa em um ajuste para passar à Personalizada.",
+    "own": "Personalizada, a partir de {level}.",
+    "reset": "Voltar aos números de {level}",
+    "alts": [
+      "Opções, aba Bots, com a dificuldade Personalizada e os ajustes de Humano.",
+      "Opções, aba Bots, com a dificuldade Personalizada e os ajustes de BOW."
+    ]
+  },
+  "benchNote": "O desenho usa só os números, no ritmo mais rápido que eles permitem. Na partida, o bot também anda, recarrega, perde você de vista e tem humor próprio. As marcas embaixo de cada escala são os quatro níveis prontos.",
+  "table": {
+    "open": "Tabela dos 33 ajustes, nível por nível",
+    "setting": "Ajuste"
+  },
+  "custom": {
+    "title": "Personalizada: 33 ajustes",
+    "intro": "Ela começa como uma cópia do nível em uso. São 4 ajustes que valem sempre, 22 para o bot humano e 7 para a BOW, a criatura que ele vira ao morrer. Todas as listas valem ao mesmo tempo.",
+    "try": "Mexa nas escalas, e a bancada acima acompanha. É uma demonstração: nada daqui vai para o seu PC."
+  },
+  "host": {
+    "title": "Hospedar para amigos",
+    "intro": "O servidor fica no seu PC. Ele começa fechado, abre quando você manda e fecha junto com o launcher. Cabem até 6 na partida, entre pessoas e bots.",
+    "rows": [
+      [
+        "Rede",
+        "padrão: a VPN que está ligada",
+        "Onde os amigos encontram você. Todos precisam estar na mesma rede: Radmin VPN, outra VPN que junte os PCs ou a rede de casa. A rede de casa nunca é escolhida sozinha."
+      ],
+      [
+        "Abrir servidor e jogar",
+        "",
+        "Abre o servidor e o jogo de uma vez. Na primeira vez, o Windows pede permissão para a regra do firewall. Com o Firewall do Windows desligado, o servidor não abre para os amigos."
+      ],
+      [
+        "Querem entrar",
+        "",
+        "Cada pedido vira uma linha com Aceitar e Recusar. Quem você aceita passa a entrar direto, sem pedir de novo."
+      ],
+      [
+        "Todos em Partida Padrão",
+        "",
+        "No jogo, todos vão em Partida Padrão > Organizar partida. Não precisa de senha. A partida começa quando você e cada amigo com o jogo aberto estiverem procurando. Quem demora mais de 1 minuto fica para a próxima."
+      ],
+      [
+        "Quem está aqui",
+        "",
+        "Mostra em que ponto cada amigo está: Com o jogo aberto, Procurando partida, Na sala, Na partida ou Sem resposta."
+      ],
+      [
+        "Duração",
+        "padrão: 5 minutos",
+        "As mesmas dez opções da partida com bots. Vale nas partidas em que você está."
+      ],
+      [
+        "Completar a Partida Padrão com bots",
+        "padrão: Não",
+        "Os bots ocupam os lugares que sobrarem, e nenhum amigo fica de fora por causa deles. Dá para mudar com o servidor aberto. Uma partida que já começou não muda."
+      ],
+      [
+        "Fechar para os amigos",
+        "",
+        "Encerra a partida de todos. A lista de quem você aceitou fica guardada."
+      ]
+    ],
+    "link": "Passo a passo para jogar com amigos"
+  },
+  "join": {
+    "title": "Entrar no jogo de um amigo",
+    "intro": "A tela mostra os servidores abertos na sua rede, pelo nome de quem hospeda. Normalmente, ninguém digita endereço.",
+    "rows": [
+      [
+        "Aberto",
+        "",
+        "Escolha o servidor para pedir a entrada, com o seu jogo fechado. Quando o pedido é aceito, o jogo abre sozinho, já no servidor certo."
+      ],
+      [
+        "Sala aberta, 3 de 6",
+        "",
+        "Esse amigo está com uma sala com senha aberta. O número mostra quantas pessoas já entraram nela."
+      ],
+      [
+        "Esperando Ana aceitar você",
+        "até 15 minutos",
+        "O pedido fica de pé enquanto você espera, e dá para cancelar."
+      ],
+      [
+        "Outra versão",
+        "",
+        "As versões do RE:NASCIDO de vocês não se entendem. Atualizem as duas para jogar juntos."
+      ],
+      [
+        "Digitar o endereço",
+        "",
+        "Este campo só aparece quando a busca não acha ninguém em 8 segundos, ou quando não há VPN ligada."
+      ]
+    ]
+  },
+  "password": {
+    "title": "Sala com senha",
+    "intro": "É opcional, para quem quer escolher o mapa ou os times. A sala é criada dentro do jogo, em Partida com Senha.",
+    "rows": [
+      [
+        "Só para pessoas",
+        "",
+        "Nunca entram bots, seja qual for a opção ligada no launcher. São necessárias pelo menos 2 pessoas, e o dono da sala começa quando todos os outros estiverem prontos."
+      ],
+      [
+        "A senha aparece sozinha",
+        "",
+        "São quatro números e uma letra. Ela aparece no launcher e no painel F8 de quem hospeda e de cada amigo aceito. Mais ninguém recebe."
+      ],
+      [
+        "Ctrl+V digita a senha",
+        "",
+        "No jogo, o amigo vai em Partida com Senha > Entrar na Sala, clica na caixa e aperta Ctrl+V. O jogo não aceita colar, então o RE:NASCIDO digita. Com a tecla do painel desligada, isso não funciona."
+      ],
+      [
+        "15 minutos de espera",
+        "",
+        "É quanto a sala pode ficar parada. Depois disso, o jogo fecha a sala. A Duração do launcher só vale nela se quem hospeda criou a sala."
+      ]
+    ]
+  },
+  "friends": {
+    "title": "Amigos",
+    "intro": "A lista se monta sozinha, com quem você aceitou e com quem deixou você entrar. Cabem até 200 pessoas.",
+    "rows": [
+      [
+        "Conhecidos",
+        "",
+        "Cada pessoa com o último dia em que apareceu. Quem está com o servidor aberto, ou jogando no seu, sobe para Agora na rede."
+      ],
+      [
+        "Apelido",
+        "até 16 caracteres",
+        "Troca o nome da pessoa só no seu launcher. Ninguém mais vê."
+      ],
+      [
+        "Quando quiser entrar",
+        "",
+        "Entra direto, Pergunta antes ou Bloqueado. Quem você aceitou fica em Entra direto. Quem abriu o servidor para você começa em Pergunta antes."
+      ],
+      [
+        "Bloqueados",
+        "",
+        "A pessoa não entra, e os pedidos dela são recusados sem avisar você."
+      ],
+      [
+        "Tirar do servidor",
+        "",
+        "Tira a pessoa agora, mas ela continua na lista e pode pedir de novo depois de 30 segundos."
+      ],
+      [
+        "Tirar da lista",
+        "",
+        "Na próxima vez, essa pessoa precisa pedir para entrar de novo."
+      ]
+    ]
+  },
+  "panel": {
+    "title": "O painel F8, por cima do jogo",
+    "intro": "F8 abre e fecha. No controle, segure View + Menu por meio segundo. O jogo não pausa, então abra em um lugar seguro.",
+    "caption": "Painel sobre uma partida, com nomes de exemplo. Imagens do jogo: Capcom.",
+    "rows": [
+      [
+        "Dificuldade",
+        "vale na hora",
+        "Os quatro níveis e a Personalizada, sem reiniciar nada, até no meio da partida. Os números da Personalizada você muda no launcher. Com amigos, esta linha só aparece se os bots estiverem ligados."
+      ],
+      [
+        "Bots, Mapa e Duração",
+        "reinicia o servidor",
+        "Só quando você joga com bots, sem amigos. Escolha e confirme em Aplicar mudanças. O servidor reinicia e você sai da partida. O painel pergunta antes."
+      ],
+      [
+        "Desligar servidor",
+        "pergunta antes",
+        "Encerra a partida. Com o servidor aberto, a linha é Fechar para os amigos, e a partida termina para todos."
+      ],
+      [
+        "Aceitar ou Recusar",
+        "vale na hora",
+        "O pedido de um amigo vira as duas primeiras linhas do painel. Acima delas, você vê onde cada pessoa está."
+      ],
+      [
+        "Completar Partida Padrão com bots",
+        "vale na próxima partida",
+        "Liga ou desliga os bots nos lugares que sobram. A partida em andamento não muda."
+      ],
+      [
+        "Digitar a senha no jogo",
+        "só com uma sala aberta",
+        "O painel escreve a senha na caixa do jogo, ou copia para você mandar a um amigo."
+      ],
+      [
+        "No servidor de um amigo",
+        "",
+        "O painel só tem Voltar ao jogo, Abrir o RE:NASCIDO e, se houver sala, a senha. Nada da partida muda por ali."
+      ]
+    ],
+    "note": "O painel é uma janela do launcher sobre o jogo. Ele não aparece em tela cheia exclusiva: nesse caso, use janela sem bordas. <trouble>O que fazer se o F8 não abrir</trouble>."
+  },
+  "look": {
+    "title": "Visual do RE:NASCIDO",
+    "intro": "Troca a logo e o menu dentro do jogo. É só aparência: a partida continua igual.",
+    "rows": [
+      [
+        "Visual do RE:NASCIDO",
+        "padrão: Sim",
+        "Muda a logo do título, 4 telas de carregamento, 3 telas de resultado e alguns textos. Os textos só mudam com o jogo em português ou em inglês. Para ligar ou desligar, feche o jogo antes."
+      ],
+      [
+        "Pular a abertura do jogo",
+        "padrão: Não",
+        "Passa sozinho pelas logos e pelo aviso e chega ao menu. Só age com o jogo na frente."
+      ]
+    ],
+    "note": "As imagens são montadas no seu PC, a partir do seu próprio jogo, e entram em um arquivo novo. Se outro mod já usa esse lugar, o RE:NASCIDO não mexe nele, e o visual, o Passe Premium e os pacotes ficam de fora."
+  },
+  "source": {
+    "title": "Origem do jogo",
+    "intro": "O jogo não vem com o RE:NASCIDO. Você precisa ter o Resident Evil Re:Verse, e esta opção diz onde ele está. Dá para trocar depois, com o jogo fechado.",
+    "rows": [
+      [
+        "Steam",
+        "padrão",
+        "O launcher acha o jogo na sua biblioteca e abre pela Steam. As conquistas são as do seu perfil. Se o jogo não estiver instalado, há um botão para a página de instalação da própria Steam."
+      ],
+      [
+        "Externo",
+        "",
+        "Para o jogo que está em uma pasta do PC, fora da Steam. É a pasta que tem o arquivo re_chunk_000.pak. Pastas de rede são recusadas."
+      ]
+    ],
+    "more": "O que muda com Externo",
+    "list": [
+      "As conquistas ficam só neste PC, e quem avisa é o RE:NASCIDO.",
+      "Testar tudo não confere a versão do jogo.",
+      "Se a pasta já tem uma configuração em steam_settings, o launcher pode acrescentar nela uma linha e uma lista de conquistas. O arquivo original fica guardado e volta quando você remove o programa."
+    ]
+  },
+  "account": {
+    "title": "Colocar a conta no máximo",
+    "intro": "É opcional e vem desligado. O programa pergunta antes, e o jogo precisa estar fechado.",
+    "rows": [
+      [
+        "Colocar a conta no máximo",
+        "vem desligado",
+        "O Passe de Batalha vai ao nível 120 e os pontos vão a 999.999. Todos os itens do save são liberados, e todas as moedas RE vão ao último nível. Enquanto estiver ligado, os pontos voltam a 999.999 cada vez que o jogo abre."
+      ],
+      [
+        "Voltar ao meu progresso",
+        "",
+        "O progresso de antes fica guardado, e esta opção o traz de volta. O que você jogou depois se perde."
+      ]
+    ],
+    "more": "Antes de decidir",
+    "list": [
+      "A conquista do nível 10 do Passe de Batalha também é liberada. Com a origem Steam, ela aparece no seu perfil e continua lá, mesmo que você volte ao progresso antigo.",
+      "Remover o programa não desfaz a conta no máximo. Se quiser o progresso antigo, escolha Voltar ao meu progresso antes de remover."
+    ]
+  },
+  "pass": {
+    "title": "Passe Premium e pacotes",
+    "intro": "São duas opções separadas, e as duas já vêm ligadas. Cada mudança vale na próxima vez que o jogo abrir pelo launcher.",
+    "rows": [
+      [
+        "Liberar o Passe Premium",
+        "padrão: Sim",
+        "Libera a parte Premium do Passe de Batalha. O seu nível não muda."
+      ],
+      [
+        "Liberar todos os pacotes",
+        "padrão: Sim",
+        "Libera os 8 pacotes de visuais que eram vendidos à parte. Desligado, eles ficam bloqueados."
+      ]
+    ],
+    "note": "Os dois saem do jogo quando você remove o RE:NASCIDO. <security>O que o programa muda no seu PC</security>."
+  },
+  "achievements": {
+    "title": "Conquistas",
+    "intro": "As 12 conquistas do jogo, com o que cada uma pede. Você pode ganhar jogando, liberar pelo launcher ou bloquear de novo.",
+    "rows": [
+      [
+        "Liberar todas",
+        "",
+        "Libera de uma vez as que faltam. O jogo precisa estar fechado."
+      ],
+      [
+        "Uma por uma",
+        "",
+        "Marque cada linha como Liberada ou Bloqueada. Nada muda até você escolher Aplicar mudanças."
+      ],
+      [
+        "Com a origem Steam",
+        "",
+        "As conquistas são as do seu perfil, que os seus amigos podem ver. A Steam precisa estar aberta, e o programa pergunta antes. As que você bloquear perdem a data em que foram ganhas."
+      ],
+      [
+        "Com a origem Externo",
+        "",
+        "Nada sai do PC. Quando você ganha uma conquista jogando, o nome dela aparece no canto da tela, com um som. A opção Avisar no jogo ao conquistar desliga esse aviso."
+      ]
+    ],
+    "open": "Como ganhar cada uma das 12",
+    "list": [
+      [
+        "Sobreviventes de Raccoon City",
+        "Termine em 1º uma vez com cada um: Chris, Jill, Leon, Claire, Ada e Hunk."
+      ],
+      [
+        "Abate M-m-monstruoso",
+        "Faça uma sequência de 5 abates."
+      ],
+      [
+        "Acaba com Eles",
+        "Faça 10 abates em uma só partida."
+      ],
+      [
+        "Você Vai se Arrepender Disso",
+        "Vingue-se como criatura duas vezes em uma partida."
+      ],
+      [
+        "Eu Gosto É das Criaturas",
+        "Morra como humano 5 vezes em uma partida."
+      ],
+      [
+        "Desafiante em Ascensão",
+        "Chegue ao nível 10 no Passe de Batalha."
+      ],
+      [
+        "Grandes Esperanças",
+        "Conclua o tutorial."
+      ],
+      [
+        "Já Virou Veterano",
+        "Chegue a 1.300 de MMR."
+      ],
+      [
+        "Oficial em Treinamento",
+        "Termine entre os 3 primeiros no R.P.D."
+      ],
+      [
+        "Jacaré de Esgoto Honorário",
+        "Termine entre os 3 primeiros na Casa dos Baker."
+      ],
+      [
+        "Finalizando o Serviço",
+        "Derrote um jogador com o golpe final de uma criatura."
+      ],
+      [
+        "Hehehe, Obrigado!",
+        "Gaste 10.000 PR."
+      ]
+    ]
+  },
+  "test": {
+    "title": "Testar tudo",
+    "intro": "Um botão em Opções, aba Sistema, confere o que o launcher precisa para funcionar. Cada linha sai certa, com aviso ou com problema. O teste não conserta nada, e só vê este PC, nunca o do amigo.",
+    "rows": [
+      [
+        "Jogo",
+        "",
+        "Se o jogo está no PC e na versão testada. Pela Steam, também se ela está instalada e aberta."
+      ],
+      [
+        "Visual do RE:NASCIDO",
+        "",
+        "Se o visual está no jogo ou não."
+      ],
+      [
+        "Endereço do servidor",
+        "",
+        "Se a Steam ainda aponta o jogo para outro servidor."
+      ],
+      [
+        "Servidor",
+        "",
+        "Se ele responde. Se estiver desligado, liga por um instante, só neste PC, e desliga de novo."
+      ],
+      [
+        "Rede e Firewall do Windows",
+        "",
+        "Se há uma VPN ligada, que só faz falta para jogar com amigos, e se o firewall tem a permissão. O firewall só é conferido quando existe uma rede para abrir. Com o servidor ligado para os amigos, uma linha a mais diz se ele está aberto."
+      ],
+      [
+        "Painel no jogo",
+        "",
+        "A tecla do painel, ou por que ela não funciona."
+      ]
+    ],
+    "note": "Se o jogo não abrir, o launcher faz esse teste sozinho e mostra só o que falhou. <trouble>Solução de problemas</trouble>."
+  },
+  "controller": {
+    "title": "Teclas e controle",
+    "intro": "O launcher e o painel F8 funcionam com teclado, mouse ou um controle no padrão XInput, o dos controles de Xbox.",
+    "rows": [
+      [
+        "Tecla",
+        "padrão: F8",
+        "A tecla que abre o painel no jogo: de F5 a F11, ou Desligado."
+      ],
+      [
+        "Botões do controle",
+        "padrão: View + Menu",
+        "Segure os dois juntos por meio segundo. As outras opções são L3 + R3 e Desligado."
+      ],
+      [
+        "Mostrar avisos rápidos no jogo",
+        "padrão: Sim",
+        "Avisos curtos no alto do jogo, como quando um amigo quer entrar."
+      ],
+      [
+        "Ver como fica",
+        "",
+        "Mostra o painel na hora, no canto da tela. Esc fecha."
+      ]
+    ],
+    "keys": {
+      "title": "Teclas do launcher",
+      "head": [
+        "Ação",
+        "Teclado e mouse",
+        "Controle"
+      ],
+      "rows": [
+        [
+          "Mover",
+          "Setas ou W A S D, mouse",
+          "Direcional ou analógico esquerdo"
+        ],
+        [
+          "Confirmar",
+          "Enter ou Espaço, clique",
+          "A"
+        ],
+        [
+          "Voltar",
+          "Esc ou Backspace, botão direito",
+          "B"
+        ],
+        [
+          "Trocar de aba",
+          "Q e E",
+          "LB e RB"
+        ],
+        [
+          "Reiniciar o servidor, quando uma mudança pede",
+          "R",
+          "X"
+        ],
+        [
+          "Copiar a senha da sala",
+          "C",
+          "Não tem"
+        ]
+      ]
+    }
+  },
+  "languages": {
+    "title": "Três idiomas",
+    "intro": "Português, inglês e espanhol, no launcher e no painel F8.",
+    "rows": [
+      [
+        "Idioma",
+        "padrão: o do Windows",
+        "Muda na hora, sem reabrir o programa. Se o Windows não estiver em português nem em espanhol, o launcher começa em inglês."
+      ]
+    ],
+    "speak": "Veja a mesma tela em outro idioma",
+    "names": {
+      "pt": "Português",
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "update": {
+    "title": "Atualizar, avançado e remover",
+    "intro": "Ao abrir, o launcher consulta a página do projeto no GitHub e avisa se há uma versão nova. Só versões finais são oferecidas.",
+    "rows": [
+      [
+        "Procurar atualização",
+        "",
+        "Faz a consulta quando você quiser. Se você aceitar a atualização, o arquivo é baixado do GitHub, comparado com o que foi publicado e só então aberto. O jogo precisa estar fechado."
+      ],
+      [
+        "Reportar um bug",
+        "",
+        "Abre no navegador a <issues>página de relatos do projeto</issues>, no GitHub."
+      ],
+      [
+        "Sobre",
+        "",
+        "O que é o projeto, a origem dele, o texto legal e o endereço da página."
+      ],
+      [
+        "Remover o RE:NASCIDO",
+        "",
+        "Tira do jogo o visual, o Passe Premium e os pacotes, e do PC as regras do firewall, os atalhos e o programa. O progresso no jogo e as conquistas ficam como estiverem. <security>Tudo o que sai e o que fica</security>."
+      ]
+    ],
+    "advanced": {
+      "title": "Avançado",
+      "intro": "Quase ninguém precisa mexer aqui.",
+      "rows": [
+        [
+          "Quem hospeda",
+          "padrão: Você",
+          "Bot gravado repete uma partida gravada, com 1 bot."
+        ],
+        [
+          "Conteúdo do jogo",
+          "padrão: Update 3.5",
+          "Quais personagens o jogo mostra. Com um conteúdo mais novo que o 3.5, o jogo diz que existe outra versão e derruba a conexão."
+        ],
+        [
+          "Ligar só o servidor",
+          "",
+          "Liga o servidor sem abrir o jogo."
+        ],
+        [
+          "Registro técnico",
+          "",
+          "O que o servidor anotou, para quem for ajudar você. Ele tem nomes e endereços de rede: não cole tudo em um relato público."
+        ],
+        [
+          "Remover regras",
+          "",
+          "Tira as regras do firewall. Só aparece quando elas existem e o servidor está fechado."
+        ],
+        [
+          "Remover atalho",
+          "",
+          "Tira ou cria de novo o atalho do programa."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "title": "Frequently asked questions",
+    "description": "Short answers about RE:NASCIDO: what you need, playing alone or with friends, progress, antivirus, controllers, Linux, updating and removing."
+  },
+  "title": "Frequently asked questions",
+  "lead": "Short answers. Where something has not been tested, or nobody knows, it says so.",
+  "search": "Search the questions",
+  "clear": "Clear",
+  "topics": "Topics",
+  "count": "{n, plural, one {# question} other {# questions}}",
+  "found": "{n, plural, =0 {No questions found} one {# question found} other {# questions found}}",
+  "empty": "Try another word, such as friends, antivirus or controller.",
+  "all": "Show all",
+  "copy": "Copy the address of this answer",
+  "copied": "Address copied",
+  "notCopied": "It could not be copied. The address is in the browser's address bar.",
+  "groups": {
+    "game": "The game",
+    "project": "The project",
+    "alone": "Playing alone",
+    "friends": "Playing with friends",
+    "account": "Progress and account",
+    "safety": "Safety",
+    "everyday": "Language, controller and system",
+    "upkeep": "Updating, removing and sharing"
+  },
+  "items": {
+    "what-it-does": {
+      "q": "What is RE:NASCIDO for?",
+      "a": [
+        "The official Resident Evil Re:Verse server was shut down, and without it the game doesn't get past the connection screen. RE:NASCIDO runs a server on your PC and opens the game already pointed at it.",
+        "That is why the game has to be opened from the launcher. Opened on its own, it doesn't know which server to join."
+      ],
+      "words": "official server closed offline connection failed network launcher"
+    },
+    "game-included": {
+      "q": "Is the game included?",
+      "a": [
+        "No. You need to have Resident Evil Re:Verse on your PC, through Steam or in a folder. The project doesn't distribute the game.",
+        "The game's page on Steam says that distribution of the game would end on March 3, 2025."
+      ],
+      "words": "buy store download come with"
+    },
+    "game-version": {
+      "q": "Which version of the game works?",
+      "a": [
+        "The tested one is build 11027038 on Steam. With another one, <b>Run tests</b> shows a warning. With the game in a folder, the version isn't checked.",
+        "If the files are from another version, the server may not start with bots, because their maps are made from your game. Matches between people don't need those maps."
+      ],
+      "words": "build compatible old updated"
+    },
+    "steam-or-folder": {
+      "q": "Does it work with the game on Steam or in a folder?",
+      "a": [
+        "With both. Under <b>Game source</b>, choose <b>Steam</b> or <b>External</b>. With External, the right folder is the one that has the file re_chunk_000.pak.",
+        "You can change it later in <b>Options</b>, <b>Game</b> tab, with the game closed."
+      ],
+      "alt": "Launcher options, Game tab, with the Game source row selected and set to Steam.",
+      "words": "external path directory game not found"
+    },
+    "official": {
+      "q": "Is this an official project?",
+      "a": [
+        "No. It is a fan project, not affiliated with, endorsed by or authorized by Capcom. Resident Evil and Re:Verse are trademarks of Capcom.",
+        "The full text is in the <legal>legal notice</legal>."
+      ],
+      "words": "capcom authorized legal rights"
+    },
+    "who": {
+      "q": "Who makes RE:NASCIDO?",
+      "a": [
+        "Fans of the game. The code is open, under the MIT license, and it is on <repo>GitHub</repo>. Anyone can read it, check it and report problems there."
+      ],
+      "words": "author creator team developer open source"
+    },
+    "price": {
+      "q": "Does it cost anything?",
+      "a": [
+        "No. It is free and non-commercial. There is one program, with everything in it, for whoever hosts and whoever joins.",
+        "If somebody charged you for it, it wasn't the project."
+      ],
+      "words": "price free paid money donation"
+    },
+    "public-server": {
+      "q": "Is there a public server or ranked play?",
+      "a": [
+        "No. Each match runs on the PC of whoever hosts, and only people that person accepts can join. There is no search for players you don't know.",
+        "There is no leaderboard either. The match statistics that the game sends to the server are thrown away."
+      ],
+      "words": "ranking rank matchmaking online worldwide strangers"
+    },
+    "takedown": {
+      "q": "Could RE:NASCIDO be taken down?",
+      "a": [
+        "Yes. It is an unofficial project, and nobody can guarantee that its GitHub page or this site will stay up.",
+        "The server for the matches is the player's own PC, not a computer of the project. The installed program only asks GitHub whether there is a new version."
+      ],
+      "words": "dmca shut down close capcom future"
+    },
+    "alone": {
+      "q": "Can I play alone?",
+      "a": [
+        "Yes, against 1 to 5 bots. In the launcher, choose <b>Play with bots</b> and <b>Open the game</b>. In the game, go to <b>Standard Match</b> and <b>Start Matchmaking</b>. The bots join by themselves."
+      ],
+      "alt": "The Play with bots page of the launcher, with 5 bots, the Custom difficulty and the first of its settings.",
+      "words": "solo single player offline"
+    },
+    "offline": {
+      "q": "Do I need the internet to play with bots?",
+      "a": [
+        "The server runs on your PC, and RE:NASCIDO sends nothing about the match outside it. It only asks GitHub whether there is a new version.",
+        "Playing with no connection at all has not been tested. Steam and the game itself may have their own requirements."
+      ],
+      "words": "offline connection wifi"
+    },
+    "bots": {
+      "q": "What can the bots do?",
+      "a": [
+        "They walk the map, aim, shoot, reload, dodge, and use abilities and special weapons. They look for herbs, ammo and virus capsules. After dying, they come back as a creature.",
+        "Three abilities are left out: a bot Hunk doesn't turn invisible or use the blade, and a bot Ada doesn't use the hook.",
+        "There are four ready-made difficulties. In <b>Custom</b>, you can change 33 settings. The rest is in <features>Features</features>."
+      ],
+      "words": "ai intelligence difficulty nightmare hard easy characters"
+    },
+    "map-and-time": {
+      "q": "Can I choose the map and the duration?",
+      "a": [
+        "Against bots, yes. There are five maps, or <b>Random</b>: the police station, the Baker House, the village, the tutorial and the training area. Choosing the map is still experimental.",
+        "The duration has ten options, from 1 to 30 minutes, and the default is 5. It also works with friends."
+      ],
+      "words": "time clock minutes length stage rpd police"
+    },
+    "friends": {
+      "q": "Can I play with friends in another city?",
+      "a": [
+        "Yes, if everyone is on the same <radmin>Radmin VPN</radmin> network, or on another VPN that connects the PCs. People in the same house can use the home network.",
+        "Radmin VPN belongs to another company and doesn't come with RE:NASCIDO."
+      ],
+      "words": "radmin vpn hamachi online distance internet"
+    },
+    "hosting": {
+      "q": "How does a friend join my match?",
+      "a": [
+        "You choose <b>Host for friends</b> and <b>Open server and play</b>. Your friend chooses <b>Join a friend's game</b>, finds your name in the list and asks to join. You accept in the launcher or with F8.",
+        "Then, in the game, everyone goes to <b>Standard Match</b> and <b>Start Matchmaking</b>. Every step is in <download>Download and how to play</download>."
+      ],
+      "alt": "The Host for friends page, with a request from Dani and the Accept and Refuse buttons. Beto is already searching for a match.",
+      "words": "host invite accept call server"
+    },
+    "ip": {
+      "q": "Do I have to share my IP or open ports on the router?",
+      "a": [
+        "No. The server shows up in the list under the name of whoever hosts. The field to type an address only appears when the search finds nobody, or when no VPN is on.",
+        "Opening ports on the router doesn't help: the server only accepts connections from the local network and from VPNs."
+      ],
+      "words": "port forwarding nat 5080 5070 5071 address"
+    },
+    "how-many": {
+      "q": "How many people fit in a match?",
+      "a": [
+        "There are six seats, for people and bots together. Without bots, a match with friends starts with at least two people searching.",
+        "To fill the seats that are left, turn on <b>Fill the Standard Match with bots</b>. That option is off by default."
+      ],
+      "words": "players limit maximum minimum 6 bots with friends fill"
+    },
+    "passcode": {
+      "q": "What is the Passcode Match for?",
+      "a": [
+        "For choosing the map or the teams with your friends. It is optional: the Standard Match has no password.",
+        "The room password shows up by itself in the launcher and in the F8 panel of everyone you accepted. Only people play there, never bots, and it takes at least two."
+      ],
+      "words": "room teams private password code ctrl+v"
+    },
+    "host-leaves": {
+      "q": "What happens if the host leaves?",
+      "a": [
+        "The match ends for everyone. The server is on the host's PC and closes together with the launcher."
+      ],
+      "words": "disconnect drop close quit"
+    },
+    "progress": {
+      "q": "Does RE:NASCIDO change my progress?",
+      "a": [
+        "The launcher only touches points, level and items if you choose <b>Max out the account</b>. Your earlier progress is kept.",
+        "With the game in a folder there is one more case: the launcher keeps the list of achievements the same as the one in the game's save, and may mark an achievement there without asking."
+      ],
+      "words": "save lose level points items skins"
+    },
+    "max-account": {
+      "q": "What does “Max out the account” do?",
+      "a": [
+        "It takes the Battle Pass to level 120 and the points to 999,999, unlocks the items in the save and puts the RE Coins at their last level. It is optional and asks first.",
+        "<b>Restore my progress</b> brings back what you had, and what you played after that is lost. The achievement for Battle Pass level 10 is unlocked too and, on Steam, it stays even if you go back."
+      ],
+      "words": "unlock everything level 120 points re coins undo"
+    },
+    "premium-pass": {
+      "q": "Are the Premium Pass and the packs unlocked?",
+      "a": [
+        "Yes, when the game is opened from the launcher. The Premium Pass and the 8 costume packs that were sold separately are on by default. Your level in the Pass doesn't change.",
+        "Each one has its own option in <b>Options</b>, <b>Game</b> tab. A change takes effect the next time the game opens."
+      ],
+      "words": "dlc skins costumes outfits battle pass paid"
+    },
+    "achievements": {
+      "q": "Do achievements work?",
+      "a": [
+        "The launcher shows the game's 12 achievements and lets you unlock or lock each one.",
+        "With Steam, they are the ones on your profile, which your friends can see. The launcher asks before changing them, and an achievement you lock again loses its date. With the game in a folder, none of this leaves your PC."
+      ],
+      "alt": "The Achievements page of the launcher, with 5 of 12 unlocked and the list of them.",
+      "words": "trophies steam profile 100%"
+    },
+    "windows-warning": {
+      "q": "Windows showed a warning. What now?",
+      "a": [
+        "The warning appears because the file has no digital signature. If it came from the <release>project's page</release>, click <b>More info</b> and then <b>Run anyway</b>.",
+        "If it came from anywhere else, delete it and download it from the project's page."
+      ],
+      "words": "smartscreen protected your pc blue screen blocked"
+    },
+    "antivirus": {
+      "q": "My antivirus flagged the file. What do I do?",
+      "a": [
+        "Don't allow the file and don't create an exception. This has happened with test versions, and nobody can promise it won't happen again.",
+        "<issues>Open an issue on GitHub</issues> with the name of the antivirus and the name it gave to the problem."
+      ],
+      "words": "virus defender quarantine false positive malware safe"
+    },
+    "changes": {
+      "q": "What does it change on my PC?",
+      "a": [
+        "It installs only in your Windows account, without administrator rights, and creates two shortcuts. In the game folder it puts new files and changes none of the original ones. When you host, it creates a firewall permission.",
+        "While the game is open, it reads match data in memory and makes up to four kinds of small change. Closing the game undoes all of them. The full list is in <security>Security and how it works</security>."
+      ],
+      "words": "install files memory firewall registry administrator safe"
+    },
+    "privacy": {
+      "q": "Does it send my data anywhere?",
+      "a": [
+        "The program doesn't send your data to the project. It asks GitHub whether there is a new version and, like any website, GitHub sees your IP. With friends, only your PCs talk to each other.",
+        "Your PC keeps logs with names, network addresses and match times. They go away with the program.",
+        "Whether the game itself still contacts any Capcom address, we don't know."
+      ],
+      "words": "privacy tracking telemetry logs collect"
+    },
+    "strangers": {
+      "q": "Can someone join without my permission?",
+      "a": [
+        "Only people you accepted get in. Each person has a key of their own, made by the launcher, and using somebody else's name or address isn't enough.",
+        "With bots, the server only answers your own PC. It opens to the network only when you tell it to."
+      ],
+      "words": "hack intruder block accept key"
+    },
+    "steam-account": {
+      "q": "Could my Steam account be penalized?",
+      "a": [
+        "We don't know, and the project makes no promise about it. It isn't authorized by Capcom and has no connection with Steam.",
+        "What can be said is what it does: it opens the game with one of the game's own options, puts a new file in the game folder, makes small changes in memory while the game is open, and only touches the achievements on your profile after asking."
+      ],
+      "words": "ban banned vac suspended risk"
+    },
+    "languages": {
+      "q": "Which languages does it support?",
+      "a": [
+        "The launcher and the F8 panel are in Portuguese, English and Spanish, and switching takes effect right away.",
+        "Inside the game, the texts of the RE:NASCIDO look exist only in Portuguese and English. With the game in Spanish, the original texts stay and only the pictures change."
+      ],
+      "words": "translation portuguese english spanish"
+    },
+    "controller": {
+      "q": "Does it work with a controller?",
+      "a": [
+        "The launcher and the in-game panel work with Xbox-style controllers (XInput). With the game in front, hold <b>View + Menu</b> for half a second to open the panel.",
+        "With a PlayStation controller and no other program, this has not been confirmed."
+      ],
+      "words": "xbox playstation ps4 ps5 dualshock dualsense gamepad joystick"
+    },
+    "mods": {
+      "q": "Can I use other mods?",
+      "a": [
+        "If another mod already uses the file re_chunk_000.pak.patch_001.pak, RE:NASCIDO leaves it alone. In that case the look, the Premium Pass and the packs stay out.",
+        "Other combinations have not been tested."
+      ],
+      "words": "modding pak skin look conflict"
+    },
+    "linux": {
+      "q": "Does it run on Linux or on the Steam Deck?",
+      "a": [
+        "Version 1.0.0 is made for 64-bit Windows 10 or 11. It has not been tested on Linux or on the Steam Deck, and there is no version made for them.",
+        "If you try it, tell us how it went in a <issues>GitHub issue</issues>."
+      ],
+      "words": "proton wine steamos mac requirements windows 7"
+    },
+    "update": {
+      "q": "How do I update?",
+      "a": [
+        "The launcher looks for new versions every time it opens and tells you when there is one. With the game closed, choose <b>Update now</b>. The downloaded file only opens if it is identical to the one published on GitHub.",
+        "You and your friends need the same version to play together. What changed in each one is in <news>What's new</news>."
+      ],
+      "words": "upgrade new version other version"
+    },
+    "remove": {
+      "q": "How do I remove it?",
+      "a": [
+        "In <b>Options</b>, <b>System</b> tab, choose <b>Remove RE:NASCIDO</b>. The program, the shortcuts, the firewall permission, the look, the Premium Pass and the packs all go away.",
+        "Your progress in the game stays as it is. If the account is maxed out and you want the old one, choose <b>Restore my progress</b> first."
+      ],
+      "words": "uninstall delete"
+    },
+    "share": {
+      "q": "Can I give the program to a friend?",
+      "a": [
+        "Yes, the MIT license allows it. It is better to send the address of the <download>download page</download>, so your friend gets the same file that was published.",
+        "That goes for RE:NASCIDO. The game isn't part of it, and each person needs to have the game on their own PC."
+      ],
+      "words": "send distribute link license"
+    }
+  },
+  "end": {
+    "title": "Your question isn't here",
+    "text": "If something doesn't work, start with the symptoms in Troubleshooting. To ask something else or report a problem, open an issue on GitHub.",
+    "note": "Issues are public. Don't paste the whole technical log there: it has names and network addresses.",
+    "troubleshooting": "Troubleshooting",
+    "issues": "Open an issue on GitHub"
+  },
+  "caption": "Screen of RE:NASCIDO, with example names. Game images: Capcom."
+}

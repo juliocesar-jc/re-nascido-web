@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "title": "Perguntas frequentes",
+    "description": "Respostas curtas sobre o RE:NASCIDO: o que é preciso ter, jogar sozinho ou com amigos, progresso, antivírus, controle, Linux, atualização e remoção."
+  },
+  "title": "Perguntas frequentes",
+  "lead": "Respostas curtas. O que não foi testado e o que não se sabe também está escrito.",
+  "search": "Procurar nas perguntas",
+  "clear": "Limpar",
+  "topics": "Assuntos",
+  "count": "{n, plural, one {# pergunta} other {# perguntas}}",
+  "found": "{n, plural, =0 {Nenhuma pergunta encontrada} one {# pergunta encontrada} other {# perguntas encontradas}}",
+  "empty": "Tente outra palavra, como amigos, antivírus ou controle.",
+  "all": "Mostrar todas",
+  "copy": "Copiar o endereço desta resposta",
+  "copied": "Endereço copiado",
+  "notCopied": "Não deu para copiar. O endereço está na barra do navegador.",
+  "groups": {
+    "game": "O jogo",
+    "project": "O projeto",
+    "alone": "Jogar sozinho",
+    "friends": "Jogar com amigos",
+    "account": "Progresso e conta",
+    "safety": "Segurança",
+    "everyday": "Idioma, controle e sistema",
+    "upkeep": "Atualizar, remover e compartilhar"
+  },
+  "items": {
+    "what-it-does": {
+      "q": "Para que serve o RE:NASCIDO?",
+      "a": [
+        "O servidor oficial do Resident Evil Re:Verse foi desligado, e sem ele o jogo não passa da tela de conexão. O RE:NASCIDO liga um servidor no seu PC e abre o jogo já apontado para ele.",
+        "Por isso o jogo precisa ser aberto pelo launcher. Aberto direto, ele não sabe em qual servidor entrar."
+      ],
+      "words": "servidor oficial fechou desligado falha conexão rede launcher"
+    },
+    "game-included": {
+      "q": "O jogo vem junto?",
+      "a": [
+        "Não. Você precisa ter o Resident Evil Re:Verse no PC, pela Steam ou em uma pasta. O projeto não distribui o jogo.",
+        "A página do jogo na Steam diz que ele deixaria de ser distribuído em 3 de março de 2025."
+      ],
+      "words": "comprar loja baixar jogo incluso"
+    },
+    "game-version": {
+      "q": "Qual versão do jogo funciona?",
+      "a": [
+        "A testada é a 11027038 da Steam. Com outra, <b>Testar tudo</b> mostra um aviso. Com o jogo em uma pasta, a versão não é conferida.",
+        "Se os arquivos forem de outra versão, o servidor pode não ligar com bots, porque os mapas deles são montados a partir do seu jogo. As partidas só entre pessoas não precisam desses mapas."
+      ],
+      "words": "build compatível antiga atualizada"
+    },
+    "steam-or-folder": {
+      "q": "Serve o jogo da Steam ou o de uma pasta?",
+      "a": [
+        "Os dois. Em <b>Origem do jogo</b>, escolha <b>Steam</b> ou <b>Externo</b>. No Externo, a pasta certa é a que tem o arquivo re_chunk_000.pak.",
+        "Dá para trocar depois em <b>Opções</b>, aba <b>Jogo</b>, com o jogo fechado."
+      ],
+      "alt": "Opções do launcher, aba Jogo, com a linha Origem do jogo escolhida e o valor Steam.",
+      "words": "externo caminho diretório jogo não encontrado"
+    },
+    "official": {
+      "q": "É um projeto oficial?",
+      "a": [
+        "Não. É um projeto de fã, sem ligação com a Capcom nem apoio ou autorização dela. Resident Evil e Re:Verse são marcas da Capcom.",
+        "O texto completo está no <legal>aviso legal</legal>."
+      ],
+      "words": "capcom autorizado legal direitos"
+    },
+    "who": {
+      "q": "Quem faz o RE:NASCIDO?",
+      "a": [
+        "Fãs do jogo. O código é aberto, com licença MIT, e está no <repo>GitHub</repo>. Lá qualquer pessoa pode ler, conferir e avisar de erros."
+      ],
+      "words": "autor criador equipe código aberto open source"
+    },
+    "price": {
+      "q": "É pago?",
+      "a": [
+        "Não. É gratuito e não tem fins lucrativos. O programa é um só, com tudo, para quem hospeda e para quem entra.",
+        "Se alguém cobrou por ele, não foi o projeto."
+      ],
+      "words": "preço grátis custa dinheiro doação"
+    },
+    "public-server": {
+      "q": "Tem servidor público ou partida ranqueada?",
+      "a": [
+        "Não. Cada partida roda no PC de quem hospeda, e só entra quem essa pessoa aceitar. Não existe busca por jogadores desconhecidos.",
+        "Também não há tabela de classificação. As estatísticas de partida que o jogo manda para o servidor são descartadas."
+      ],
+      "words": "ranking matchmaking online mundial desconhecidos rank"
+    },
+    "takedown": {
+      "q": "O RE:NASCIDO pode sair do ar?",
+      "a": [
+        "Pode. É um projeto não oficial, e ninguém garante que a página dele no GitHub ou este site continuem no ar.",
+        "O servidor das partidas é o PC de quem joga, não um computador do projeto. O programa instalado só consulta o GitHub para saber se há versão nova."
+      ],
+      "words": "derrubar acabar fechar capcom futuro"
+    },
+    "alone": {
+      "q": "Dá para jogar sozinho?",
+      "a": [
+        "Dá, contra 1 a 5 bots. No launcher, escolha <b>Jogar com bots</b> e <b>Abrir o jogo</b>. Dentro do jogo, vá em <b>Partida Padrão</b> e <b>Organizar partida</b>. Os bots entram sozinhos."
+      ],
+      "alt": "Tela Jogar com bots do launcher, com 5 bots, a dificuldade Personalizada e os primeiros ajustes dela.",
+      "words": "solo single player offline"
+    },
+    "offline": {
+      "q": "Preciso de internet para jogar com bots?",
+      "a": [
+        "O servidor roda no seu PC, e o RE:NASCIDO não manda nada da partida para fora. Ele só pergunta ao GitHub se há versão nova.",
+        "Jogar sem nenhuma conexão não foi testado. A Steam e o próprio jogo podem ter as suas exigências."
+      ],
+      "words": "offline conexão wifi"
+    },
+    "bots": {
+      "q": "O que os bots sabem fazer?",
+      "a": [
+        "Eles andam pelo mapa, miram, atiram, recarregam, esquivam e usam habilidades e armas especiais. Procuram ervas, munição e cápsulas de vírus. Depois de morrer, voltam como criatura.",
+        "Três habilidades ficam de fora: o bot Hunk não fica invisível nem usa a lâmina, e a bot Ada não usa o gancho.",
+        "São quatro dificuldades prontas. Na <b>Personalizada</b>, você mexe em 33 ajustes. O resto está em <features>Funções</features>."
+      ],
+      "words": "inteligência ia dificuldade pesadelo difícil fácil personagens"
+    },
+    "map-and-time": {
+      "q": "Posso escolher o mapa e a duração?",
+      "a": [
+        "Contra bots, sim. São cinco mapas: Delegacia de Raccoon City, Casa dos Baker, Vilarejo, Tutorial e Área de treino. Ou deixe em <b>Aleatório</b>. Escolher o mapa ainda é experimental.",
+        "A duração tem dez opções, de 1 a 30 minutos, e o padrão é 5. Ela também vale com amigos."
+      ],
+      "words": "tempo relógio minutos cenário vila delegacia rpd"
+    },
+    "friends": {
+      "q": "Dá para jogar com amigos de outra cidade?",
+      "a": [
+        "Dá, se todos estiverem na mesma rede do <radmin>Radmin VPN</radmin> ou de outra VPN que junte os PCs. Quem está na mesma casa pode usar a rede de casa.",
+        "O Radmin VPN é de outra empresa e não vem com o RE:NASCIDO."
+      ],
+      "words": "radmin vpn hamachi online distância internet"
+    },
+    "hosting": {
+      "q": "Como um amigo entra na minha partida?",
+      "a": [
+        "Você escolhe <b>Hospedar para amigos</b> e <b>Abrir servidor e jogar</b>. Ele escolhe <b>Entrar no jogo de um amigo</b>, acha o seu nome na lista e pede para entrar. Você aceita no launcher ou no painel F8.",
+        "Depois, no jogo, todos vão em <b>Partida Padrão</b> e <b>Organizar partida</b>. O passo a passo está em <download>Baixar e como jogar</download>."
+      ],
+      "alt": "Tela Hospedar para amigos, com o pedido de Dani e os botões Aceitar e Recusar. Beto já está procurando partida.",
+      "words": "hospedar host convidar aceitar chamar servidor"
+    },
+    "ip": {
+      "q": "Preciso passar meu IP ou abrir portas no roteador?",
+      "a": [
+        "Não. O servidor aparece na lista com o nome de quem hospeda. O campo para digitar um endereço só surge quando a busca não acha ninguém ou quando não há VPN ligada.",
+        "Abrir portas no roteador não ajuda: o servidor só aceita conexões da rede local e de VPNs."
+      ],
+      "words": "ip porta roteador nat 5080 5070 5071 endereço"
+    },
+    "how-many": {
+      "q": "Quantas pessoas cabem em uma partida?",
+      "a": [
+        "Até seis lugares, somando pessoas e bots. Sem bots, a partida com amigos só começa com pelo menos duas pessoas procurando.",
+        "Para encher os lugares que sobram, ligue <b>Completar a Partida Padrão com bots</b>. Essa opção vem desligada."
+      ],
+      "words": "jogadores limite máximo mínimo 6 bots com amigos completar"
+    },
+    "passcode": {
+      "q": "Para que serve a Partida com Senha?",
+      "a": [
+        "Para escolher o mapa ou os times com os amigos. É opcional: a Partida Padrão não pede senha.",
+        "A senha da sala aparece sozinha no launcher e no F8 de quem foi aceito. Ali só jogam pessoas, nunca bots, e é preciso ter pelo menos duas."
+      ],
+      "words": "sala times equipes privada código ctrl+v"
+    },
+    "host-leaves": {
+      "q": "O que acontece se quem hospeda sair?",
+      "a": [
+        "A partida acaba para todos. O servidor fica no PC de quem hospeda e fecha junto com o launcher."
+      ],
+      "words": "cair desconectar fechar host"
+    },
+    "progress": {
+      "q": "O RE:NASCIDO muda o meu progresso?",
+      "a": [
+        "O launcher só mexe em pontos, nível e itens se você escolher <b>Colocar a conta no máximo</b>. O progresso de antes fica guardado.",
+        "Com o jogo em uma pasta, há mais um caso: o launcher mantém a lista de conquistas igual à do save do jogo e pode marcar uma conquista nele sem perguntar."
+      ],
+      "words": "save perder nível pontos itens skins"
+    },
+    "max-account": {
+      "q": "O que faz “Colocar a conta no máximo”?",
+      "a": [
+        "Leva o Passe de Batalha ao nível 120 e os pontos a 999.999, libera os itens do save e põe as moedas RE no último nível. É opcional e pergunta antes.",
+        "<b>Voltar ao meu progresso</b> traz de volta o que você tinha, e o que foi jogado depois se perde. A conquista do nível 10 do Passe também é liberada e, na Steam, continua lá mesmo se você voltar."
+      ],
+      "words": "liberar tudo nível 120 pontos moedas re desfazer"
+    },
+    "premium-pass": {
+      "q": "O Passe Premium e os pacotes estão liberados?",
+      "a": [
+        "Sim, quando o jogo abre pelo launcher. O Passe Premium e os 8 pacotes de visuais que eram vendidos à parte já vêm ligados. O seu nível no Passe não muda.",
+        "Cada um tem a sua opção em <b>Opções</b>, aba <b>Jogo</b>. A mudança vale na próxima vez que o jogo abrir."
+      ],
+      "words": "dlc skins trajes roupas passe de batalha pago"
+    },
+    "achievements": {
+      "q": "As conquistas funcionam?",
+      "a": [
+        "O launcher mostra as 12 conquistas do jogo e deixa liberar ou bloquear cada uma.",
+        "Com a Steam, elas são as do seu perfil, que os seus amigos veem. O launcher pergunta antes de mudar, e uma conquista bloqueada de novo perde a data. Com o jogo em uma pasta, nada disso sai do PC."
+      ],
+      "alt": "Tela Conquistas do launcher, com 5 de 12 liberadas e a lista delas.",
+      "words": "troféus steam perfil 100%"
+    },
+    "windows-warning": {
+      "q": "O Windows mostrou um aviso. E agora?",
+      "a": [
+        "O aviso aparece porque o arquivo não tem assinatura digital. Se ele veio da <release>página do projeto</release>, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.",
+        "Se veio de outro lugar, apague e baixe da página do projeto."
+      ],
+      "words": "smartscreen protegeu o computador tela azul bloqueado"
+    },
+    "antivirus": {
+      "q": "O antivírus acusou o arquivo. O que eu faço?",
+      "a": [
+        "Não libere o arquivo nem crie uma exceção. Isso já aconteceu com versões de teste, e não dá para prometer que não aconteça de novo.",
+        "<issues>Abra uma issue no GitHub</issues> com o nome do antivírus e o nome que ele deu ao problema."
+      ],
+      "words": "vírus defender quarentena falso positivo malware seguro"
+    },
+    "changes": {
+      "q": "O que ele muda no meu PC?",
+      "a": [
+        "Ele se instala apenas na sua conta do Windows, sem administrador, e cria dois atalhos. Na pasta do jogo, põe arquivos novos e não muda nenhum original. Quando você hospeda, cria regras no firewall.",
+        "Com o jogo aberto, lê dados da partida na memória e faz pequenos ajustes, de até quatro tipos. Fechar o jogo desfaz todos. A lista completa está em <security>Segurança e como funciona</security>."
+      ],
+      "words": "instalar arquivos memória firewall registro administrador seguro"
+    },
+    "privacy": {
+      "q": "Ele envia dados meus para algum lugar?",
+      "a": [
+        "O programa não envia dados seus ao projeto. Ele pergunta ao GitHub se há versão nova, e o GitHub, como qualquer site, vê o seu IP. Com amigos, a conversa é só entre os PCs de vocês.",
+        "No seu PC ficam registros com nomes, endereços de rede e horários de partidas. Eles saem junto com o programa.",
+        "Se o próprio jogo ainda fala com algum endereço da Capcom, não sabemos."
+      ],
+      "words": "privacidade coleta telemetria registros logs"
+    },
+    "strangers": {
+      "q": "Alguém pode entrar sem eu deixar?",
+      "a": [
+        "Só entra quem você aceitou. Cada pessoa tem uma chave própria, criada pelo launcher, e usar o nome ou o endereço de outra não basta.",
+        "Com bots, o servidor só atende o seu PC. Ele só abre para a rede quando você manda."
+      ],
+      "words": "invadir hacker bloquear aceitar chave"
+    },
+    "steam-account": {
+      "q": "Minha conta da Steam pode ser punida?",
+      "a": [
+        "Não sabemos, e o projeto não promete nada sobre isso. Ele não tem autorização da Capcom nem ligação com a Steam.",
+        "O que dá para dizer é o que ele faz: abre o jogo com uma opção do próprio jogo, põe um arquivo novo na pasta dele, faz pequenos ajustes na memória enquanto o jogo está aberto e só mexe nas conquistas do perfil depois de perguntar."
+      ],
+      "words": "ban banimento vac suspensa risco"
+    },
+    "languages": {
+      "q": "Em quais idiomas funciona?",
+      "a": [
+        "O launcher e o painel F8 existem em português, inglês e espanhol, e a troca vale na hora.",
+        "Dentro do jogo, os textos do visual do RE:NASCIDO só existem em português e inglês. Com o jogo em espanhol, os textos continuam os originais, e só as imagens mudam."
+      ],
+      "words": "língua tradução português inglês espanhol"
+    },
+    "controller": {
+      "q": "Funciona com controle?",
+      "a": [
+        "O launcher e o painel no jogo leem controles no padrão do Xbox (XInput). Com o jogo na frente, segure <b>View + Menu</b> por meio segundo para abrir o painel.",
+        "Com controle de PlayStation e nenhum outro programa, isso não foi confirmado."
+      ],
+      "words": "xbox playstation ps4 ps5 dualshock dualsense gamepad joystick"
+    },
+    "mods": {
+      "q": "Posso usar outros mods?",
+      "a": [
+        "Se outro mod já usa o arquivo re_chunk_000.pak.patch_001.pak, o RE:NASCIDO não mexe nele. Nesse caso, o visual, o Passe Premium e os pacotes ficam de fora.",
+        "Outras combinações não foram testadas."
+      ],
+      "words": "modificação pak skin visual conflito"
+    },
+    "linux": {
+      "q": "Funciona no Linux ou no Steam Deck?",
+      "a": [
+        "A versão 1.0.0 é feita para Windows 10 ou 11, de 64 bits. No Linux e no Steam Deck ela não foi testada, e não existe uma versão própria para eles.",
+        "Se você tentar, conte o resultado em uma <issues>issue no GitHub</issues>."
+      ],
+      "words": "proton wine steamos mac requisitos windows 7"
+    },
+    "update": {
+      "q": "Como atualizo?",
+      "a": [
+        "O launcher procura versões novas toda vez que abre e avisa quando há uma. Com o jogo fechado, escolha <b>Atualizar agora</b>. O arquivo baixado só abre se for idêntico ao publicado no GitHub.",
+        "Você e os seus amigos precisam da mesma versão para jogar juntos. O que mudou em cada uma está em <news>Novidades</news>."
+      ],
+      "words": "atualização versão nova outra versão"
+    },
+    "remove": {
+      "q": "Como removo?",
+      "a": [
+        "Em <b>Opções</b>, aba <b>Sistema</b>, escolha <b>Remover o RE:NASCIDO</b>. Saem o programa, os atalhos, as regras do firewall, o visual, o Passe Premium e os pacotes.",
+        "O progresso do jogo fica como estiver. Se a conta está no máximo e você quer a de antes, escolha <b>Voltar ao meu progresso</b> primeiro."
+      ],
+      "words": "desinstalar apagar tirar excluir"
+    },
+    "share": {
+      "q": "Posso passar o programa para um amigo?",
+      "a": [
+        "Pode, a licença MIT permite. O melhor é mandar o endereço da <download>página para baixar</download>, para ele receber o arquivo igual ao publicado.",
+        "Isso vale para o RE:NASCIDO. O jogo não faz parte dele, e cada pessoa precisa ter o jogo no próprio PC."
+      ],
+      "words": "compartilhar enviar distribuir link licença"
+    }
+  },
+  "end": {
+    "title": "Sua pergunta não está aqui",
+    "text": "Se algo não funciona, comece pelos sintomas em Solução de problemas. Para perguntar outra coisa ou avisar de um erro, abra uma issue no GitHub.",
+    "note": "A issue é pública. Não cole nela o registro técnico inteiro: ele tem nomes e endereços de rede.",
+    "troubleshooting": "Solução de problemas",
+    "issues": "Abrir uma issue no GitHub"
+  },
+  "caption": "Tela do RE:NASCIDO, com nomes de exemplo. Imagens do jogo: Capcom."
+}

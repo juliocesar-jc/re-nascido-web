@@ -1,0 +1,338 @@
+{
+  "title": {
+    "h1": "Re:Verse multiplayer is back.",
+    "lead": "A free, fan-made launcher. It runs a server on your PC, so you can play with friends or against bots.",
+    "button": "Download for Windows",
+    "fan": "Free, unofficial fan project. Not affiliated with Capcom. The game is not included.",
+    "menu": {
+      "features": [
+        "Features",
+        "Everything the launcher does, screen by screen."
+      ],
+      "trailer": [
+        "Trailer",
+        "See the project in motion, on YouTube."
+      ],
+      "faq": [
+        "Frequently asked questions",
+        "Short answers to the most common questions."
+      ],
+      "troubleshooting": [
+        "Something isn't working",
+        "What to check when the game won't open or the server doesn't show up."
+      ],
+      "security": [
+        "Security",
+        "What the program changes on your PC and how to undo it."
+      ]
+    },
+    "keys": {
+      "confirm": "Confirm",
+      "choose": "Choose",
+      "panel": "Panel"
+    }
+  },
+  "walk": {
+    "off": "The official server was shut down. Without it, the game doesn't get past the connection screen.",
+    "botsTitle": "No one to play with? Bring in the bots.",
+    "botsText": "From 1 to 5 bots join the match with you. They move around the map, aim, shoot, dodge, go for special weapons and can come back as a creature.",
+    "bots": "Bots",
+    "difficulty": "Difficulty",
+    "levels": [
+      "Easy",
+      "Medium",
+      "Hard",
+      "Nightmare"
+    ],
+    "less": "Decrease",
+    "more": "Increase",
+    "note": "Demo. Each flashlight in the hall is a bot.",
+    "botsLink": "See everything about the bots",
+    "on": "RE:NASCIDO starts a server on your own PC and opens the game already pointed at it."
+  },
+  "friends": {
+    "title": "Only the people you accept get in",
+    "text": "Everyone needs to be on the same network: Radmin VPN, another VPN or your home network. Up to 6 players fit in a match.",
+    "steps": [
+      [
+        "Ana opens the server.",
+        "In Host for friends. The server stays on Ana's PC and only opens when Ana says so.",
+        "Host for friends page, with the network chosen and the Open server and play button."
+      ],
+      [
+        "Dani finds Ana in the list.",
+        "In Join a friend's game. Dani chooses Ana and asks to join. Normally, nobody types an IP.",
+        "Join a friend's game page, with Ana's server in the list."
+      ],
+      [
+        "Ana accepts.",
+        "Dani's game opens by itself, already pointed at the right server. By default, each person only needs to be accepted once.",
+        "Host for friends page, with Dani asking to join and the Accept and Refuse buttons."
+      ],
+      [
+        "Everyone looks for a match.",
+        "In the game: Standard Match > Start Matchmaking. The match starts when everyone with the game open is searching.",
+        "Match in the hall of the police station, with a character aiming a crossbow."
+      ]
+    ],
+    "caption": "RE:NASCIDO screens, with example names. Game images: Capcom.",
+    "link": "How to play with friends",
+    "pcA": "Dani's PC",
+    "pcB": "Ana's PC"
+  },
+  "f8": {
+    "title": "Press F8 without leaving the match",
+    "steps": [
+      [
+        "The panel opens over the game.",
+        "The game doesn't pause: open it somewhere safe."
+      ],
+      [
+        "Accept a friend.",
+        "See who asked to join and who is already here, without going back to Windows."
+      ],
+      [
+        "Change the difficulty on the spot.",
+        "It applies even in the middle of a match. When you play with bots only, their number, the map and the duration are here too. Those restart the server and take you out of the match, and the panel asks first."
+      ]
+    ],
+    "alt": [
+      "Match in the hall of the police station, without the panel.",
+      "RE:NASCIDO panel over the match, with Dani's request to join.",
+      "RE:NASCIDO panel with Bots, Map, Duration and Difficulty."
+    ],
+    "note": "The panel can't show over exclusive fullscreen: use a borderless window. On an Xbox controller, hold View + Menu for half a second.",
+    "caption": "Demo of the panel over a match, with example names. Game images: Capcom.",
+    "button": "Open this site's panel"
+  },
+  "security": {
+    "title": "What it changes on your PC",
+    "text": "The code is open source, under the MIT license. Anyone can read it and check it.",
+    "items": [
+      "No original game file is changed. The files RE:NASCIDO puts in the game folder are new, and it knows how to remove them. With the External source, it can also add one line to a settings file that already exists in the folder. A copy is kept and comes back when you remove the program.",
+      "While the game is open, the program reads match data in memory, such as position, health, items and the clock, and can make up to four kinds of small change. Closing the game undoes all of them.",
+      "The server starts closed, for your PC only. It opens to your network when you tell it to.",
+      "The first time you host, Windows asks for firewall permission. The rule only applies to local networks and VPNs.",
+      "The program does not send your data to the project. It checks GitHub to find out if there is a new version, and it only talks to other PCs when you host, search for or join someone's game."
+    ],
+    "link": "Security and how it works"
+  },
+  "faq": {
+    "title": "Before you download",
+    "items": [
+      [
+        "Is the game included?",
+        "No. You need to have Resident Evil Re:Verse on your PC, through Steam or in a folder."
+      ],
+      [
+        "Does it cost anything?",
+        "No. RE:NASCIDO is free and non-commercial."
+      ],
+      [
+        "Can I play with friends in another city?",
+        "Yes, if everyone is on the same Radmin VPN network or on the same network in another VPN. There is no public server and no search for players you don't know."
+      ],
+      [
+        "Windows showed a warning. What now?",
+        "Windows warns you because the program doesn't have a paid digital signature. Only download it from the project's page. If your antivirus flags the file, don't allow it: open an issue on GitHub."
+      ]
+    ],
+    "link": "See all questions"
+  },
+  "download": {
+    "title": "The station is open again.",
+    "text": "It's a single file, both for hosting and for joining. It installs in your Windows account, without asking for administrator rights.",
+    "needs": "To play, you need:",
+    "items": [
+      "Windows 10 or 11, 64-bit",
+      "Resident Evil Re:Verse already on your PC",
+      "A shared network, only to play with friends"
+    ],
+    "button": "Download RE:NASCIDO",
+    "version": "version {number}",
+    "guide": "See the step-by-step guide",
+    "code": "See the code on GitHub"
+  },
+  "passage": {
+    "title": "Three medals open the passage.",
+    "medals": [
+      [
+        "Lion: the bots.",
+        "Having no one to play with is no longer a problem."
+      ],
+      [
+        "Unicorn: your friends.",
+        "They find your server on the network and ask to join."
+      ],
+      [
+        "Maiden: the server.",
+        "It runs on your PC and opens when you say so."
+      ]
+    ],
+    "open": "The passage is open."
+  },
+  "explore": {
+    "title": "Take a closer look at the launcher",
+    "lead": "Here it runs on the front desk computer. On your PC, it is a single program.",
+    "label": "Launcher details",
+    "previous": "Previous detail",
+    "next": "Next detail",
+    "close": "Close detail",
+    "choose": "Choose",
+    "leave": "Close",
+    "of": "{n} of {total}",
+    "caption": "RE:NASCIDO screens, with example names. Game images: Capcom.",
+    "items": {
+      "host": [
+        "Host for friends",
+        "You open the server, and whoever wants to play asks to join. Only the people you accept get in. By default, you only need to accept each person once.",
+        "Host for friends page, with Dani asking to join and the Accept and Refuse buttons."
+      ],
+      "bots": [
+        "Play with bots",
+        "From 1 to 5 bots, with four difficulties ready to use. Custom has 33 settings, with a list just for the creature.",
+        "Play with bots page, with the Custom difficulty and the bot settings."
+      ],
+      "join": [
+        "Join a friend's game",
+        "The list shows the servers open on your network. Choose one and ask to join. The game opens by itself once you are accepted.",
+        "List of servers on the network, with Ana's server open."
+      ],
+      "panel": [
+        "F8 panel",
+        "Press F8 and the panel opens over the match. Accept a friend, change the difficulty or close the server. The game doesn't pause.",
+        "RE:NASCIDO panel open over a match, with a request from Dani to join."
+      ],
+      "friends": [
+        "Friends",
+        "Shows who you know and who has their server open right now. You decide who joins directly, who asks first and who is blocked.",
+        "Friends page, with people you know and who is blocked."
+      ],
+      "test": [
+        "Run tests",
+        "Checks the game, the look, the server, the network and the panel on this PC, and the firewall when there is a network to open. Then it tells you what is missing.",
+        "Result of Run tests, with everything in order."
+      ],
+      "achievements": [
+        "Achievements",
+        "See the game's 12 achievements. Earn them by playing or unlock the ones you want. On Steam, this changes your profile, which your friends can see, and the launcher asks first.",
+        "Achievements page, with the list of the game's achievements."
+      ],
+      "pass": [
+        "Premium Pass and packs",
+        "Unlocks the Premium side of the Battle Pass and the 8 costume packs that used to be sold separately. Both options are on by default, and you can turn each one off.",
+        "Options, Game tab, with the Premium Pass and all packs unlocked."
+      ],
+      "source": [
+        "Game source",
+        "Steam, if your Re:Verse is there. External, if it is in a folder on your PC. You can change it later, in Options.",
+        "Options, Game tab, with the game source set to Steam."
+      ]
+    }
+  },
+  "highlights": {
+    "title": "Start with the essentials",
+    "region": "RE:NASCIDO highlights",
+    "previous": "Previous highlight",
+    "next": "Next highlight",
+    "pause": "Pause the highlights",
+    "play": "Resume the highlights",
+    "go": "Go to highlight {n}: {name}",
+    "caption": "Moments from a match and RE:NASCIDO screens, with example names. Game images: Capcom.",
+    "items": {
+      "bots": [
+        "Bots",
+        "Nobody around? From 1 to 5 bots join your match.",
+        "A match with bots in the police station: a creature closes in on the player."
+      ],
+      "friends": [
+        "Friends",
+        "Your friend shows up in the list. Normally, nobody types an IP.",
+        "Launcher screens: Ana appears in the server list, Dani asks to join and is accepted."
+      ],
+      "f8": [
+        "F8 panel",
+        "Accept a friend or change the difficulty without leaving the match.",
+        "Demonstration of the RE:NASCIDO panel open over a match, with buttons to accept or refuse Dani."
+      ],
+      "program": [
+        "One program",
+        "Installing, hosting, joining and updating all live in the same place.",
+        "Launcher screens in sequence: menu, Play with bots, Host for friends, Friends and Options."
+      ],
+      "languages": [
+        "Three languages",
+        "Portuguese, English and Spanish, switched on the spot.",
+        "The launcher menu changing from Portuguese to English and Spanish."
+      ],
+      "code": [
+        "Open source",
+        "It is free, and the code is open. Anyone can read it and check it.",
+        "Part of the RE:NASCIDO code that defines the personality of the bots."
+      ]
+    }
+  },
+  "numbers": {
+    "title": "RE:NASCIDO in numbers",
+    "items": {
+      "bots": [
+        "bots, at most, in each match",
+        "Pick from 1 to 5. They come in four ready-made difficulties: Easy, Medium, Hard and Nightmare."
+      ],
+      "characters": [
+        "characters to give your bots",
+        "Choose one for each bot or leave it on random."
+      ],
+      "settings": [
+        "settings in the Custom difficulty",
+        "22 for the human bot, 7 for the creature it comes back as and 4 that apply to both."
+      ],
+      "achievements": [
+        "game achievements in one list",
+        "Earn them by playing or unlock the ones you want. On Steam this changes your profile, and the launcher asks first."
+      ],
+      "languages": [
+        "languages, switched on the spot",
+        "The change also applies to the panel that opens inside the game."
+      ],
+      "ips": [
+        "IPs to type in normal use",
+        "Your friend's server shows up in the list, under their name. If the list stays empty, you can type the address."
+      ]
+    },
+    "open": "Open",
+    "groups": [
+      "Human",
+      "BOW",
+      "Both"
+    ]
+  },
+  "statement": {
+    "lines": {
+      "off": "The official server was shut down. The game stayed on your PC, with nobody on the other side.",
+      "on": "Now the server is your PC. The people who get in are the ones you invite.",
+      "end": "Made by fans, free and open source. So the light doesn't go out again."
+    },
+    "notes": [
+      "the server went down in june",
+      "is anyone there?",
+      "the light is back",
+      "follow it to the gate",
+      "i waited all night"
+    ]
+  },
+  "compare": {
+    "title": "From silence to a match",
+    "text": "Drag the line to light the room.",
+    "before": "Without the official server",
+    "after": "With RE:NASCIDO",
+    "label": "Compare: without the official server, and with RE:NASCIDO",
+    "value": "{n}% of the picture with RE:NASCIDO",
+    "connecting": "Connecting to server",
+    "dead": "No response",
+    "since": "Last response: June 2025",
+    "illustration": "Illustration",
+    "alt": "A real match: a creature with a glowing body closes in on the player in a ruined corridor.",
+    "caption": "The dark side is our own illustration, not a screen from the game. The lit side is a real match. Game images: Capcom."
+  }
+}

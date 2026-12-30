@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "title": "Novedades: qué cambió en cada versión",
+    "description": "Qué hay de nuevo, qué cambió y qué se corrigió en cada versión de RE:NASCIDO, y cómo llega una actualización a tu PC."
+  },
+  "title": "Novedades",
+  "lead": "Lo que cambió en el launcher, versión por versión. La más nueva está siempre arriba en el tablero.",
+  "jump": "Cómo llega una actualización",
+  "filters": {
+    "label": "Mostrar en el tablero",
+    "all": "Todo",
+    "new": "Nuevo",
+    "changed": "Cambió",
+    "fixed": "Corregido",
+    "shown": "{n, plural, one {# nota en el tablero} other {# notas en el tablero}}"
+  },
+  "version": "Versión",
+  "release": "Ver la {number} en GitHub",
+  "before": "Qué pasaba",
+  "now": "Cómo quedó",
+  "v1-0-0": {
+    "text": [
+      "La primera versión final de RE:NASCIDO.",
+      "Si usas una versión de prueba, el launcher te ofrece esta por su cuenta."
+    ],
+    "new": {
+      "weapons": {
+        "title": "Los bots usan las armas especiales",
+        "text": [
+          "Van a buscar los lanzadores que aparecen en el mapa más o menos un minuto después del comienzo, los llevan en la mano, disparan su único tiro a la distancia correcta y vuelven a su propia arma.",
+          "Cuando tomas una, uno o dos bots reciben la misma. De vez en cuando, un bot reaparece con una. Vale en todas las dificultades: cuanto más alta, más veces y más pronto."
+        ],
+        "alt": "Partida con bots: la jugadora le apunta al Bot 1, y el menú de armas del centro muestra un lanzacohetes con un tiro.",
+        "caption": "Partida con bots, con el juego en portugués. En el menú de armas, en el centro, el lanzacohetes del jugador y su único tiro. Imagen del juego: Capcom."
+      },
+      "custom": {
+        "title": "Personalizada en dos listas: Humano y BOW",
+        "text": [
+          "La criatura ahora tiene ajustes propios: uso de habilidades, golpes seguidos, descanso, velocidad, reacción y memoria.",
+          "También son nuevos los ajustes de armas especiales, cápsulas, objetos, esquivas, recarga y rencor, el de cuántos bots van por el mismo blanco y el de cuánto prefieren a los jugadores. Son 33 en total."
+        ],
+        "switch": "Mostrar ajustes de",
+        "options": [
+          "Humano",
+          "BOW"
+        ],
+        "alts": [
+          "Opciones, pestaña Bots: dificultad Personalizada con la lista de ajustes de Humano, como Tiros fallados y Tiros por segundo.",
+          "Opciones, pestaña Bots: dificultad Personalizada con la lista de ajustes de BOW, como Golpes seguidos y Velocidad."
+        ],
+        "caption": "Opciones, pestaña Bots. Imagen del juego: Capcom."
+      },
+      "training": {
+        "title": "Tutorial y Área de entrenamiento con algo que disputar",
+        "text": [
+          "El juego no pone armas especiales en estos dos mapas. Ahora, en las partidas con bots, todos empiezan ahí con un arma especial y 1 o 2 cápsulas de virus, también los bots.",
+          "En las vidas siguientes, cada uno reaparece con 0, 1 o 2 cápsulas y puede reaparecer con un arma especial. Nunca sin nada dos vidas seguidas."
+        ]
+      },
+      "pass": {
+        "title": "Pase Premium y paquetes, cada uno con su opción",
+        "text": [
+          "Están justo debajo de “Poner la cuenta al máximo”. Cada uno se activa y se desactiva por separado. Los dos vienen activados, como antes."
+        ]
+      },
+      "duration": {
+        "title": "Duración de la partida también con amigos",
+        "text": [
+          "Quien abre el servidor elige entre diez duraciones, de 1 a 30 minutos, y puede cambiarla con el servidor abierto. Vale desde la próxima partida.",
+          "En la Partida con identificador, vale cuando eres tú quien crea la sala."
+        ],
+        "alt": "Pantalla Ser anfitrión para amigos: tres personas en el servidor y, debajo, la fila Duración en 5 minutos.",
+        "caption": "Ser anfitrión para amigos. La duración está en “Tu partida”. Imagen del juego: Capcom."
+      },
+      "panel": {
+        "title": "Dificultad y todos los mapas en el panel F8",
+        "text": [
+          "La dificultad cambia al instante, incluso en plena partida, sin reiniciar nada. La Personalizada está en la lista, y sus ajustes se conservan mientras pruebas las demás. Si la cambias en el launcher, también se aplica al instante.",
+          "Los mapas son los mismos del launcher, con el Tutorial y el Área de entrenamiento. Cambiar de mapa reinicia el servidor y te saca de la partida, y el panel pregunta antes."
+        ],
+        "alt": "Panel de RE:NASCIDO abierto sobre una partida, con las filas Bots, Mapa, Duración y Dificultad.",
+        "caption": "El panel F8 durante una partida con bots. Imagen del juego: Capcom."
+      }
+    },
+    "changed": {
+      "levels": {
+        "title": "Fácil, Medio y Difícil son más fáciles",
+        "text": [
+          "Los bots tardan más en reaccionar, fallan más, atacan en secuencias más cortas, usan menos habilidades y reciben menos cápsulas de virus. En Fácil, también se juntan menos contra ti.",
+          "Pesadilla no cambió. Quien usaba uno de los otros tres pasa a los números nuevos de forma automática. La Personalizada queda como está."
+        ],
+        "table": {
+          "caption": "Cómo quedó cada nivel",
+          "head": [
+            "Ajuste",
+            "Fácil",
+            "Medio",
+            "Difícil",
+            "Pesadilla"
+          ],
+          "rows": [
+            [
+              "Tiempo de reacción",
+              "1 s",
+              "0,65 s",
+              "0,33 s",
+              "0,22 s"
+            ],
+            [
+              "Tiros fallados",
+              "58%",
+              "28%",
+              "7%",
+              "3%"
+            ],
+            [
+              "Tiros por ráfaga, como máximo",
+              "5",
+              "8",
+              "10",
+              "11"
+            ],
+            [
+              "Uso de habilidades",
+              "15%",
+              "45%",
+              "75%",
+              "100%"
+            ],
+            [
+              "Probabilidad de cápsula",
+              "10%",
+              "40%",
+              "45%",
+              "75%"
+            ],
+            [
+              "Bots por blanco",
+              "1",
+              "2",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      },
+      "countdown": {
+        "title": "Los bots esperan la cuenta regresiva",
+        "text": [
+          "Se quedan quietos, sin apuntar ni usar habilidades, hasta que empieza la ronda. Igual que tú."
+        ]
+      },
+      "size": {
+        "title": "Descarga más liviana",
+        "figure": [
+          "18,5 MB",
+          "11 MB"
+        ],
+        "text": [
+          "El programa pasó de 18,5 MB a unos 11 MB, sin perder nada."
+        ]
+      },
+      "look": {
+        "title": "El aspecto se arma en tu PC",
+        "text": [
+          "Del aspecto, el programa trae solo el logo y las frases de RE:NASCIDO. El resto lo arma a partir de tu propio juego, al prepararlo, en menos de un segundo.",
+          "Lo que ves en el juego es lo mismo. Si ya tenías el aspecto, recibes el nuevo la primera vez que abras el juego."
+        ],
+        "alt": "Pantalla de resultados del juego con tres personajes y el logo de RE:NASCIDO arriba.",
+        "caption": "Una de las pantallas de resultados, con el logo de RE:NASCIDO. El juego de la imagen está en portugués. Imagen del juego: Capcom."
+      },
+      "maps": {
+        "title": "Los mapas de los bots se arman en tu PC",
+        "text": [
+          "También salen de tu propio juego, la primera vez que se enciende el servidor. Tarda menos de un segundo."
+        ]
+      },
+      "less": {
+        "title": "Qué viene en el programa",
+        "text": [
+          "Las imágenes de fondo del launcher y los mapas de los bots salen de tu propio juego. No vienen en el programa.",
+          "Sí vienen en él una partida grabada de la red, los números que el juego usa para reconocer objetos y el equipo de cada personaje. Los bots los necesitan para entrar en la partida."
+        ]
+      },
+      "finals": {
+        "title": "Solo versiones finales",
+        "text": [
+          "Las versiones de prueba ya no se le ofrecen a nadie como actualización."
+        ]
+      },
+      "plain": {
+        "title": "Tutorial y Área de entrenamiento solo como mapas",
+        "text": [
+          "Si eliges uno para una partida, los mensajes, las misiones y los muñecos quedan fuera. También el bloqueo del tutorial que no dejaba apuntar ni atacar a la criatura del jugador.",
+          "El tutorial y el entrenamiento del propio juego, en su menú, no cambiaron."
+        ]
+      },
+      "library": {
+        "title": "Biblioteca al día",
+        "text": [
+          "La que lee el archivo del juego (klauspost/compress 1.21.0) ahora trae la corrección de dos fallas de seguridad conocidas."
+        ]
+      }
+    },
+    "fixed": [
+      {
+        "title": "La partida",
+        "items": [
+          [
+            "Con otra duración elegida, el reloj mostraba 5 minutos y la partida terminaba antes, o el reloj se detenía al comienzo.",
+            "Cuenta desde el tiempo elegido, en la pantalla de todos."
+          ],
+          [
+            "Si un bot perdía mensajes del juego al comienzo de la ronda, nunca avisaba que estaba listo, y el tiempo no avanzaba para nadie.",
+            "El bot vuelve a pedir lo que perdió, los demás cubren su falta, y el servidor guarda más mensajes cuando llegan todos juntos."
+          ],
+          [
+            "Quien aparecía lejos se quedaba sin nadie cerca, sobre todo en la comisaría. El lugar donde aparece cada uno lo elige el juego.",
+            "Uno o dos bots, los más cercanos que no están peleando, van hasta quien está solo en su lado del mapa."
+          ]
+        ]
+      },
+      {
+        "title": "Los bots",
+        "items": [
+          [
+            "Un bot golpeado o muriendo, o una criatura en medio de una ejecución, podía saltar muchos metros, incluso fuera del mapa, y llevarse a la víctima.",
+            "Ya no pasa."
+          ],
+          [
+            "Un golpe fuerte podía lanzar a un bot a una cornisa o detrás de una reja. Se quedaba ahí, quieto, con quien lo estuviera persiguiendo.",
+            "Vuelve caminando. Los bots dejan en paz a un blanco sin camino hasta él y abandonan más pronto un objeto que no alcanzan."
+          ],
+          [
+            "Los bots humanos caminaban incluso aturdidos o en el suelo.",
+            "Se quedan en su lugar hasta levantarse, igual que tú."
+          ],
+          [
+            "Un bot con dos cápsulas de virus se quedaba quieto sobre la tercera, porque no contaba las que le habían dado.",
+            "Las cuenta todas."
+          ],
+          [
+            "En Medio, el bot te apuntaba sin disparar: la pausa entre dos ráfagas pasaba de dos segundos.",
+            "La pausa dura cerca de un segundo, como máximo."
+          ],
+          [
+            "En Fácil, los bots se la pasaban rodando.",
+            "Esquivan mucho menos."
+          ],
+          [
+            "Casi todos los bots le decían al juego que tenían el arma de Claire.",
+            "Cada uno informa la que lleva de verdad."
+          ],
+          [
+            "Un bot sin vida seguía caminando mientras se convertía en criatura.",
+            "El cuerpo se queda donde cayó, y la criatura solo empieza a jugar cuando termina su primera animación, igual que la tuya."
+          ],
+          [
+            "Las criaturas seguían golpeando a quien ya había muerto.",
+            "El bot sabe al instante que una criatura murió y va por otro blanco. Suelta mucho antes a quien cayó, no vuelve al cuerpo y no ataca el lugar donde alguien está por reaparecer."
+          ]
+        ]
+      },
+      {
+        "title": "El launcher y el aspecto",
+        "items": [
+          [
+            "De vez en cuando, una opción que acababas de cambiar volvía a lo que era, y el cambio siguiente la guardaba así.",
+            "La opción queda como la dejaste."
+          ],
+          [
+            "En las pantallas de resultados, un pedazo del escenario aparecía fuera de lugar alrededor del logo.",
+            "El logo se aplica directo sobre la imagen de tu juego."
+          ]
+        ]
+      }
+    ]
+  },
+  "updates": {
+    "title": "Cómo llega una actualización",
+    "intro": "El launcher la busca por su cuenta. Tú decides cuándo actualizar.",
+    "steps": [
+      "Cada vez que se abre, el launcher le pregunta a GitHub si hay una versión nueva. Para preguntar cuando quieras, ve a Opciones, pestaña Sistema, fila <b>Buscar actualización</b>.",
+      "Si la hay, te avisa y muestra dos botones: <b>Actualizar ahora</b> y <b>Después</b>.",
+      "Con <b>Actualizar ahora</b>, descarga el archivo de GitHub, lo compara con lo publicado y solo entonces abre la versión nueva. El juego tiene que estar cerrado."
+    ],
+    "alt": "Opciones, pestaña Sistema: la fila Buscar actualización muestra la versión instalada, 1.0.0.",
+    "caption": "Opciones, pestaña Sistema. La fila Buscar actualización muestra la versión instalada.",
+    "notes": [
+      "Solo se ofrecen versiones finales, y el launcher nunca vuelve a una más antigua.",
+      "Para jugar juntos, tú y tus amigos necesitan la misma versión.",
+      "La consulta no lleva nada sobre ti, solo el nombre del programa. GitHub, como cualquier sitio, ve tu IP."
+    ],
+    "link": "Qué más hace el programa en tu PC"
+  }
+}

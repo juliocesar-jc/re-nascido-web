@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "title": "Download and play your first match",
+    "description": "Download RE:NASCIDO for Windows 10 or 11 and follow every click, screen by screen: install it, play with bots, host for friends, join a friend's game or make a room with a password."
+  },
+  "title": "From the download to your first match",
+  "lead": "Download one file, open it and enter your name. Then choose how to play and follow the clicks, screen by screen.",
+  "facts": "Version {version}, {size} MB, for 64-bit Windows 10 or 11.",
+  "already": "It's installed, take me to the match",
+  "file": {
+    "title": "The file",
+    "intro": "It's the same one for hosting and for joining. The game is not included: you need to have Resident Evil Re:Verse on your PC.",
+    "about": "What you download",
+    "name": "Name",
+    "version": "Version",
+    "size": "Size",
+    "sizeValue": "{size} MB",
+    "sizeWindows": "Windows shows {size} MB.",
+    "date": "Published on",
+    "need": "What you need",
+    "windows": "Windows",
+    "windowsValue": "10 or 11, 64-bit",
+    "game": "Game",
+    "gameValue": "Resident Evil Re:Verse, on Steam or in a folder",
+    "network": "Network",
+    "networkValue": "Only to play with friends",
+    "release": "See this version's page on GitHub"
+  },
+  "proof": {
+    "title": "Check the file, if you like",
+    "text": "This is the SHA-256 of the published file. If yours is the same, the two files are identical.",
+    "copySha": "Copy the SHA-256",
+    "how": "To see yours, open PowerShell in the folder where the file is and run this command:",
+    "copyCommand": "Copy the command",
+    "copied": "Copied",
+    "failed": "It could not be copied. Select the text and copy it.",
+    "paste": "Paste what PowerShell showed",
+    "pasteNote": "The comparison happens on this page. Nothing is sent.",
+    "same": "It matches. This is the file the project published.",
+    "different": "It doesn't match. Don't open this file: delete it and download it again from this page.",
+    "other": "The SHA-256 is missing. It's 64 letters and numbers in a row."
+  },
+  "open": {
+    "title": "Open the file",
+    "intro": "This happens only once. From then on, use the RE-NASCIDO shortcut.",
+    "steps": {
+      "warning": {
+        "title": "Get past the blue Windows warning",
+        "text": "<p>It may show up because the file has no digital signature. Click <b>More info</b>, then <b>Run anyway</b>.</p><p>Do this only with the file from the project's page. If it came from anywhere else, delete it. If your antivirus or browser flags the file, don't allow it: <issue>open an issue on GitHub</issue>.</p>",
+        "more": "More info",
+        "run": "Run anyway",
+        "alt": "Drawing of the Windows warning in two stages: first the More info link, then the Run anyway button."
+      },
+      "install": {
+        "title": "It installs by itself",
+        "text": "<p>It goes into your Windows account and doesn't ask for administrator rights. It makes two shortcuts, on the desktop and in the Start menu, and opens the first screen.</p><p>After that, you can delete the file you downloaded.</p>",
+        "alt": "First screen of the launcher, Get the game ready, with Your name, Game source and Get ready and continue."
+      },
+      "name": {
+        "title": "Enter your name",
+        "text": "<p>It's how friends will see you, in the server list and in the game. It can have up to 16 characters and can't be empty.</p>",
+        "alt": "Get the game ready screen, with the Your name row highlighted."
+      },
+      "source": {
+        "title": "Choose the source: Steam or External",
+        "text": "<dl><dt>Steam</dt><dd>The game is in your Steam library. The launcher finds the folder by itself.</dd><dt>External</dt><dd>The game is in a folder on your PC, outside Steam. Click <b>Choose folder</b> and pick the one that has the file <code>re_chunk_000.pak</code>.</dd></dl><p>If Steam doesn't have the game, the launcher looks in the usual folders of your internal drives, for up to 30 seconds. You can change the source later in <b>Options > Game</b>, with the game closed.</p>",
+        "alt": "Get the game ready screen, with the Game source row set to Steam."
+      },
+      "ready": {
+        "title": "Click <b>Get ready and continue</b>",
+        "text": "<p>The launcher saves your choices and puts the RE:NASCIDO look in the game. It's a new file: no original game file changes. If you don't want the look, turn it off later in <b>Options > Game</b>.</p><p>The main menu opens next.</p>",
+        "alt": "Get the game ready screen, with the Get ready and continue button highlighted."
+      }
+    }
+  },
+  "play": {
+    "title": "Choose how you want to play",
+    "intro": "Each choice opens its own path, with the clicks in the launcher and in the game's menu.",
+    "bots": {
+      "name": "With bots only",
+      "lead": "You and 1 to 5 bots. The server runs on this PC only, and nobody else has to be on your network.",
+      "steps": {
+        "menu": {
+          "title": "Choose <b>Play with bots</b>",
+          "text": "<p>It's the first item in the main menu.</p>",
+          "alt": "Main menu of the launcher, with Play with bots highlighted."
+        },
+        "setup": {
+          "title": "Set up the match and click <b>Open the game</b>",
+          "text": "<p>Choose how many bots, the difficulty, the map and the duration. Or leave it as it is: 5 bots, on Hard, for 5 minutes. Map selection is experimental.</p><p><b>Open the game</b> is at the end of the page. It starts the server and opens the game. Always open it from there: outside the launcher, the game doesn't find the server.</p>",
+          "alt": "Play with bots page, with Open the game highlighted."
+        },
+        "game": {
+          "title": "In the game, go to <b>Standard Match > Start Matchmaking</b>",
+          "text": "<p>The bots join by themselves. If you forget where to go, press F8: it's written at the top of the panel.</p>",
+          "alt": "F8 panel over a match, with the text In the game: Standard Match > Start Matchmaking."
+        },
+        "match": {
+          "title": "Play",
+          "text": "<p>The bots wait for the countdown to end, like you do. During the match you can change the difficulty with F8, and it applies at once.</p>",
+          "alt": "Match with bots in a street at night, with a creature ahead of the player."
+        }
+      }
+    },
+    "host": {
+      "name": "Host for friends",
+      "lead": "The server and the match run on your PC. If you leave, the match ends for everyone. You all need to be <net>on the same network</net>.",
+      "steps": {
+        "menu": {
+          "title": "Choose <b>Host for friends</b>",
+          "text": "<p>It's the second item in the main menu.</p>",
+          "alt": "Main menu of the launcher, with Host for friends highlighted."
+        },
+        "server": {
+          "title": "Click <b>Open server and play</b>",
+          "text": "<p>First, check that the <b>Network</b> row shows the network your friends are on.</p><p>The first time, Windows asks for administrator permission for the firewall. Accept it: without it, the server doesn't open. The game opens too, and the corner of the screen changes to <b>All running</b>.</p>",
+          "alt": "Host for friends page, with the network chosen and Open server and play highlighted."
+        },
+        "accept": {
+          "title": "Accept whoever asks to join",
+          "text": "<p>The request shows up in the launcher and in the F8 panel, inside the game. Choose <b>Accept</b>. Next time, the people you accepted join directly.</p>",
+          "alt": "Host for friends page, with Dani asking to join and the Accept and Refuse buttons."
+        },
+        "fill": {
+          "title": "Fill the match with bots, if you like",
+          "text": "<p>Turn on <b>Fill the Standard Match with bots</b> and they take the seats that are left, up to 6 in the match. The option is off by default, and it doesn't change a match that has already begun.</p>",
+          "alt": "Host for friends page, with the Fill the Standard Match with bots row highlighted."
+        },
+        "game": {
+          "title": "In the game, everyone goes to <b>Standard Match > Start Matchmaking</b>",
+          "text": "<p>There is no password. The match starts when you and every friend with the game open are searching. Without the bots, it takes at least 2 people.</p><p>Whoever takes more than 1 minute waits for the next one. The launcher shows where each person is.</p>",
+          "alt": "Host for friends page, with Beto and Caio searching for a match and Dani in the game menu."
+        }
+      }
+    },
+    "join": {
+      "name": "Join a friend's game",
+      "lead": "The host opens the server first. You both need to be <net>on the same network</net>. Keep your game closed: it opens by itself.",
+      "steps": {
+        "menu": {
+          "title": "Choose <b>Join a friend's game</b>",
+          "text": "<p>It's the third item in the main menu.</p>",
+          "alt": "Main menu of the launcher, with Join a friend's game highlighted."
+        },
+        "list": {
+          "title": "Choose the server in the list",
+          "text": "<p>It shows up under the host's name. If nobody shows up within 8 seconds, the page also offers <b>Type the address</b>. The host sees that address in the <b>Network</b> row before opening the server, or in the VPN's window.</p>",
+          "alt": "Join a friend's game page, with Ana's server open in the list."
+        },
+        "wait": {
+          "title": "Wait to be accepted",
+          "text": "<p>The picture shows your request on the host's PC. The request stays up for 15 minutes at most. As soon as it's accepted, your game opens by itself, already on the right server.</p>",
+          "alt": "On the host's PC, Dani's request to join, with the Accept and Refuse buttons."
+        },
+        "game": {
+          "title": "In the game, go to <b>Standard Match > Start Matchmaking</b>",
+          "text": "<p>There is no password. Go right away: the match waits up to 1 minute for people who have the game open and aren't searching yet.</p>",
+          "alt": "F8 panel of someone who joined: On Ana's server, with the path Standard Match > Start Matchmaking, no password."
+        }
+      }
+    },
+    "password": {
+      "name": "Room with a password",
+      "lead": "It's for choosing the map or the teams. Only people can join, never bots, and it takes at least 2.",
+      "steps": {
+        "server": {
+          "title": "The host opens the server",
+          "text": "<p>The start is the same: <b>Host for friends</b>, <b>Open server and play</b>, and accept whoever asks. <host>See those steps</host></p>",
+          "alt": "Main menu of the launcher, with Host for friends highlighted."
+        },
+        "room": {
+          "title": "In the game, create the room in <b>Passcode Match</b>",
+          "text": "<p>The password shows up by itself in the launcher and in the F8 panel of the host and of every accepted friend. Nobody else gets it. In the launcher, it replaces the <b>Room with a password (optional)</b> row.</p>",
+          "alt": "Host for friends page, with the Room with a password (optional) row highlighted."
+        },
+        "type": {
+          "title": "Friends go to <b>Passcode Match > Join Room</b>",
+          "text": "<p>Click the password box and press <kbd>Ctrl</kbd> <kbd>V</kbd>. RE:NASCIDO types the password for you. In the F8 panel, the <b>Type the password in the game</b> row does the same.</p>",
+          "alt": "Drawing of the password box being filled with four numbers and a letter after Ctrl+V.",
+          "box": "Example password"
+        },
+        "start": {
+          "title": "Everyone readies up",
+          "text": "<p>Whoever created the room starts the match once all the others are ready. After 15 minutes with nothing happening, the game closes the room.</p><p>Meanwhile, the server list shows <b>Room open</b> and how many are in it.</p>",
+          "alt": "Server list, with Eva's room open, 3 of 6."
+        }
+      }
+    },
+    "caption": "RE:NASCIDO screens, with example names. Click to see the whole screen. Game images: Capcom.",
+    "drawing": "Our own drawing, only to show where to click."
+  },
+  "network": {
+    "title": "The network for playing with friends",
+    "intro": "With bots only, you need none of this. With friends, all the PCs have to be on the same network. The launcher looks for servers on it.",
+    "items": {
+      "radmin": {
+        "title": "Everyone in their own home: Radmin VPN",
+        "text": "It's free. One person creates the network and the others join it. The launcher waits for the network and moves on by itself.",
+        "link": "Open the Radmin VPN website"
+      },
+      "other": {
+        "title": "You already use another VPN",
+        "text": "It works if it puts the PCs on the same network. The launcher picks the VPN that is on. With more than one, Radmin comes first, and you can change it in the <b>Network</b> row."
+      },
+      "home": {
+        "title": "Everyone in the same house: the home network",
+        "text": "It's for PCs on the same Wi-Fi or cable, with no VPN. The launcher never picks the home network by itself. The host clicks <b>Use the home network</b>. If a VPN is on, the host chooses <b>Home network</b> in the <b>Network</b> row."
+      }
+    },
+    "firewall": "The host's PC needs Windows Firewall on. If it's off, the launcher doesn't open the server to friends."
+  },
+  "panel": {
+    "title": "F8, the first time",
+    "intro": "With the game in front, press F8. The panel opens over the match, and F8 closes it too. The game doesn't pause: open it somewhere safe.",
+    "alt": "Match in the hall of the police station, with the F8 panel open and Dani's request to join.",
+    "caption": "Demo of the panel over a match, with example names. Click to see the whole screen. Game images: Capcom.",
+    "does": "What you can do in it",
+    "list": {
+      "accept": "Accept a friend and see who is already in.",
+      "level": "Change the difficulty of the bots, at once.",
+      "match": "With bots, change how many there are, the map and the duration. This restarts the server and leaves the match, and the panel asks first.",
+      "stop": "Close the server for friends."
+    },
+    "hidden": "If nothing shows up, the game may be in exclusive fullscreen. In its video options, use borderless window mode. The key can be changed in <b>Options > System</b>.",
+    "try": "Open this site's panel",
+    "tryNote": "This site has an F8 panel too, with sound, motion and language.",
+    "keys": "Keyboard, mouse and controller",
+    "action": "Action",
+    "keyboard": "Keyboard and mouse",
+    "pad": "Xbox controller",
+    "rows": {
+      "move": [
+        "Move",
+        "Arrows or mouse",
+        "D-pad or left stick"
+      ],
+      "ok": [
+        "Confirm",
+        "<kbd>Enter</kbd> or click",
+        "<kbd>A</kbd>"
+      ],
+      "back": [
+        "Back",
+        "<kbd>Esc</kbd> or right click",
+        "<kbd>B</kbd>"
+      ],
+      "tab": [
+        "Change tab",
+        "<kbd>Q</kbd> <kbd>E</kbd>",
+        "<kbd>LB</kbd> <kbd>RB</kbd>"
+      ],
+      "panel": [
+        "Open the panel in the game",
+        "<kbd>F8</kbd>",
+        "<kbd>View</kbd> <kbd>Menu</kbd> together, for half a second"
+      ]
+    }
+  },
+  "keep": {
+    "title": "Update and remove",
+    "update": {
+      "title": "Update",
+      "text": "<p>The launcher asks GitHub each time it opens and tells you when there is a new version. Close the game and click <b>Update now</b>. The file is only opened after its SHA-256 is compared with the one GitHub published.</p><p>To check right away, go to <b>Options > System > Check for updates</b>. You and your friends need the same version to play together.</p>"
+    },
+    "remove": {
+      "title": "Remove",
+      "text": "<p>Close the game and go to <b>Options > System > Remove RE:NASCIDO</b>, at the end of the list. You can also use Installed apps in Windows.</p><p>The program, the shortcuts, the firewall rules and what it put in the game folder all go away. The look, the Premium Pass and the packs go with them. Your progress in the game stays as it is.</p><p>If you used <b>Max out the account</b> and want your earlier progress, click <b>Restore my progress</b> before removing.</p>",
+      "link": "What the program changes on your PC"
+    }
+  },
+  "help": {
+    "title": "If something doesn't work",
+    "intro": "Start in the launcher, in <b>Options > System > Run tests</b>. It checks what can be seen from this PC and says what is missing.",
+    "troubleshooting": [
+      "Troubleshooting",
+      "The game doesn't open, the server doesn't show up, the match doesn't start."
+    ],
+    "faq": [
+      "Frequently asked questions",
+      "Short answers to the most common questions."
+    ]
+  }
+}

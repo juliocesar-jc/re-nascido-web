@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "RE:NASCIDO: Re:Verse multiplayer is back",
+    "description": "Free, fan-made launcher for playing Resident Evil Re:Verse with friends or against bots. Unofficial project, not affiliated with Capcom."
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "download": "Download and how to play",
+    "troubleshooting": "Troubleshooting",
+    "faq": "Frequently asked questions",
+    "whatsNew": "What's new",
+    "security": "Security and how it works",
+    "legal": "Legal notice and privacy",
+    "github": "Code on GitHub",
+    "bug": "Report a bug",
+    "short": {
+      "features": "Features",
+      "download": "Download",
+      "faq": "FAQ",
+      "security": "Security",
+      "troubleshooting": "Troubleshooting"
+    },
+    "panel": "Panel",
+    "skip": "Skip to download",
+    "language": "Language",
+    "main": "Main navigation",
+    "footer": "All pages",
+    "skipContent": "Skip to the content"
+  },
+  "panel": {
+    "title": "Site panel",
+    "closes": "Esc closes",
+    "sound": "Ambient sound",
+    "motion": "Motion",
+    "quality": "3D quality",
+    "on": "on",
+    "off": "off",
+    "paused": "paused",
+    "auto": "automatic",
+    "light": "light",
+    "full": "full",
+    "download": "Download",
+    "back": "Back to the site",
+    "note": "Arrow keys and Enter, or the mouse. Your choices last only in this tab and never leave your device."
+  },
+  "footer": {
+    "trademarks": "Resident Evil and Re:Verse are trademarks of Capcom. This is a free, unofficial, non-commercial fan project, not affiliated with, endorsed by or authorized by Capcom. The Resident Evil Re:Verse game does not come with RE:NASCIDO: you need to have the game on your PC, through Steam or in a folder.",
+    "scenery": "The launcher screens, the match images and the trailer show art from the game, which belongs to Capcom. The 3D scenery on this site was created from scratch for the project, without game files. The screen of its computer shows the launcher.",
+    "removal": "Are you a rights holder who wants to request the removal of content? <a>Open an issue on the project's GitHub</a>. The request is public: do not include documents, phone numbers or personal data. If you prefer, follow the copyright guides of <g>GitHub</g> or <v>Vercel</v>."
+  },
+  "error": {
+    "title": "Nothing behind this door",
+    "text": "The address is wrong, or the page has moved. The rest of the station is still open.",
+    "back": "Back to the start"
+  },
+  "enlarge": "Enlarge image",
+  "close": "Close",
+  "map": {
+    "title": "Where to go next",
+    "text": "Each room is a page of this site.",
+    "here": "You are here",
+    "todo": "Not visited yet",
+    "done": "Visited",
+    "enter": "Click to enter",
+    "ground": "Ground floor plan",
+    "pencil": "the way out",
+    "note": "The map only remembers the pages you opened in this tab.",
+    "rooms": {
+      "home": "The hall. Every room starts from here.",
+      "features": "Everything the launcher does, screen by screen.",
+      "download": "The front gate: download, install and play your first match.",
+      "troubleshooting": "The machine room: what to check when something does not work.",
+      "faq": "The information desk, with short answers.",
+      "whatsNew": "The notice board, with what changed in each version.",
+      "security": "The vault: what the program changes on your PC and how to undo it.",
+      "legal": "The archive: rights, trademarks and privacy."
+    }
+  },
+  "medals": {
+    "hud": "Medals found: {n} of 3",
+    "found": "Medal found",
+    "count": "{n} of 3",
+    "names": {
+      "lion": "Lion",
+      "unicorn": "Unicorn",
+      "maiden": "Maiden"
+    },
+    "lines": {
+      "lion": "There are two more on this page.",
+      "unicorn": "Only one left. Keep scrolling.",
+      "maiden": "All three are in place. The way to the gate is clear."
+    }
+  },
+  "trailer": {
+    "title": "See it in motion",
+    "button": "Watch the trailer",
+    "note": "The video only loads after you click. From then on, YouTube receives data about your visit.",
+    "credit": "The trailer uses scenes from Resident Evil, which belong to Capcom.",
+    "frame": "RE:NASCIDO trailer on YouTube",
+    "policy": "Google's privacy policy"
+  },
+  "broken": {
+    "title": "This room lost its light",
+    "text": "Part of the page failed in your browser. Try again, or take another door.",
+    "retry": "Try again"
+  }
+}

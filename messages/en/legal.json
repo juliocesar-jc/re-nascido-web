@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "title": "Legal notice and privacy",
+    "description": "What RE:NASCIDO is, who owns the trademarks and the game art, how to ask for content to be removed, and what happens to your data."
+  },
+  "title": "Legal notice and privacy",
+  "lead": "RE:NASCIDO is a free, unofficial fan project with no link to Capcom. This document says who owns what, how to ask for content to be removed, and what happens to your data.",
+  "summary": {
+    "title": "Each article in one sentence",
+    "text": "The summary takes you to the right article. What counts is the text of the document, where a pencil line marks the main part of each article.",
+    "print": "Print or save as PDF",
+    "nav": "Summary of the document",
+    "back": "Back to the summary"
+  },
+  "sheet": "Sheet {n} of {total}",
+  "form": [
+    [
+      "Project",
+      "RE:NASCIDO, made by fans, free and unofficial"
+    ],
+    [
+      "Applies to",
+      "This site and the program RE:NASCIDO {version}"
+    ],
+    [
+      "Date",
+      "{date}"
+    ],
+    [
+      "Contact",
+      "<issues>The project's issues on GitHub</issues>"
+    ]
+  ],
+  "sheets": {
+    "about": "The project",
+    "terms": "License, use and requests",
+    "privacy": "Privacy on this site",
+    "data": "Privacy in the program, and your rights",
+    "changes": "Dates and changes"
+  },
+  "articles": {
+    "project": {
+      "name": "What the project is",
+      "summary": "It is a free, non-profit project made by fans.",
+      "key": "RE:NASCIDO is a fan project: free, unofficial and non-profit.",
+      "body": [
+        "It is a launcher for Windows. It runs a server on the player's own PC, so people can play Resident Evil Re:Verse with friends or against bots now that the official server is gone.",
+        "This site has no ads, does not ask for donations and sells nothing. The program is a free download from the project's page on GitHub. If someone charged you for it, that charge did not come from the project.",
+        "This document explains the project's terms in plain words. It is not legal advice."
+      ]
+    },
+    "capcom": {
+      "name": "No link to Capcom",
+      "summary": "Capcom takes no part in the project and has not endorsed or authorized it.",
+      "key": "The project is not affiliated with Capcom, and is not sponsored, endorsed or authorized by it.",
+      "body": [
+        "Capcom did not make or approve this site, the program, the texts or the trailer. Nothing here speaks for Capcom. The same goes for Valve, the owner of Steam.",
+        "Please do not contact Capcom or Steam support about RE:NASCIDO. Problems with the program go to <issues>the project's issues on GitHub</issues>."
+      ]
+    },
+    "trademarks": {
+      "name": "Trademarks and game art",
+      "summary": "The trademarks and the game art belong to Capcom.",
+      "key": "Resident Evil and Re:Verse are trademarks of Capcom. The characters, images and art of the game belong to Capcom too.",
+      "body": [
+        "Art from the game appears on this site in three places:",
+        [
+          "in the launcher screens, which have images from the game in the background;",
+          "in the pictures and clips of matches;",
+          "in the trailer, which is hosted on YouTube."
+        ],
+        "It is here to show what the program does and to comment on what is on the screen. That gives the project no rights over it.",
+        "The 3D scenery of the site, an abandoned police station, was made from scratch for the project, without game files. The computer in it shows a screen of the launcher, with that art.",
+        "Other names mentioned here, such as Steam, Windows, GitHub, YouTube and Radmin VPN, belong to their owners."
+      ]
+    },
+    "game": {
+      "name": "The game is not included",
+      "summary": "The program does not come with the game: you need to have your own.",
+      "key": "RE:NASCIDO does not include Resident Evil Re:Verse. To use the program, you need to have the game on your PC.",
+      "body": [
+        "The project does not distribute the game and does not say where to get copies of it.",
+        "The External source of the launcher only says in which folder of your PC the game is. RE:NASCIDO gives you no right to the game or to a copy of it: only Capcom can give you that.",
+        "The RE:NASCIDO look and the maps the bots use are built on your PC, from the game you already have."
+      ]
+    },
+    "license": {
+      "name": "License and warranty",
+      "summary": "The code is open, under the MIT license, and comes with no warranty.",
+      "key": "The code of RE:NASCIDO is open, under the MIT license, and is provided as is, without warranty of any kind.",
+      "body": [
+        "Anyone can use, copy, change and distribute the code. The condition is to keep the copyright notice and the text of the license with it. The program also has parts made by others, such as the fonts. Their licenses are in the file <k>LICENSES.txt</k>, in the program's folder.",
+        "No warranty means that nobody promises the program will work on every PC, be free of errors or keep getting updates. The license also says that the authors are not liable for damages connected to its use. This document does not take away any right that the law of your country gives you.",
+        "The license covers the project's code. It does not cover the game, its art or Capcom's trademarks. This is a summary: what counts is the <license>text of the license</license>."
+      ]
+    },
+    "use": {
+      "name": "Use at your own risk",
+      "summary": "Read the terms of the game and of Steam first: using it is your decision.",
+      "key": "You use the program at your own risk. Before you do, read the terms of the game and the terms of Steam.",
+      "body": [
+        "The program puts new files in the game folder and, while the game is open, makes adjustments in its memory. No original game file is changed. <security>Security and how it works</security> shows what changes on your PC and how to undo it.",
+        "Some options change your progress and your achievements. The ones that unlock the Premium Pass and the packs are on by default, and you can turn each one off.",
+        "Capcom and Valve have rules about changing games and programs. We do not know how they would apply them to RE:NASCIDO, and we cannot answer for them. Read their own texts: the <eula>license agreement of the game</eula> and the <steam>Steam Subscriber Agreement</steam>."
+      ]
+    },
+    "removal": {
+      "name": "Asking for a removal",
+      "summary": "Rights holders can ask for content to be removed.",
+      "key": "If you hold a right and want something taken off this site or out of the project, ask. We answer requests made in good faith and can take content down.",
+      "body": [
+        "Say what the content is, which page it is on and what right you hold over it. There is more than one way:",
+        [
+          "<issues>Open an issue on the project's GitHub</issues>. This is the direct way, and it needs a GitHub account. The request is public: do not include documents, phone numbers, addresses or other personal data.",
+          "Follow <githubCopyright>GitHub's guide to copyright notices</githubCopyright>, which also accepts them by email, for the code, the program and the images hosted there.",
+          "Follow <vercelCopyright>Vercel's copyright procedure</vercelCopyright> for what is on this site.",
+          "Use <youtubeCopyright>YouTube's removal request</youtubeCopyright> for the trailer."
+        ]
+      ]
+    },
+    "hosting": {
+      "name": "Who delivers the pages",
+      "summary": "The site has no sign-up. Vercel, which hosts it, receives your IP address.",
+      "key": "This site has no accounts, no sign-up and no forms, and it does not create cookies. Vercel hosts the site and delivers its pages.",
+      "body": [
+        "To send you a page, a server needs your IP address. Vercel receives that address, the page you asked for and information about your browser and system. From the IP address it also estimates your city and country. This data is used to keep the site online and protected.",
+        "If the site is under attack, Vercel may check your browser before opening a page and keep the result in it, for example in a cookie. That result is valid for one hour.",
+        "The project does not use these records to identify visitors. Vercel may process the data in the United States and in other countries, as its <vercelPrivacy>privacy notice</vercelPrivacy> explains."
+      ]
+    },
+    "visits": {
+      "name": "Counting visits",
+      "summary": "Visits are counted without cookies and without knowing who you are.",
+      "key": "The site counts visits with Vercel Web Analytics. It does not use cookies, and it does not record your name or your IP address with the visit.",
+      "body": [
+        "For each page you open, this may be recorded:",
+        [
+          "the date and time;",
+          "the address of the page, with any parameters in the link, and the site you came from;",
+          "the country, the region and the approximate city;",
+          "the operating system and the browser, with their versions;",
+          "the type of device: phone, tablet or computer;",
+          "the version of the script that does the counting."
+        ],
+        "To avoid counting the same person twice, Vercel creates a code from the visit itself. The code lasts one day, is then discarded, and cannot be used to follow anyone on other sites. Vercel keeps the records of the visits for at least one month, and may keep them for longer.",
+        "The project sees totals, such as the most opened pages and the countries, to know what to improve on the site. If your browser blocks this kind of counting, the site works just the same. The details are in <analytics>Vercel's documentation</analytics>."
+      ]
+    },
+    "tab": {
+      "name": "What stays in your tab",
+      "summary": "Two notes stay in the open tab only and are gone when you close it.",
+      "key": "The site keeps up to two notes in your browser. They belong to the open tab only, are not sent to anyone and are gone when you close the tab.",
+      "body": [
+        [
+          "<k>re-nascido</k> keeps what you chose in the site panel, which opens with F8: sound, motion and 3D quality. It only exists if you change one of them.",
+          "<k>re-nascido-mapa</k> keeps the list of pages you opened here, so the floor plan at the end of the page can show where you have been."
+        ],
+        "Both are in <k>sessionStorage</k>, a space of the browser itself that is not a cookie. If the browser reopens a closed tab, they may come back with it. As with any site, the browser may also keep copies of pages and images, to open them faster next time.",
+        "What you type in the search fields and the file you choose to check are only used inside your browser: nothing is sent. The words you search in Frequently asked questions stay in the history of the tab, so they are there when you go back to that page."
+      ]
+    },
+    "outside": {
+      "name": "YouTube and other sites",
+      "summary": "YouTube is only contacted after you click the trailer.",
+      "key": "The trailer only loads after you click it. Until then, this site does not contact YouTube.",
+      "body": [
+        "After the click, the video comes from <k>youtube-nocookie.com</k>, YouTube's privacy-enhanced mode. From then on, YouTube receives your IP address and browser data and may keep data in your browser, and <google>Google's privacy policy</google> applies.",
+        "The fonts, the images and the 3D scenery come from this same site, not from other services.",
+        "Links to GitHub, Steam and other sites only open when you click them. Each site has its own rules. The program is downloaded from GitHub, which has its own <githubPrivacy>privacy statement</githubPrivacy>."
+      ]
+    },
+    "program": {
+      "name": "What the program does with data",
+      "summary": "The program sends none of your data to the project.",
+      "key": "RE:NASCIDO does not ask for an account and sends none of your data to the project.",
+      "body": [
+        "Each time it opens, the launcher asks GitHub if there is a new version. The request carries nothing about you. GitHub, like any site, sees your IP address.",
+        "To play with friends, the program talks directly to the other PCs on the same network, without going through the project. The PC of whoever plays or hosts keeps logs with names, network addresses and match times, and also the positions of the players.",
+        "These records stay in the program's folder and go away when you remove RE:NASCIDO. If you ask for help, do not paste the whole technical log in an issue, because issues are public.",
+        "The game, Steam, Windows and the VPN you use have their own privacy rules. What else the program does on your PC is in <security>Security and how it works</security>."
+      ]
+    },
+    "rights": {
+      "name": "Your rights",
+      "summary": "You can ask what data there is about you, and ask for it to be corrected or deleted.",
+      "key": "Laws such as the GDPR, in the European Union, and the LGPD, in Brazil, give you the right to know which of your data is processed, to correct it and to ask for it to be deleted.",
+      "body": [
+        "On this site, that is the data described in <hosting>Who delivers the pages</hosting> and <visits>Counting visits</visits>. It is used to deliver the pages, to protect the site and to know which pages are used. The project does not sell this data, does not use it for ads and does not build a profile of anyone.",
+        "The project keeps no name with the visits. Because of that, there may be no way to find which ones are yours. What you write in an issue stays on GitHub, with your username, and is public.",
+        "To ask a question or make a request, <issues>open an issue on GitHub</issues>. It is public: write only the request, with no personal data. For what is held by Vercel, GitHub or Google, use their own privacy pages as well.",
+        "You can also contact the data protection authority of your country. In Brazil it is the <anpd>ANPD</anpd>. In the European Union, <edpb>each country has one</edpb>."
+      ]
+    }
+  },
+  "changes": {
+    "text": "When this document changes, the date and what changed go into this list.",
+    "date": "Date",
+    "what": "What changed",
+    "list": [
+      [
+        "2026-12-30",
+        "First version of this document."
+      ]
+    ]
+  }
+}

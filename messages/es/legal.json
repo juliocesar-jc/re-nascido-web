@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "title": "Aviso legal y privacidad",
+    "description": "Qué es RE:NASCIDO, de quién son las marcas y el arte del juego, cómo pedir el retiro de un contenido y qué pasa con tus datos."
+  },
+  "title": "Aviso legal y privacidad",
+  "lead": "RE:NASCIDO es un proyecto de fans, gratuito y no oficial, sin relación con Capcom. Este documento dice de quién es cada cosa, cómo pedir el retiro de un contenido y qué pasa con tus datos.",
+  "summary": {
+    "title": "Cada artículo en una frase",
+    "text": "El resumen te lleva al artículo que buscas. Lo que vale es el texto del documento, donde un trazo a lápiz marca la parte principal de cada artículo.",
+    "print": "Imprimir o guardar en PDF",
+    "nav": "Resumen del documento",
+    "back": "Volver al resumen"
+  },
+  "sheet": "Hoja {n} de {total}",
+  "form": [
+    [
+      "Proyecto",
+      "RE:NASCIDO, hecho por fans, gratuito y no oficial"
+    ],
+    [
+      "Se aplica a",
+      "Este sitio y el programa RE:NASCIDO {version}"
+    ],
+    [
+      "Fecha",
+      "{date}"
+    ],
+    [
+      "Contacto",
+      "<issues>Issues del proyecto en GitHub</issues>"
+    ]
+  ],
+  "sheets": {
+    "about": "El proyecto",
+    "terms": "Licencia, uso y solicitudes",
+    "privacy": "Privacidad del sitio",
+    "data": "Privacidad del programa y tus derechos",
+    "changes": "Fechas y cambios"
+  },
+  "articles": {
+    "project": {
+      "name": "Qué es el proyecto",
+      "summary": "Es un proyecto de fans, gratuito y sin fines de lucro.",
+      "key": "RE:NASCIDO es un proyecto de fans, gratuito, no oficial y sin fines de lucro.",
+      "body": [
+        "Es un launcher para Windows. Enciende un servidor en el PC de quien juega, para jugar Resident Evil Re:Verse con amigos o contra bots, ya que el servidor oficial fue cerrado.",
+        "Este sitio no tiene anuncios, no pide donaciones y no vende nada. El programa se descarga gratis en la página del proyecto en GitHub. Si alguien te cobró por él, ese cobro no vino del proyecto.",
+        "Este documento explica las reglas del proyecto en palabras simples. No es asesoría legal."
+      ]
+    },
+    "capcom": {
+      "name": "Sin relación con Capcom",
+      "summary": "Capcom no participa en el proyecto, no lo respalda ni lo autorizó.",
+      "key": "El proyecto no tiene relación con Capcom, ni cuenta con su patrocinio, respaldo o autorización.",
+      "body": [
+        "Capcom no creó ni aprobó este sitio, el programa, los textos o el tráiler. Nada de lo que hay aquí habla en su nombre. Lo mismo vale para Valve, dueña de Steam.",
+        "No acudas al soporte de Capcom o de Steam por RE:NASCIDO. Los problemas con el programa van a <issues>los issues del proyecto en GitHub</issues>."
+      ]
+    },
+    "trademarks": {
+      "name": "Marcas y arte del juego",
+      "summary": "Las marcas y el arte del juego son de Capcom.",
+      "key": "Resident Evil y Re:Verse son marcas de Capcom. Los personajes, las imágenes y el arte del juego también le pertenecen.",
+      "body": [
+        "El arte del juego aparece en este sitio en tres lugares:",
+        [
+          "en las pantallas del launcher, que tienen imágenes del juego de fondo;",
+          "en las imágenes y los fragmentos de las partidas;",
+          "en el tráiler, que está en YouTube."
+        ],
+        "Está aquí para mostrar qué hace el programa y comentar lo que se ve en la pantalla. Eso no le da al proyecto ningún derecho sobre él.",
+        "El escenario 3D del sitio, una comisaría abandonada, se creó desde cero para el proyecto, sin archivos del juego. La computadora que aparece en él muestra una pantalla del launcher, con ese arte.",
+        "Otros nombres citados, como Steam, Windows, GitHub, YouTube y Radmin VPN, pertenecen a sus dueños."
+      ]
+    },
+    "game": {
+      "name": "El juego no viene incluido",
+      "summary": "El programa no trae el juego: necesitas tener el tuyo.",
+      "key": "RE:NASCIDO no incluye Resident Evil Re:Verse. Para usar el programa, necesitas tener el juego en el PC.",
+      "body": [
+        "El proyecto no distribuye el juego ni indica dónde conseguir copias de él.",
+        "El origen Externo del launcher solo dice en qué carpeta de tu PC está el juego. RE:NASCIDO no te da ningún derecho sobre el juego ni sobre una copia de él: solo Capcom puede dártelo.",
+        "El aspecto de RE:NASCIDO y los mapas de los bots se arman en tu PC, a partir del juego que ya tienes."
+      ]
+    },
+    "license": {
+      "name": "Licencia y garantía",
+      "summary": "El código es abierto, con licencia MIT, y viene sin garantía.",
+      "key": "El código de RE:NASCIDO es abierto, con licencia MIT, y se entrega tal como está, sin garantía de ningún tipo.",
+      "body": [
+        "Cualquier persona puede usar, copiar, cambiar y distribuir el código. La condición es mantener junto a él el aviso de derechos de autor y el texto de la licencia. El programa también tiene partes hechas por otras personas, como las fuentes. Sus licencias están en el archivo <k>LICENSES.txt</k>, en la carpeta del programa.",
+        "Sin garantía quiere decir que nadie promete que el programa funcione en todos los PC, que no tenga errores o que se siga actualizando. La licencia también dice que los autores no responden por daños relacionados con su uso. Este documento no quita ningún derecho que te dé la ley de tu país.",
+        "La licencia cubre el código del proyecto. No vale para el juego, para su arte ni para las marcas de Capcom. Esto es un resumen: lo que vale es el <license>texto de la licencia, en inglés</license>."
+      ]
+    },
+    "use": {
+      "name": "Uso por tu cuenta",
+      "summary": "Lee antes los términos del juego y de Steam: la decisión de usarlo es tuya.",
+      "key": "Usas el programa por tu cuenta y riesgo. Antes de usarlo, lee los términos del juego y los de Steam.",
+      "body": [
+        "El programa pone archivos nuevos en la carpeta del juego y, con el juego abierto, hace ajustes en su memoria. No se modifica ningún archivo original del juego. <security>Seguridad y cómo funciona</security> muestra qué cambia en tu PC y cómo deshacerlo.",
+        "Hay opciones que cambian tu progreso y los logros. Las que desbloquean el Pase Premium y los paquetes vienen activadas, y puedes desactivar cada una.",
+        "Capcom y Valve tienen reglas sobre cambiar juegos y programas. No sabemos cómo las aplicarían a RE:NASCIDO, y no podemos responder por ellas. Sus textos están en estas páginas: <eula>contrato de licencia del juego, en inglés</eula>, y <steam>acuerdo de suscriptor de Steam</steam>."
+      ]
+    },
+    "removal": {
+      "name": "Solicitud de retiro",
+      "summary": "Quien es titular de un derecho puede pedir el retiro de un contenido.",
+      "key": "Si eres titular de un derecho y quieres que un contenido salga del sitio o del proyecto, pídelo. Respondemos a las solicitudes de buena fe y podemos retirar el contenido.",
+      "body": [
+        "Di cuál es el contenido, en qué página está y qué derecho tienes sobre él. Hay más de un camino:",
+        [
+          "<issues>Abrir un issue en el GitHub del proyecto</issues>. Es el camino directo, y necesita una cuenta de GitHub. La solicitud queda pública: no incluyas documentos, teléfono, dirección ni otros datos personales.",
+          "Seguir la <githubCopyright>guía de derechos de autor de GitHub</githubCopyright>, que también acepta la solicitud por correo electrónico, para el código, el programa y las imágenes que están ahí.",
+          "Seguir el <vercelCopyright>procedimiento de derechos de autor de Vercel</vercelCopyright>, en inglés, para lo que está en este sitio.",
+          "Usar la <youtubeCopyright>solicitud de retiro de YouTube</youtubeCopyright>, para el tráiler."
+        ]
+      ]
+    },
+    "hosting": {
+      "name": "Quién entrega las páginas",
+      "summary": "El sitio no pide registro. Vercel, que lo aloja, recibe tu IP.",
+      "key": "Este sitio no tiene cuentas, registro ni formularios, y no crea cookies. Quien aloja el sitio y entrega las páginas es Vercel.",
+      "body": [
+        "Para enviar una página, un servidor necesita tu dirección IP. Vercel recibe esa dirección, la página pedida e información del navegador y del sistema. A partir de la IP, también estima la ciudad y el país. Estos datos sirven para mantener el sitio en línea y protegido.",
+        "Si el sitio está bajo ataque, Vercel puede revisar tu navegador antes de abrir la página y guardar en él el resultado, por ejemplo en una cookie. Ese resultado vale por una hora.",
+        "El proyecto no usa estos registros para identificar visitantes. Vercel puede tratar los datos en Estados Unidos y en otros países, como explica su <vercelPrivacy>aviso de privacidad, en inglés</vercelPrivacy>."
+      ]
+    },
+    "visits": {
+      "name": "Conteo de visitas",
+      "summary": "Las visitas se cuentan sin cookies y sin saber quién eres.",
+      "key": "El sitio cuenta las visitas con Vercel Web Analytics. No usa cookies y no registra tu nombre ni tu IP junto con la visita.",
+      "body": [
+        "Cada página abierta puede registrar:",
+        [
+          "la fecha y la hora;",
+          "la dirección de la página, con los parámetros que traiga el enlace, y el sitio del que vienes;",
+          "el país, la región y la ciudad aproximada;",
+          "el sistema y el navegador, con sus versiones;",
+          "el tipo de dispositivo: teléfono, tableta o computadora;",
+          "la versión del script que hace el conteo."
+        ],
+        "Para no contar a la misma persona dos veces, Vercel crea un código a partir del propio acceso. Dura un día, se descarta y no sirve para seguir a nadie en otros sitios. Vercel guarda los registros de las visitas al menos un mes, y puede guardarlos por más tiempo.",
+        "El proyecto ve los totales, como las páginas más abiertas y los países, para saber qué mejorar en el sitio. Si tu navegador bloquea este tipo de conteo, el sitio funciona igual. Los detalles están en la <analytics>documentación de Vercel, en inglés</analytics>."
+      ]
+    },
+    "tab": {
+      "name": "Qué queda en tu pestaña",
+      "summary": "Dos notas quedan solo en la pestaña abierta y desaparecen al cerrarla.",
+      "key": "El sitio guarda hasta dos notas en tu navegador. Valen solo en la pestaña abierta, no se envían a nadie y desaparecen cuando cierras la pestaña.",
+      "body": [
+        [
+          "<k>re-nascido</k> guarda lo que elegiste en el panel del sitio, que se abre con F8: sonido, movimiento y calidad del 3D. Solo existe si cambias alguna opción.",
+          "<k>re-nascido-mapa</k> guarda la lista de las páginas que abriste aquí, para que el plano al final de la página muestre por dónde ya pasaste."
+        ],
+        "Las dos están en <k>sessionStorage</k>, un espacio del propio navegador que no es una cookie. Si el navegador vuelve a abrir una pestaña cerrada, pueden volver con ella. Como en cualquier sitio, el navegador también puede guardar copias de páginas e imágenes, para abrirlas más rápido la próxima vez.",
+        "Lo que escribes en las búsquedas y el archivo que eliges para comprobar se usan solo dentro de tu navegador: no se envía nada. Las palabras que buscas en Preguntas frecuentes quedan en el historial de la pestaña, para que estén ahí cuando vuelvas a esa página."
+      ]
+    },
+    "outside": {
+      "name": "YouTube y otros sitios",
+      "summary": "YouTube solo entra después de tu clic en el tráiler.",
+      "key": "El tráiler solo se carga después de tu clic. Antes de eso, este sitio no contacta a YouTube.",
+      "body": [
+        "Después del clic, el video viene de <k>youtube-nocookie.com</k>, el modo de privacidad mejorada de YouTube. Desde ese momento, YouTube recibe tu IP y datos del navegador y puede guardar datos en él, y se aplica la <google>política de privacidad de Google</google>.",
+        "Las fuentes, las imágenes y el escenario 3D salen de este mismo sitio, sin pasar por otros servicios.",
+        "Los enlaces a GitHub, Steam y otros sitios solo se abren cuando haces clic. Allí valen las reglas de cada uno. El programa se descarga de GitHub, que tiene su propia <githubPrivacy>declaración de privacidad</githubPrivacy>."
+      ]
+    },
+    "program": {
+      "name": "Qué hace el programa con los datos",
+      "summary": "El programa no envía datos tuyos al proyecto.",
+      "key": "RE:NASCIDO no pide una cuenta y no envía datos tuyos al proyecto.",
+      "body": [
+        "Cada vez que se abre, el launcher pregunta a GitHub si hay una versión nueva. La pregunta no lleva nada sobre ti. GitHub, como cualquier sitio, ve tu IP.",
+        "Para jugar con amigos, el programa habla directo con los otros PC de la misma red, sin pasar por el proyecto. El PC de quien juega o es anfitrión guarda registros con nombres, direcciones de red y horarios de las partidas, y también las posiciones de los jugadores.",
+        "Esos registros quedan en la carpeta del programa y se van cuando quitas RE:NASCIDO. Si pides ayuda, no pegues el registro técnico completo en un issue, porque es público.",
+        "El juego, Steam, Windows y la VPN que uses tienen sus propias reglas de privacidad. Lo demás que hace el programa en tu PC está en <security>Seguridad y cómo funciona</security>."
+      ]
+    },
+    "rights": {
+      "name": "Tus derechos",
+      "summary": "Puedes preguntar qué hay sobre ti y pedir que se corrija o se borre.",
+      "key": "Leyes como la LGPD, en Brasil, y el RGPD, en la Unión Europea, te dan derecho a saber qué datos tuyos se tratan, a corregirlos y a pedir que se borren.",
+      "body": [
+        "En el sitio, son los datos de los artículos <hosting>Quién entrega las páginas</hosting> y <visits>Conteo de visitas</visits>. Sirven para entregar las páginas, proteger el sitio y saber qué páginas se usan. El proyecto no vende estos datos, no hace anuncios con ellos y no arma perfiles de nadie.",
+        "El proyecto no guarda ningún nombre junto a las visitas. Por eso, puede que no haya forma de encontrar cuáles son tuyas. Lo que escribes en un issue queda en GitHub, con tu nombre de usuario, y es público.",
+        "Para preguntar o hacer una solicitud, <issues>abre un issue en GitHub</issues>. Es público: escribe solo la solicitud, sin datos personales. Sobre lo que tienen Vercel, GitHub o Google, usa también sus páginas de privacidad.",
+        "También puedes acudir a la autoridad de protección de datos de tu país. En Brasil es la <anpd>ANPD</anpd>. En la Unión Europea, <edpb>cada país tiene una</edpb>."
+      ]
+    }
+  },
+  "changes": {
+    "text": "Cuando este documento cambie, la fecha y lo que cambió entran en esta lista.",
+    "date": "Fecha",
+    "what": "Qué cambió",
+    "list": [
+      [
+        "2026-12-30",
+        "Primera versión de este documento."
+      ]
+    ]
+  }
+}

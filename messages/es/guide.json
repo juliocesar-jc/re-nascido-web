@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "title": "Descargar y jugar la primera partida",
+    "description": "Descarga RE:NASCIDO para Windows 10 u 11 y sigue los clics, pantalla por pantalla: instalar, jugar con bots, ser anfitrión, unirte al juego de un amigo o crear una sala con contraseña."
+  },
+  "title": "De la descarga a la primera partida",
+  "lead": "Descarga un solo archivo, ábrelo y escribe tu nombre. Después, elige cómo jugar y sigue los clics, pantalla por pantalla.",
+  "facts": "Versión {version}, {size} MB, para Windows 10 u 11 de 64 bits.",
+  "already": "Ya lo instalé, ir a la partida",
+  "file": {
+    "title": "El archivo",
+    "intro": "Es el mismo para el anfitrión y para quien se une. El juego no viene incluido: necesitas tener Resident Evil Re:Verse en el PC.",
+    "about": "Lo que descargas",
+    "name": "Nombre",
+    "version": "Versión",
+    "size": "Tamaño",
+    "sizeValue": "{size} MB",
+    "sizeWindows": "Windows muestra {size} MB.",
+    "date": "Publicado el",
+    "need": "Lo que necesitas tener",
+    "windows": "Windows",
+    "windowsValue": "10 u 11, de 64 bits",
+    "game": "Juego",
+    "gameValue": "Resident Evil Re:Verse, por Steam o en una carpeta",
+    "network": "Red",
+    "networkValue": "Solo para jugar con amigos",
+    "release": "Ver la página de la versión en GitHub"
+  },
+  "proof": {
+    "title": "Comprueba el archivo, si quieres",
+    "text": "Este es el SHA-256 del archivo publicado. Si el de tu archivo es igual, los dos son idénticos.",
+    "copySha": "Copiar el SHA-256",
+    "how": "Para ver el de tu archivo, abre PowerShell en la carpeta donde está y ejecuta este comando:",
+    "copyCommand": "Copiar el comando",
+    "copied": "Copiado",
+    "failed": "No se pudo copiar. Selecciona el texto y cópialo.",
+    "paste": "Pega aquí lo que respondió PowerShell",
+    "pasteNote": "La comparación se hace en esta página. No se envía nada.",
+    "same": "Igual. Es el archivo que publicó el proyecto.",
+    "different": "Diferente. No abras este archivo: bórralo y descárgalo de nuevo desde esta página.",
+    "other": "Falta el SHA-256. Son 64 letras y números seguidos."
+  },
+  "open": {
+    "title": "Abre el archivo",
+    "intro": "Esto pasa una sola vez. Después, usa el acceso directo RE-NASCIDO.",
+    "steps": {
+      "warning": {
+        "title": "Pasa el aviso azul de Windows",
+        "text": "<p>Puede aparecer porque el archivo no tiene firma digital. Haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</p><p>Hazlo solo con el archivo descargado de la página del proyecto. Si vino de otro lugar, bórralo. Si el antivirus o el navegador lo marca como peligroso, no lo permitas: <issue>abre un issue en GitHub</issue>.</p>",
+        "more": "Más información",
+        "run": "Ejecutar de todas formas",
+        "alt": "Dibujo del aviso de Windows en dos etapas: primero, el enlace Más información; después, el botón Ejecutar de todas formas."
+      },
+      "install": {
+        "title": "Se instala solo",
+        "text": "<p>Queda en tu cuenta de Windows y no pide permisos de administrador. Crea dos accesos directos, en el escritorio y en el menú Inicio, y abre la primera pantalla.</p><p>Después de eso, puedes borrar el archivo que descargaste.</p>",
+        "alt": "Primera pantalla del launcher, Preparar el juego, con Tu nombre, Origen del juego y Preparar y continuar."
+      },
+      "name": {
+        "title": "Escribe tu nombre",
+        "text": "<p>Así te verán tus amigos, en la lista de servidores y dentro del juego. Admite hasta 16 caracteres y no puede quedar vacío.</p>",
+        "alt": "Pantalla Preparar el juego, con la fila Tu nombre resaltada."
+      },
+      "source": {
+        "title": "Elige el origen: Steam o Externo",
+        "text": "<dl><dt>Steam</dt><dd>El juego está en tu biblioteca de Steam. El launcher encuentra la carpeta solo.</dd><dt>Externo</dt><dd>El juego está en una carpeta de tu PC, fuera de Steam. Haz clic en <b>Elegir carpeta</b> e indica la que tiene el archivo <code>re_chunk_000.pak</code>.</dd></dl><p>Si Steam no tiene el juego, el launcher busca en las carpetas más comunes de los discos internos, durante 30 segundos como máximo. Puedes cambiar el origen más tarde, en <b>Opciones > Juego</b>, con el juego cerrado.</p>",
+        "alt": "Pantalla Preparar el juego, con la fila Origen del juego en Steam."
+      },
+      "ready": {
+        "title": "Haz clic en <b>Preparar y continuar</b>",
+        "text": "<p>El launcher guarda tus elecciones y pone el aspecto de RE:NASCIDO en el juego. Es un archivo nuevo: ningún archivo original del juego cambia. Si no quieres ese aspecto, desactívalo después en <b>Opciones > Juego</b>.</p><p>Luego se abre el menú principal.</p>",
+        "alt": "Pantalla Preparar el juego, con el botón Preparar y continuar resaltado."
+      }
+    }
+  },
+  "play": {
+    "title": "Elige cómo vas a jugar",
+    "intro": "Cada opción abre su propio camino, con los clics en el launcher y en el menú del juego.",
+    "bots": {
+      "name": "Solo con bots",
+      "lead": "Tú y de 1 a 5 bots. El servidor funciona solo en este PC, y nadie más tiene que estar en tu red.",
+      "steps": {
+        "menu": {
+          "title": "Elige <b>Jugar con bots</b>",
+          "text": "<p>Es la primera opción del menú principal.</p>",
+          "alt": "Menú principal del launcher, con Jugar con bots resaltado."
+        },
+        "setup": {
+          "title": "Arma la partida y haz clic en <b>Abrir el juego</b>",
+          "text": "<p>Elige cuántos bots, la dificultad, el mapa y la duración. O déjalo como está: 5 bots, en Difícil, por 5 minutos. Elegir el mapa es experimental.</p><p><b>Abrir el juego</b> está al final de la pantalla. Enciende el servidor y abre el juego. Ábrelo siempre desde ahí: si lo abres fuera del launcher, no encuentra el servidor.</p>",
+          "alt": "Pantalla Jugar con bots, con Abrir el juego resaltado."
+        },
+        "game": {
+          "title": "En el juego, ve a <b>Partida para clasificación > Iniciar matchmaking</b>",
+          "text": "<p>Los bots entran solos. Si olvidas el camino, presiona F8: está escrito en la parte de arriba del panel.</p>",
+          "alt": "Panel F8 sobre una partida, con el texto Partida para clasificación > Iniciar matchmaking."
+        },
+        "match": {
+          "title": "Juega",
+          "text": "<p>Los bots esperan a que termine la cuenta regresiva, igual que tú. Durante la partida puedes cambiar la dificultad con F8, y el cambio se aplica al instante.</p>",
+          "alt": "Partida con bots en una calle de noche, con una criatura frente al jugador."
+        }
+      }
+    },
+    "host": {
+      "name": "Abrir para amigos",
+      "lead": "El servidor y la partida funcionan en tu PC. Si sales, la partida termina para todos. Tú y tus amigos tienen que estar <net>en la misma red</net>.",
+      "steps": {
+        "menu": {
+          "title": "Elige <b>Ser anfitrión para amigos</b>",
+          "text": "<p>Es la segunda opción del menú principal.</p>",
+          "alt": "Menú principal del launcher, con Ser anfitrión para amigos resaltado."
+        },
+        "server": {
+          "title": "Haz clic en <b>Abrir servidor y jugar</b>",
+          "text": "<p>Antes, revisa que la fila <b>Red</b> muestre la red donde están tus amigos.</p><p>La primera vez, Windows pide permiso de administrador para el firewall. Acéptalo: sin él, el servidor no se abre. El juego se abre también, y la esquina de la pantalla pasa a mostrar <b>Todo activo</b>.</p>",
+          "alt": "Pantalla Ser anfitrión para amigos, con la red elegida y Abrir servidor y jugar resaltado."
+        },
+        "accept": {
+          "title": "Acepta a quien pida entrar",
+          "text": "<p>La solicitud aparece en el launcher y en el panel F8, dentro del juego. Elige <b>Aceptar</b>. La próxima vez, quien ya aceptaste entra directo.</p>",
+          "alt": "Pantalla Ser anfitrión para amigos, con Dani pidiendo entrar y los botones Aceptar y Rechazar."
+        },
+        "fill": {
+          "title": "Completa con bots, si quieres",
+          "text": "<p>Activa <b>Bots en Partida para clasificación</b> y los bots ocuparán los lugares que sobren, hasta 6 en la partida. La opción viene desactivada y no cambia una partida que ya empezó.</p>",
+          "alt": "Pantalla Ser anfitrión para amigos, con la fila Bots en Partida para clasificación resaltada."
+        },
+        "game": {
+          "title": "En el juego, todos van a <b>Partida para clasificación > Iniciar matchmaking</b>",
+          "text": "<p>No hay contraseña. La partida empieza cuando tú y los amigos con el juego abierto estén buscando. Sin los bots, hacen falta al menos 2 personas.</p><p>Quien tarde más de 1 minuto queda para la siguiente. El launcher muestra dónde está cada uno.</p>",
+          "alt": "Pantalla Ser anfitrión para amigos, con Beto y Caio buscando partida y Dani en el menú del juego."
+        }
+      }
+    },
+    "join": {
+      "name": "Unirse al juego de un amigo",
+      "lead": "El anfitrión abre el servidor primero. Los dos tienen que estar <net>en la misma red</net>. Deja tu juego cerrado: se abre solo.",
+      "steps": {
+        "menu": {
+          "title": "Elige <b>Unirse al juego de un amigo</b>",
+          "text": "<p>Es la tercera opción del menú principal.</p>",
+          "alt": "Menú principal del launcher, con Unirse al juego de un amigo resaltado."
+        },
+        "list": {
+          "title": "Elige el servidor en la lista",
+          "text": "<p>Aparece con el nombre del anfitrión. Si nadie aparece en 8 segundos, la pantalla muestra también <b>Escribir la dirección</b>. El anfitrión ve esa dirección en la fila <b>Red</b>, antes de abrir el servidor, o en la ventana de la VPN.</p>",
+          "alt": "Pantalla Unirse al juego de un amigo, con el servidor de Ana abierto en la lista."
+        },
+        "wait": {
+          "title": "Espera a que te acepten",
+          "text": "<p>La imagen muestra tu solicitud en el PC del anfitrión. Dura 15 minutos como máximo. En cuanto la acepten, tu juego se abre solo, ya en el servidor correcto.</p>",
+          "alt": "En el PC del anfitrión, la solicitud de Dani para entrar, con los botones Aceptar y Rechazar."
+        },
+        "game": {
+          "title": "En el juego, ve a <b>Partida para clasificación > Iniciar matchmaking</b>",
+          "text": "<p>No hay contraseña. Ve enseguida: la partida espera hasta 1 minuto a quien tiene el juego abierto y todavía no busca.</p>",
+          "alt": "Panel F8 de quien se unió: En el servidor de Ana, con el camino Partida para clasificación > Iniciar matchmaking."
+        }
+      }
+    },
+    "password": {
+      "name": "Sala con contraseña",
+      "lead": "Sirve para elegir el mapa o los equipos. Solo entran personas, nunca bots, y hacen falta al menos 2.",
+      "steps": {
+        "server": {
+          "title": "El anfitrión abre el servidor",
+          "text": "<p>El comienzo es el mismo: <b>Ser anfitrión para amigos</b>, <b>Abrir servidor y jugar</b> y aceptar a quien pida entrar. <host>Ver esos pasos</host></p>",
+          "alt": "Menú principal del launcher, con Ser anfitrión para amigos resaltado."
+        },
+        "room": {
+          "title": "En el juego, crea la sala en <b>Partida con identificador</b>",
+          "text": "<p>La contraseña aparece sola en el launcher y en el F8 del anfitrión y de cada amigo aceptado. Nadie más la recibe. En el launcher, ocupa el lugar de la fila <b>Sala con contraseña (opcional)</b>.</p>",
+          "alt": "Pantalla Ser anfitrión para amigos, con la fila Sala con contraseña (opcional) resaltada."
+        },
+        "type": {
+          "title": "Los amigos van a <b>Partida con identificador > Acceder a sala</b>",
+          "text": "<p>Haz clic en la casilla de la contraseña y presiona <kbd>Ctrl</kbd> <kbd>V</kbd>. RE:NASCIDO la escribe por ti. En el panel F8, la fila <b>Escribir la contraseña en el juego</b> hace lo mismo.</p>",
+          "alt": "Dibujo de la casilla de la contraseña, que se llena con cuatro números y una letra después de Ctrl+V.",
+          "box": "Contraseña de ejemplo"
+        },
+        "start": {
+          "title": "Todos marcan que están listos",
+          "text": "<p>Quien creó la sala empieza la partida cuando todos los demás están listos. Después de 15 minutos sin que pase nada, el juego cierra la sala.</p><p>Mientras tanto, la lista de servidores muestra <b>Sala abierta</b> y cuántos ya entraron.</p>",
+          "alt": "Lista de servidores, con la sala de Eva abierta, 3 de 6."
+        }
+      }
+    },
+    "caption": "Pantalla de RE:NASCIDO, con nombres de ejemplo. Haz clic para verla entera. Imágenes del juego: Capcom.",
+    "drawing": "Dibujo nuestro, solo para mostrar dónde hacer clic."
+  },
+  "network": {
+    "title": "La red para jugar con amigos",
+    "intro": "Solo con bots, no necesitas nada de esto. Con amigos, todos los PC tienen que estar en una misma red. El launcher busca los servidores dentro de ella.",
+    "items": {
+      "radmin": {
+        "title": "Cada uno en su casa: Radmin VPN",
+        "text": "Es gratis. Una persona crea la red y las demás entran. El launcher espera a que la red se active y sigue solo.",
+        "link": "Abrir el sitio de Radmin VPN"
+      },
+      "other": {
+        "title": "Ya usan otra VPN",
+        "text": "También sirve, si pone los PC en una misma red. El launcher elige la VPN que esté encendida. Si hay más de una, Radmin va primero, y puedes cambiarla en la fila <b>Red</b>."
+      },
+      "home": {
+        "title": "Todos en la misma casa: la red de casa",
+        "text": "Es para el mismo Wi-Fi o cable, sin VPN. El launcher nunca elige la red de casa por su cuenta. El anfitrión hace clic en <b>Usar la red de casa</b>. Si hay una VPN encendida, elige <b>Red de casa</b> en la fila <b>Red</b>."
+      }
+    },
+    "firewall": "El Firewall de Windows tiene que estar encendido en el PC del anfitrión. Si está apagado, el launcher no abre el servidor para los amigos."
+  },
+  "panel": {
+    "title": "F8, la primera vez",
+    "intro": "Con el juego en primer plano, presiona F8. El panel se abre sobre la partida, y el mismo F8 lo cierra. El juego no se pausa: ábrelo en un lugar seguro.",
+    "alt": "Partida en el vestíbulo de la comisaría, con el panel F8 abierto y la solicitud de Dani para entrar.",
+    "caption": "Demostración del panel sobre una partida, con nombres de ejemplo. Haz clic para verla entera. Imágenes del juego: Capcom.",
+    "does": "Lo que puedes hacer en él",
+    "list": {
+      "accept": "Aceptar a un amigo y ver quién ya entró.",
+      "level": "Cambiar la dificultad de los bots, al instante.",
+      "match": "Con bots, cambiar cuántos son, el mapa y la duración. Eso reinicia el servidor y te saca de la partida, y el panel pregunta antes.",
+      "stop": "Cerrar el servidor para los amigos."
+    },
+    "hidden": "Si no aparece nada, puede que el juego esté en pantalla completa exclusiva. Usa ventana sin bordes en las opciones de video. La tecla se cambia en <b>Opciones > Sistema</b>.",
+    "try": "Abrir el panel de este sitio",
+    "tryNote": "Este sitio también tiene un panel en F8, con sonido, movimiento e idioma.",
+    "keys": "Teclado, ratón y mando",
+    "action": "Acción",
+    "keyboard": "Teclado y ratón",
+    "pad": "Mando de Xbox",
+    "rows": {
+      "move": [
+        "Moverse",
+        "Flechas o ratón",
+        "Cruceta o stick izquierdo"
+      ],
+      "ok": [
+        "Confirmar",
+        "<kbd>Enter</kbd> o clic",
+        "<kbd>A</kbd>"
+      ],
+      "back": [
+        "Volver",
+        "<kbd>Esc</kbd> o clic derecho",
+        "<kbd>B</kbd>"
+      ],
+      "tab": [
+        "Cambiar de pestaña",
+        "<kbd>Q</kbd> <kbd>E</kbd>",
+        "<kbd>LB</kbd> <kbd>RB</kbd>"
+      ],
+      "panel": [
+        "Abrir el panel en el juego",
+        "<kbd>F8</kbd>",
+        "<kbd>View</kbd> <kbd>Menu</kbd> juntos, por medio segundo"
+      ]
+    }
+  },
+  "keep": {
+    "title": "Actualizar y quitar",
+    "update": {
+      "title": "Actualizar",
+      "text": "<p>El launcher consulta GitHub cada vez que se abre y avisa cuando hay una versión nueva. Cierra el juego y haz clic en <b>Actualizar ahora</b>. El archivo solo se abre después de comparar su SHA-256 con el que publicó GitHub.</p><p>Para buscarla cuando quieras, ve a <b>Opciones > Sistema > Buscar actualización</b>. Tú y tus amigos necesitan la misma versión para jugar juntos.</p>"
+    },
+    "remove": {
+      "title": "Quitar",
+      "text": "<p>Cierra el juego y ve a <b>Opciones > Sistema > Quitar RE:NASCIDO</b>, al final de la lista. También puedes quitarlo desde las aplicaciones instaladas de Windows.</p><p>Se van el programa, los accesos directos, las reglas del firewall y lo que puso en la carpeta del juego. El aspecto, el Pase Premium y los paquetes se van con ellos. Tu progreso en el juego se queda como esté.</p><p>Si usaste <b>Poner la cuenta al máximo</b> y quieres tu progreso de antes, haz clic en <b>Restaurar mi progreso</b> antes de quitarlo.</p>",
+      "link": "Lo que el programa cambia en tu PC"
+    }
+  },
+  "help": {
+    "title": "Si algo no funciona",
+    "intro": "Empieza en el launcher, en <b>Opciones > Sistema > Probar todo</b>. Revisa lo que se puede ver desde este PC y dice qué falta.",
+    "troubleshooting": [
+      "Solución de problemas",
+      "El juego no abre, el servidor no aparece, la partida no empieza."
+    ],
+    "faq": [
+      "Preguntas frecuentes",
+      "Respuestas cortas a las dudas más comunes."
+    ]
+  }
+}

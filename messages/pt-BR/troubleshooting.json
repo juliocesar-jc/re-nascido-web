@@ -1,0 +1,558 @@
+{
+  "meta": {
+    "title": "Solução de problemas",
+    "description": "O jogo não abre, o servidor do amigo não aparece, o F8 não responde: ache o sintoma ou cole a mensagem do programa e siga os passos."
+  },
+  "title": "Diga onde dói.",
+  "lead": "Escreva o que acontece ou cole a mensagem que apareceu. Cada problema tem uma ficha: o que é, o que fazer e como saber que deu certo.",
+  "ask": {
+    "label": "Sintoma",
+    "example": "firewall, F8, não abre",
+    "clear": "Limpar a busca",
+    "see": "{n, plural, one {Ver a ficha} other {Ver as # fichas}}",
+    "none": "Nenhuma ficha com essas palavras.",
+    "found": "{n, plural, =0 {Nenhuma ficha encontrada} one {1 ficha encontrada} other {# fichas encontradas}}"
+  },
+  "tests": {
+    "title": "Comece por Testar tudo",
+    "how": "No launcher, abra <b>Opções > Sistema > Testar tudo</b>. Ele confere cada parte de verdade. Se o servidor está desligado, liga por um instante, só neste PC, e desliga de novo.",
+    "result": "O título resume: <b>Tudo certo</b>, <b>Dá para jogar, com 1 aviso</b> ou <b>1 problema para resolver</b>. Cada linha diz o que está errado.",
+    "head": "Se a linha der aviso ou problema, abra a ficha",
+    "lines": [
+      "Jogo",
+      "Visual do RE:NASCIDO",
+      "Endereço do servidor",
+      "Servidor",
+      "Rede",
+      "Firewall do Windows",
+      "Painel no jogo"
+    ],
+    "caption": "Tela do launcher. Os atalhos para as fichas são deste site. Imagens do jogo nas telas desta página: Capcom.",
+    "limits": [
+      "O teste não conserta nada e só vê este PC, nunca o do seu amigo.",
+      "Se o jogo não abre, o launcher roda o teste sozinho e mostra só o que falhou.",
+      "As linhas mudam com a situação. Com o jogo em <b>Steam</b>, há uma a mais, sobre a própria Steam. Com o jogo em <b>Externo</b>, a versão dele não é conferida."
+    ]
+  },
+  "triage": {
+    "title": "Escolha o sintoma",
+    "intro": "As fichas estão separadas pelo momento em que o problema aparece. A busca procura em todas, não liga para acentos e entende as mensagens do programa em português, inglês e espanhol."
+  },
+  "moments": {
+    "label": "Momento em que o problema aparece",
+    "install": "Instalar e abrir",
+    "game": "Achar e abrir o jogo",
+    "server": "Servidor e conexão",
+    "friends": "Jogar com amigos",
+    "rest": "F8 e o resto"
+  },
+  "nothing": {
+    "text": "Nenhuma ficha fala de <q></q>. Tente uma palavra só, ou escolha um momento acima.",
+    "tests": "Rodar o teste do launcher",
+    "report": "Contar o problema"
+  },
+  "chart": {
+    "says": "Na tela",
+    "means": "O que é",
+    "do": "O que fazer",
+    "works": "Deu certo quando",
+    "else": "Se não deu certo",
+    "done": "{n} de {total} passos",
+    "finished": "Passos feitos"
+  },
+  "copy": {
+    "sheet": "Copiar o endereço desta ficha",
+    "report": "Copiar o modelo",
+    "done": "Copiado",
+    "failed": "O navegador não deixou copiar. Selecione e copie:"
+  },
+  "shots": {
+    "test-everything": "Tela Testar tudo do launcher, com o título Tudo certo e sete linhas verdes: jogo, visual, endereço do servidor, servidor, rede, firewall e painel no jogo",
+    "options-game": "Opções do launcher, aba Jogo, com a linha Origem do jogo escolhida",
+    "options-system": "Opções do launcher, aba Sistema, com a tecla do painel, os botões do controle e a busca por atualização",
+    "join": "Tela Entrar no jogo de um amigo, com os servidores de Ana e de Eva na lista",
+    "friends": "Tela Amigos, com Beto, Caio e Dani em Conhecidos e Gabi em Bloqueados",
+    "host": "Tela Hospedar para amigos: Beto e Caio procurando partida, Dani só com o jogo aberto",
+    "overlay-bots": "O painel F8 aberto por cima de uma partida com bots",
+    "achievements": "Tela Conquistas do launcher, com 5 de 12 liberadas",
+    "advanced": "Tela Avançado do launcher, com a linha Registro técnico"
+  },
+  "sheets": {
+    "windows-protected": {
+      "name": "O Windows protegeu o computador",
+      "means": "O Windows mostra esse aviso para programas novos que não têm uma assinatura digital paga. O RE:NASCIDO não tem.",
+      "steps": [
+        "Confira de onde o arquivo veio. Só siga em frente se foi da <a>página do projeto</a>.",
+        "Na janela azul, clique em <b>Mais informações</b>.",
+        "Clique em <b>Executar assim mesmo</b>."
+      ],
+      "works": "O RE:NASCIDO se instala sozinho e abre na tela <b>Preparar o jogo</b>.",
+      "else": "Se o arquivo veio de outro lugar, apague e <a>baixe de novo pela página do projeto</a>."
+    },
+    "antivirus": {
+      "name": "O antivírus ou o navegador acusou o arquivo",
+      "means": "Isso já aconteceu com versões de teste, por palpite de um classificador na nuvem. No seu caso, não dá para saber daqui.",
+      "steps": [
+        "Não libere o arquivo e não crie exceção.",
+        "Veja de onde ele veio. Se não foi da página do projeto, apague.",
+        "<issue>Abra uma issue</issue> com o nome do antivírus e o nome que ele deu à ameaça."
+      ],
+      "works": "Há uma resposta na issue sobre o seu caso. Até lá, deixe o arquivo fechado.",
+      "else": "Na dúvida, apague. Se o arquivo nunca foi aberto, nada foi instalado."
+    },
+    "already-open": {
+      "name": "O RE:NASCIDO já está aberto",
+      "means": "Existe outro RE:NASCIDO rodando neste PC, com o jogo aberto ou com o servidor aberto para os amigos. Por isso o arquivo novo não se instalou.",
+      "steps": [
+        "Feche o Resident Evil Re:Verse.",
+        "No launcher, escolha <b>Sair</b>. O servidor desliga junto.",
+        "Abra o arquivo baixado de novo."
+      ],
+      "works": "O launcher abre sem o aviso.",
+      "else": "Se você não acha a janela dele, reinicie o PC e abra o arquivo em seguida. O RE:NASCIDO não inicia junto com o Windows."
+    },
+    "cannot-install": {
+      "name": "O Windows não deixou instalar",
+      "means": "A pasta do programa está em uso ou protegida, e o Windows recusou a gravação.",
+      "steps": [
+        "Feche o launcher e o jogo.",
+        "Feche também qualquer janela aberta em <b>%LOCALAPPDATA%\\Programs\\RE-Nascido</b>.",
+        "Abra o arquivo baixado de novo."
+      ],
+      "works": "O launcher abre, e o atalho <b>RE-NASCIDO</b> aparece na área de trabalho e no menu Iniciar.",
+      "else": "Reinicie o PC e tente antes de abrir outros programas. Se continuar, <report>conte em uma issue</report>, com o texto do aviso."
+    },
+    "game-not-found": {
+      "name": "Jogo não encontrado",
+      "means": "O launcher não achou o jogo no lugar indicado. O jogo não vem com o RE:NASCIDO: ele precisa já estar no PC.",
+      "steps": [
+        "No launcher, abra <b>Opções > Jogo</b> e olhe a linha <b>Origem do jogo</b>.",
+        "Se o jogo é da Steam, deixe em <b>Steam</b>. Se ele ainda não está instalado, use <b>Instalar pela Steam</b>.",
+        "Se ele está em uma pasta, mude para <b>Externo</b> e clique em <b>Escolher pasta</b>. A certa tem o arquivo <b>re_chunk_000.pak</b>."
+      ],
+      "works": "O canto direito do menu mostra <b>Pronto para jogar</b>.",
+      "else": "Se a Steam ainda está baixando ou atualizando o jogo, espere terminar. Se a pasta foi recusada, veja <a>Esta não é a pasta do jogo</a>."
+    },
+    "wrong-folder": {
+      "name": "Esta não é a pasta do jogo",
+      "means": "A pasta escolhida não tem o <b>re_chunk_000.pak</b>, o arquivo principal do jogo.",
+      "steps": [
+        "No Explorador de Arquivos, procure por <b>re_chunk_000.pak</b>.",
+        "No launcher, abra <b>Opções > Jogo</b> e clique em <b>Trocar pasta</b>.",
+        "Escolha a pasta onde esse arquivo está. Nem a de cima, nem uma dentro dela."
+      ],
+      "works": "O aviso some, e o menu mostra <b>Pronto para jogar</b>.",
+      "else": "Pastas de rede não servem. O jogo precisa estar em um disco deste PC."
+    },
+    "no-exe": {
+      "name": "Falta o programa que abre o jogo",
+      "means": "Os arquivos do Re:Verse estão na pasta, mas o <b>Reverse.exe</b> não.",
+      "steps": [
+        "Se o jogo é da Steam, peça para ela verificar os arquivos, nas propriedades do jogo.",
+        "Se ele está em uma pasta, restaure os arquivos do jogo a partir da sua cópia.",
+        "Volte em <b>Opções > Jogo</b> e escolha a pasta de novo."
+      ],
+      "works": "O launcher aceita a pasta e mostra <b>Pronto para jogar</b>.",
+      "else": "Se o <b>Reverse.exe</b> está lá e o aviso continua, <report>conte em uma issue</report>."
+    },
+    "folder-moved": {
+      "name": "O jogo não está mais na pasta",
+      "means": "A pasta do jogo mudou de lugar ou de nome desde a última vez.",
+      "steps": [
+        "Feche o jogo, se ele estiver aberto.",
+        "No launcher, abra <b>Opções > Jogo</b> e clique em <b>Trocar pasta</b>.",
+        "Escolha a pasta nova. É a que tem o <b>re_chunk_000.pak</b>."
+      ],
+      "works": "O menu volta a mostrar <b>Pronto para jogar</b>.",
+      "else": "Se você apagou a pasta, o jogo precisa voltar para o PC antes. Veja <a>Jogo não encontrado</a>."
+    },
+    "game-did-not-open": {
+      "name": "O jogo ainda não abriu",
+      "means": "Passaram-se 90 segundos, e o jogo não apareceu. O launcher faz o teste sozinho nessa hora e mostra só o que falhou.",
+      "steps": [
+        "Olhe a janela da Steam. Ela pode estar pedindo login ou atualizando.",
+        "Com o jogo em <b>Externo</b>, abra uma vez pela pasta dele, para ver se aparece algum erro.",
+        "Resolva o que aparecer e use <b>Abrir o jogo</b> de novo, pelo launcher."
+      ],
+      "works": "O jogo abre, e o menu do launcher mostra <b>Tudo ligado</b>.",
+      "else": "Rode <test>Testar tudo</test> e abra a ficha da linha que der problema."
+    },
+    "game-closed": {
+      "name": "O jogo fechou logo depois de abrir",
+      "means": "O jogo abriu e fechou em menos de 30 segundos. O launcher faz o teste sozinho e mostra só o que falhou.",
+      "steps": [
+        "Olhe a janela da Steam. Ela pode estar pedindo login ou atualizando.",
+        "Com o jogo em <b>Externo</b>, abra uma vez pela pasta dele, para ver se aparece algum erro.",
+        "Se o jogo é da Steam, peça para ela verificar os arquivos e tente de novo."
+      ],
+      "works": "O jogo passa dos primeiros 30 segundos e chega à tela de título.",
+      "else": "Tente uma vez com o <b>Visual do RE:NASCIDO</b> desligado, em <b>Opções > Jogo</b>. Se ainda fechar, <report>conte em uma issue</report>."
+    },
+    "steam-must-close": {
+      "name": "A Steam precisa fechar por um instante",
+      "means": "Uma versão de teste antiga deixou um endereço nas opções do jogo, na Steam. Para tirar, a Steam precisa fechar, e algo não deixou.",
+      "steps": [
+        "Feche todo jogo da Steam que estiver aberto.",
+        "Na Steam, abra o menu <b>Steam</b> e escolha <b>Sair</b>.",
+        "No RE:NASCIDO, clique em <b>Preparar e continuar</b> de novo."
+      ],
+      "works": "O aviso não volta. No teste, a linha <b>Endereço do servidor</b> diz que o jogo vai abrir no servidor deste PC.",
+      "else": "Isso só é preciso uma vez, e o launcher guarda uma cópia do arquivo da Steam antes de mudar. Se o teste ainda mostrar o endereço antigo, apague você mesmo: na Steam, nas opções de inicialização do jogo, tire o texto que começa com <b>/Rebe/HjmUriStr</b>."
+    },
+    "port-in-use": {
+      "name": "O servidor não ligou: porta em uso",
+      "means": "O servidor usa as portas 5080, 5070 e 5071, e outro programa está com uma delas. Pode ser outro servidor de Re:Verse ou uma segunda cópia do RE:NASCIDO.",
+      "steps": [
+        "Feche qualquer outro servidor de Re:Verse.",
+        "No launcher, escolha <b>Sair</b> e abra o programa de novo.",
+        "Se não sabe qual programa é, reinicie o PC e abra o RE:NASCIDO primeiro."
+      ],
+      "works": "O menu do launcher mostra <b>Servidor ligado</b>.",
+      "else": "Rode <test>Testar tudo</test>. A linha <b>Servidor</b> liga, pergunta e desliga, e avisa se a 5080 ou a 5070 está ocupada. A 5071 só é usada com o servidor aberto para os amigos."
+    },
+    "network-error": {
+      "name": "Falha ao conectar-se com a rede",
+      "means": "Quem mostra isso é o jogo. O servidor estava desligado, ou o jogo foi aberto fora do launcher. Assim ele não sabe em qual servidor entrar.",
+      "steps": [
+        "Feche o jogo.",
+        "No launcher, entre em <b>Jogar com bots</b> ou em <b>Hospedar para amigos</b>.",
+        "Abra o jogo por lá: <b>Abrir o jogo</b> ou <b>Abrir servidor e jogar</b>."
+      ],
+      "works": "O jogo passa da tela de conexão e chega ao menu.",
+      "else": "Se você estava no servidor de um amigo, ele pode ter fechado. Veja <a>O servidor do amigo parou de responder</a>."
+    },
+    "game-was-open": {
+      "name": "O jogo foi aberto antes do servidor",
+      "means": "O jogo só fica sabendo do servidor na hora em que abre. Este abriu com o servidor desligado.",
+      "steps": [
+        "Feche o jogo.",
+        "No launcher, entre em <b>Jogar com bots</b> ou em <b>Hospedar para amigos</b>.",
+        "Abra o jogo por lá. O servidor liga junto."
+      ],
+      "works": "O menu do launcher mostra <b>Tudo ligado</b>.",
+      "else": "Rode <test>Testar tudo</test> com o jogo fechado e olhe a linha <b>Servidor</b>."
+    },
+    "bot-maps": {
+      "name": "Os mapas dos bots não foram montados",
+      "means": "O launcher monta os mapas dos bots com os arquivos do seu jogo. Os deste jogo são de uma versão que ele não conhece.",
+      "steps": [
+        "Se o jogo é da Steam, peça para ela verificar os arquivos e espere terminar.",
+        "Rode <test>Testar tudo</test>. Com o jogo da Steam, a linha <b>Jogo</b> diz se a versão é a testada.",
+        "Abra <b>Jogar com bots</b> e tente de novo."
+      ],
+      "works": "O servidor liga, e os bots entram sozinhos na Partida Padrão.",
+      "else": "Partidas só entre pessoas não usam esses mapas. Você ainda pode <b>Hospedar para amigos</b>, sem bots."
+    },
+    "stuck-loading": {
+      "name": "A partida trava no carregamento",
+      "means": "O jogo fica carregando ou esperando jogadores e não sai disso. O mais provável é que uma mensagem entre ele e o servidor tenha se perdido.",
+      "steps": [
+        "Desligue o servidor. No menu, é <b>Desligar servidor</b>. Se você hospeda, é <b>Fechar para os amigos</b>.",
+        "Ligue de novo. Se o jogo não voltar ao menu sozinho, feche e abra pelo launcher.",
+        "No jogo, procure outra vez: <b>Partida Padrão > Organizar partida</b>."
+      ],
+      "works": "A partida passa do carregamento e começa.",
+      "else": "Se repetir, anote a hora e o que estava na tela e <report>conte em uma issue</report>."
+    },
+    "busy": {
+      "name": "Outra ação ainda está em andamento",
+      "means": "O launcher ainda está terminando o que você pediu antes. Costuma ser só um clique a mais.",
+      "steps": [
+        "Espere alguns segundos.",
+        "Tente de novo, com um clique só."
+      ],
+      "works": "O launcher faz o que você pediu, sem o aviso.",
+      "else": "Se o aviso não passar em um minuto, saia do launcher e abra de novo."
+    },
+    "no-vpn": {
+      "name": "Nenhuma VPN está ligada",
+      "means": "Para jogar com amigos, todos os PCs precisam estar na mesma rede, e o launcher não achou nenhuma. Contra bots, você não precisa disso.",
+      "steps": [
+        "Ligue o <a>Radmin VPN</a> e entre na mesma rede que seus amigos. Outra VPN que junte os PCs também serve.",
+        "Se todos estão na mesma casa, não precisa de VPN: escolha <b>Usar a rede de casa</b>.",
+        "Clique em <b>Abrir servidor e jogar</b>."
+      ],
+      "works": "O servidor abre, e a tela <b>Hospedar para amigos</b> passa a mostrar quem quer entrar.",
+      "else": "Abra a janela da VPN e veja se ela está mesmo conectada. Depois volte ao launcher."
+    },
+    "firewall-off": {
+      "name": "O Firewall do Windows está desligado",
+      "means": "O servidor só abre para amigos com o Firewall do Windows ligado em todos os tipos de rede. Em algum deles, ele está desligado ou liberado.",
+      "steps": [
+        "No Windows, abra <b>Segurança do Windows > Firewall e proteção de rede</b>.",
+        "Ligue o firewall nas três redes: domínio, privada e pública.",
+        "Volte ao launcher e clique em <b>Abrir servidor e jogar</b>."
+      ],
+      "works": "No teste, a linha <b>Firewall do Windows</b> começa com Ligado, e o servidor abre.",
+      "else": "Sem ele, o launcher não abre para amigos, mesmo que o seu antivírus tenha um firewall próprio. Jogar com bots continua funcionando."
+    },
+    "windows-permission": {
+      "name": "O Windows não recebeu a sua permissão",
+      "means": "Na primeira vez que você hospeda, o Windows pergunta se pode criar a regra do firewall. A resposta foi não, ou a janela foi fechada.",
+      "steps": [
+        "Clique em <b>Abrir servidor e jogar</b> de novo.",
+        "Quando o Windows perguntar, escolha <b>Sim</b>."
+      ],
+      "works": "O servidor abre. Nas próximas vezes, o Windows não pergunta mais.",
+      "else": "Se a sua conta não é de administrador, o Windows pede a senha de uma que seja. Só quem hospeda passa por isso. Quem entra no jogo de um amigo, não."
+    },
+    "firewall-rules": {
+      "name": "As regras do firewall não ficaram prontas",
+      "means": "O Windows levou mais de 1 minuto para criar as regras. Acontece quando o PC está lento ou ocupado.",
+      "steps": [
+        "Espere o PC terminar o que está fazendo.",
+        "Clique em <b>Abrir servidor e jogar</b> de novo."
+      ],
+      "works": "O servidor abre e a tela mostra quem quer entrar.",
+      "else": "Reinicie o PC e tente antes de abrir outros programas. Se continuar, <report>conte em uma issue</report>."
+    },
+    "friend-not-listed": {
+      "name": "O servidor do meu amigo não aparece",
+      "means": "A lista só mostra servidores abertos na mesma rede que você. Algumas redes também não deixam um PC achar o outro.",
+      "steps": [
+        "Confiram se os dois estão na mesma rede do Radmin VPN, ou na mesma rede de casa.",
+        "Quem hospeda confere se o servidor está aberto, em <b>Hospedar para amigos</b>.",
+        "Espere 8 segundos com a lista aberta. Se ninguém aparecer, surge o campo <b>Digitar o endereço</b>. Quem hospeda vê o endereço na linha <b>Rede</b>, antes de abrir o servidor, ou na janela da VPN."
+      ],
+      "works": "O nome do seu amigo aparece em <b>Servidores na sua rede</b>.",
+      "else": "Se o endereço também não funcionar, veja <a>Ninguém respondeu nesse endereço</a>."
+    },
+    "address-no-answer": {
+      "name": "Ninguém respondeu nesse endereço",
+      "means": "O endereço está errado, ou não tem servidor aberto nele.",
+      "steps": [
+        "Peça o endereço de novo. Quem hospeda vê o dele na linha <b>Rede</b>, antes de abrir o servidor, ou na janela da VPN.",
+        "Confiram se os dois estão na mesma rede.",
+        "Quem hospeda abre o servidor. Depois você tenta outra vez."
+      ],
+      "works": "O launcher mostra <b>Esperando Ana aceitar você</b>, com o nome do seu amigo.",
+      "else": "No PC de quem hospeda, com o servidor aberto, rodem <test>Testar tudo</test>. A linha <b>Aberto para os amigos</b> diz se ele responde na rede."
+    },
+    "other-version": {
+      "name": "Vocês estão com versões diferentes",
+      "means": "As duas versões do RE:NASCIDO não se entendem. Os dois PCs precisam da mesma.",
+      "steps": [
+        "Em cada PC, feche o jogo.",
+        "Abra <b>Opções > Sistema > Procurar atualização</b>.",
+        "Se houver versão nova, escolha <b>Atualizar agora</b>."
+      ],
+      "works": "Os dois mostram o mesmo número na linha <b>Procurar atualização</b>.",
+      "else": "Se a atualização não baixar, veja <a>A nova versão não foi baixada</a>."
+    },
+    "close-game-first": {
+      "name": "Feche o jogo antes de entrar",
+      "means": "O jogo escolhe o servidor na hora em que abre. Para ir ao do seu amigo, ele precisa abrir de novo.",
+      "steps": [
+        "Feche o Resident Evil Re:Verse.",
+        "No launcher, escolha o servidor do seu amigo outra vez.",
+        "Espere. Quando ele aceitar, o jogo abre sozinho."
+      ],
+      "works": "O jogo abre já no servidor do seu amigo.",
+      "else": "Se você já fechou e o aviso continua, veja no Gerenciador de Tarefas se o jogo ainda está aberto."
+    },
+    "request-refused": {
+      "name": "O pedido para entrar não foi aceito",
+      "means": "Quem hospeda recusou o pedido, tirou você do servidor ou bloqueou você. A frase é a mesma nos três casos.",
+      "steps": [
+        "Fale com quem hospeda, fora do jogo.",
+        "Se foi engano, espere 30 segundos e peça de novo.",
+        "Se foi bloqueio, quem hospeda abre <b>Amigos</b>, escolhe o seu nome e muda a linha <b>Quando quiser entrar</b>."
+      ],
+      "works": "Quando o pedido é aceito, o jogo abre sozinho.",
+      "else": "Um pedido sem resposta vale por 15 minutos. Depois disso, peça de novo."
+    },
+    "server-stopped": {
+      "name": "O servidor do amigo parou de responder",
+      "means": "Quem hospeda fechou o servidor, ou a rede caiu por uns 20 segundos. A partida roda no PC de quem hospeda: se ele sai, ela acaba para todos.",
+      "steps": [
+        "Deixe o jogo aberto. O launcher continua tentando sozinho.",
+        "Pergunte se o servidor ainda está aberto e se a VPN dos dois está ligada.",
+        "Se ele fechou e abriu de novo, feche o jogo e entre outra vez por <b>Entrar no jogo de um amigo</b>."
+      ],
+      "works": "O menu do launcher volta a mostrar <b>No servidor de um amigo</b>.",
+      "else": "Se ele não aparece mais na lista, veja <a>O servidor do meu amigo não aparece</a>."
+    },
+    "match-does-not-begin": {
+      "name": "A partida com amigos não começa",
+      "means": "Alguém está com o jogo aberto e ainda não está procurando, ou tem menos de 2 pessoas.",
+      "steps": [
+        "No jogo, todos escolhem <b>Partida Padrão > Organizar partida</b>. Não precisa de senha.",
+        "Quem hospeda olha <b>Quem está aqui</b>. Cada pessoa precisa aparecer como <b>Procurando partida</b>.",
+        "Quem aparece como <b>Com o jogo aberto</b> ainda não começou a procurar. Avise."
+      ],
+      "works": "Todos passam para <b>Na partida</b>.",
+      "else": "Depois de 1 minuto, a partida começa sem quem ficou para trás, que entra na próxima. Quem foi aceito e ainda não abriu o jogo é esperado por até 2 minutos."
+    },
+    "no-response": {
+      "name": "Um amigo aparece como Sem resposta",
+      "means": "O PC dele ficou uns 35 segundos sem responder. É só um aviso: ninguém sai do servidor por isso.",
+      "steps": [
+        "Espere um pouco. O estado muda sozinho quando o PC volta a responder.",
+        "Se demorar, peça para a pessoa ver se a VPN dela ainda está ligada."
+      ],
+      "works": "O estado volta para <b>Com o jogo aberto</b>, <b>Procurando partida</b> ou <b>Na partida</b>.",
+      "else": "Se mudar para <b>A conexão caiu</b>, a pessoa fecha o jogo e entra de novo por <b>Entrar no jogo de um amigo</b>."
+    },
+    "password-not-typed": {
+      "name": "O Ctrl+V não digita a senha da sala",
+      "means": "O jogo não aceita colar. É o RE:NASCIDO que digita a senha por você, e só com o jogo na frente.",
+      "steps": [
+        "Clique na caixa da senha, no jogo, e aperte <b>Ctrl+V</b> de novo.",
+        "Se não der, digite à mão. A senha tem quatro números e uma letra e aparece no launcher e no painel F8.",
+        "Em <b>Opções > Sistema</b>, veja a linha <b>Tecla</b>. Se ela está em <b>Desligado</b>, o Ctrl+V não digita."
+      ],
+      "works": "A senha aparece na caixa, e você entra na sala.",
+      "else": "O jogo fecha a sala depois de 15 minutos sem nada acontecer. Quem criou precisa criar outra."
+    },
+    "f8": {
+      "name": "O F8 não abre o painel",
+      "means": "Em tela cheia exclusiva, nenhuma janela aparece por cima do jogo. E a tecla só funciona com o jogo na frente.",
+      "steps": [
+        "Nas opções de vídeo do jogo, use o modo janela sem bordas.",
+        "Clique no jogo e aperte a tecla. No controle, segure <b>View + Menu</b> por meio segundo.",
+        "Em <b>Opções > Sistema</b>, veja a linha <b>Tecla</b>. Ela pode ser outra, ou estar em <b>Desligado</b>."
+      ],
+      "works": "O painel aparece por cima da partida. O jogo não pausa.",
+      "else": "Na mesma aba, <b>Ver como fica</b> abre o painel no canto da tela, sem o jogo. Se ali ele aparece, falta só o modo de vídeo."
+    },
+    "key-in-use": {
+      "name": "A tecla do painel já está em uso",
+      "means": "Outro programa do PC pegou a tecla antes do RE:NASCIDO.",
+      "steps": [
+        "No launcher, abra <b>Opções > Sistema</b>.",
+        "Na linha <b>Tecla</b>, escolha outra. Vai de F5 a F11."
+      ],
+      "works": "Com o jogo na frente, a tecla nova abre o painel.",
+      "else": "Se ela também não abrir, veja <a>O F8 não abre o painel</a>."
+    },
+    "other-mod": {
+      "name": "O visual ficou de fora: tem outro mod",
+      "means": "Outro mod já usa o mesmo nome de arquivo na pasta do jogo. O RE:NASCIDO não mexe nele. Ficam de fora o visual, o Passe Premium e os pacotes.",
+      "steps": [
+        "Escolha qual dos dois você quer.",
+        "Para usar o RE:NASCIDO, feche o jogo e tire o outro mod. O arquivo é <b>re_chunk_000.pak.patch_001.pak</b>.",
+        "Em <b>Opções > Jogo</b>, ligue o <b>Visual do RE:NASCIDO</b>."
+      ],
+      "works": "No teste, a linha <b>Visual do RE:NASCIDO</b> diz Instalado no jogo.",
+      "else": "Se não há outro mod na pasta, veja <a>O visual ficou de fora: outra versão do jogo</a>. Dá para jogar sem o visual: ele só muda a aparência."
+    },
+    "unknown-files": {
+      "name": "O visual ficou de fora: outra versão do jogo",
+      "means": "O visual é montado com os arquivos do seu jogo. Os deste jogo não são os que o programa conhece.",
+      "steps": [
+        "Se o jogo é da Steam, deixe ela atualizar e verificar os arquivos.",
+        "Com o jogo fechado, ligue o <b>Visual do RE:NASCIDO</b> de novo, em <b>Opções > Jogo</b>."
+      ],
+      "works": "O jogo abre com a logo do RE:NASCIDO na tela de título.",
+      "else": "Jogue sem ele. O Passe Premium e os pacotes entram mesmo assim."
+    },
+    "game-folder-locked": {
+      "name": "O Windows não deixou gravar na pasta do jogo",
+      "means": "O jogo está aberto e segura os arquivos, ou a pasta é protegida contra gravação.",
+      "steps": [
+        "Feche o jogo.",
+        "Repita o que você estava fazendo no launcher."
+      ],
+      "works": "A mudança é feita, sem o aviso.",
+      "else": "Se o jogo já estava fechado, veja nas propriedades da pasta se a sua conta do Windows pode gravar nela."
+    },
+    "no-save": {
+      "name": "Nenhum progresso salvo foi encontrado",
+      "means": "O jogo ainda não criou o seu progresso neste PC. Sem ele, <b>Colocar a conta no máximo</b> não tem o que mudar.",
+      "steps": [
+        "Abra o jogo uma vez pelo launcher e chegue até o menu.",
+        "Feche o jogo.",
+        "Volte em <b>Opções > Jogo</b> e tente de novo."
+      ],
+      "works": "O launcher avisa que a conta está no máximo e que o progresso de antes está guardado.",
+      "else": "Se mais de uma pessoa joga neste PC, veja <a>Mais de uma conta da Steam neste PC</a>."
+    },
+    "many-accounts": {
+      "name": "Mais de uma conta da Steam neste PC",
+      "means": "Duas ou mais contas têm progresso salvo aqui. O launcher não escolhe por você, para não mudar a conta errada.",
+      "steps": [
+        "Feche o jogo.",
+        "Abra a Steam na conta em que você joga o Re:Verse.",
+        "Volte em <b>Opções > Jogo</b> e tente de novo."
+      ],
+      "works": "O launcher faz a mudança na conta que está aberta na Steam.",
+      "else": "Saia da Steam pelo menu <b>Steam > Sair</b>, entre de novo na conta certa e repita."
+    },
+    "steam-sign-in": {
+      "name": "As conquistas pedem a Steam aberta",
+      "means": "Com o jogo em <b>Steam</b>, as conquistas são as do seu perfil. O launcher só lê e muda com a Steam aberta e na sua conta.",
+      "steps": [
+        "Abra a Steam e entre na conta que tem o jogo.",
+        "Feche o jogo, se ele estiver aberto.",
+        "No launcher, abra <b>Opções > Jogo > Conquistas</b>."
+      ],
+      "works": "A tela mostra quantas das 12 estão liberadas.",
+      "else": "Veja se a Steam está conectada à internet e se o jogo é mesmo dessa conta."
+    },
+    "update-check": {
+      "name": "Não deu para procurar atualização",
+      "means": "O launcher pergunta ao GitHub se há versão nova. A internet falhou, ou o GitHub não respondeu.",
+      "steps": [
+        "Veja se a internet está funcionando.",
+        "Mais tarde, tente em <b>Opções > Sistema > Procurar atualização</b>."
+      ],
+      "works": "O launcher diz <b>Você já está na versão mais nova</b>, ou oferece a nova.",
+      "else": "Isso não impede de jogar. Você também pode <a>ver a versão atual neste site</a>."
+    },
+    "update-download": {
+      "name": "A nova versão não foi baixada",
+      "means": "O download falhou, ou o arquivo não era idêntico ao publicado. Nos dois casos, o launcher não abre o arquivo e fica como estava.",
+      "steps": [
+        "Feche o jogo.",
+        "Mais tarde, abra <b>Opções > Sistema > Procurar atualização</b>.",
+        "Escolha <b>Atualizar agora</b>."
+      ],
+      "works": "O launcher abre de novo, com o número novo na linha <b>Procurar atualização</b>.",
+      "else": "<a>Baixe o arquivo</a> e abra. Ele se instala por cima e aproveita os seus ajustes."
+    },
+    "removal-leftover": {
+      "name": "Sobrou uma pasta depois de remover",
+      "means": "O programa já saiu. O Windows ainda usava a pasta e não deixou apagar.",
+      "steps": [
+        "Anote o caminho que a mensagem mostra.",
+        "Feche as janelas abertas nessa pasta.",
+        "Apague a pasta. Se você já usou <b>Colocar a conta no máximo</b>, copie antes a <b>conta-guardada</b>, que fica dentro dela: é o seu progresso de antes."
+      ],
+      "works": "A pasta sumiu, e o RE:NASCIDO não está em <b>Aplicativos instalados</b>, no Windows.",
+      "else": "Reinicie o PC e apague a pasta em seguida."
+    },
+    "copy-not-installed": {
+      "name": "Esta cópia não foi instalada",
+      "means": "Você abriu uma cópia que roda direto de uma pasta. Para o Windows, ela não é um programa instalado.",
+      "steps": [
+        "Feche o launcher.",
+        "Apague a pasta dessa cópia."
+      ],
+      "works": "A pasta e o programa não estão mais lá.",
+      "else": "Se você também instalou o RE:NASCIDO, remova por <b>Aplicativos instalados</b>, no Windows."
+    }
+  },
+  "report": {
+    "title": "Se nada disso resolveu, conte",
+    "intro": "No launcher, <b>Opções > Sistema > Reportar um bug</b> abre a página do projeto no GitHub. É preciso ter uma conta lá. Um relato ajuda quando outra pessoa consegue repetir o que você fez.",
+    "form": "Modelo para preencher",
+    "lines": [
+      "Versão do RE:NASCIDO",
+      "Jogo pela Steam ou em Externo",
+      "Sozinho com bots, hospedando ou entrando",
+      "O que eu estava fazendo",
+      "O que apareceu na tela, palavra por palavra",
+      "O que o Testar tudo mostrou",
+      "Acontece sempre ou foi uma vez"
+    ],
+    "button": "Abrir as issues no GitHub",
+    "attach": "O que anexar",
+    "attachText": "Uma imagem da tela com o aviso e outra do <test>Testar tudo</test>. As issues são públicas: cubra os nomes dos seus amigos.",
+    "log": "O registro técnico não vai inteiro",
+    "logText": "Ele fica em <b>Opções > Sistema > Avançado > Registro técnico</b> e guarda nomes e endereços de rede dos PCs. Se alguém pedir, copie só o trecho da hora do erro e apague nomes e endereços antes."
+  },
+  "password": {
+    "title": "Ninguém do projeto vai pedir a sua senha.",
+    "text": "Nem a da Steam, nem a do GitHub, nem a do Windows. A única senha que existe aqui é a da sala: quatro números e uma letra, que o RE:NASCIDO mostra sozinho para quem foi aceito. Se alguém pedir outra em nome do projeto, não responda."
+  }
+}

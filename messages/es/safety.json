@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "Seguridad y cómo funciona",
+    "description": "Por dónde se comunica RE:NASCIDO, en qué puertos, todo lo que cambia en tu PC, cómo deshacerlo y cómo comprobar el archivo y el código."
+  },
+  "title": "Mira todo lo que hace en tu PC",
+  "lead": "RE:NASCIDO es un proyecto de fans, gratuito y de código abierto. Esta página muestra los caminos que usa, lo que cambia, cómo deshacerlo y cómo comprobarlo por tu cuenta.",
+  "jump": {
+    "label": "En esta página",
+    "paths": "Los caminos",
+    "changes": "Los cambios",
+    "know": "Qué saber antes",
+    "check": "Cómo comprobarlo"
+  },
+  "paths": {
+    "title": "Qué está conectado en cada momento",
+    "intro": "Elige una situación. El dibujo enciende los caminos en uso y cierra las puertas que no se usan. Luego elige un número para saber qué pasa por ahí.",
+    "situation": "Situación",
+    "path": "Caminos del dibujo",
+    "shut": "Lo que queda cerrado",
+    "state": {
+      "on": "En uso",
+      "idle": "Sin uso ahora",
+      "closed": "Cerrado"
+    },
+    "places": {
+      "pc": "Tu PC",
+      "launcher": "Launcher",
+      "panel": "Panel",
+      "server": "Servidor local",
+      "game": "Juego",
+      "firewall": "Firewall de Windows",
+      "network": "VPN o red de casa",
+      "friends": "PC de los amigos"
+    },
+    "situations": {
+      "open": [
+        "Launcher recién abierto",
+        "El servidor empieza apagado. El launcher solo le hace una pregunta a GitHub: ¿hay una versión nueva?",
+        "Todos los puertos hacia la red. El TCP 5090 existe solo dentro del PC. Sirve para que una segunda copia del programa muestre la ventana que ya está abierta."
+      ],
+      "bots": [
+        "Jugando con bots",
+        "El juego habla con un servidor que corre en tu propio PC. No participa ningún otro PC.",
+        "Todos los puertos hacia la red. El servidor solo le responde a este PC."
+      ],
+      "friends": [
+        "Abierto para amigos",
+        "El servidor atiende también la red que elegiste. Solo se conecta quien aceptaste.",
+        "La entrada para quien está fuera de tu red. La regla del firewall solo acepta redes locales y los rangos de direcciones que usan las VPN."
+      ],
+      "joined": [
+        "En el juego de un amigo",
+        "El servidor de este PC se apaga. Tu juego habla con el PC del anfitrión, en este ejemplo el de Ana.",
+        "Tu propio servidor. Entrar al juego de alguien no crea ninguna regla en el firewall."
+      ],
+      "update": [
+        "Buscando actualización",
+        "El launcher consulta la página del proyecto en GitHub. Lo hace al abrirse y cuando haces clic en Buscar actualización.",
+        "Todos los puertos hacia la red. Para actualizar, el juego tiene que estar cerrado."
+      ]
+    },
+    "items": {
+      "steam": {
+        "name": "Launcher, Steam y juego",
+        "via": "Sin puerto. Es una orden dentro del PC",
+        "off": "Este camino solo se usa para abrir el juego.",
+        "on": {
+          "all": "Steam abre el juego con la dirección del servidor de este PC. La dirección vale solo para esa vez y no queda guardada en Steam. Con el origen Externo, el launcher abre el juego directamente.",
+          "joined": "Steam abre el juego con la dirección del PC del anfitrión. La dirección vale solo para esa vez y no queda guardada en Steam. Con el origen Externo, el launcher abre el juego directamente."
+        }
+      },
+      "panel": {
+        "name": "Panel F8 y juego",
+        "via": "Sin puerto. Es una ventana encima de otra",
+        "off": "El panel solo aparece con el juego abierto.",
+        "on": {
+          "bots": "El panel es una ventana del launcher encima del juego. Nada de él entra en el juego. Para notar la tecla F8, el programa usa una función de teclado de Windows, solo con el juego abierto, y no registra las demás teclas.",
+          "friends": "El panel es una ventana del launcher encima del juego. Ahí aceptas o rechazas a quien pide entrar y ves quién está en el servidor.",
+          "joined": "El panel es una ventana del launcher encima del juego. En el servidor de un amigo solo muestra la contraseña de la sala, si hay una. No cambia nada de la partida."
+        }
+      },
+      "memory": {
+        "name": "RE:NASCIDO y la memoria del juego",
+        "via": "Sin puerto. Lee y ajusta dentro del PC",
+        "off": "Con el juego cerrado no hay nada que leer ni ajustar.",
+        "on": {
+          "all": "El servidor lee posiciones, vida, objetos y el reloj de la partida, porque los bots lo necesitan. El programa también hace hasta cuatro tipos de ajuste, descritos en la tabla de esta página. Al cerrar el juego se deshacen todos.",
+          "joined": "Con el servidor de este PC apagado, aquí no se leen las posiciones de los jugadores. Siguen los ajustes del Pase Premium, de los paquetes y de los mapas, y el de la intro, si lo activaste. Al cerrar el juego se deshacen todos."
+        }
+      },
+      "server": {
+        "name": "Juego y servidor local",
+        "via": "TCP 5080 y UDP 5070, solo dentro del PC",
+        "off": "El servidor de este PC está apagado.",
+        "on": {
+          "bots": "Por aquí pasan el inicio de sesión, las salas y la partida con los bots. El servidor solo le responde a este PC, así que nadie de la red llega a él.",
+          "friends": "Tu juego sigue hablando con el servidor por dentro del PC, como en la partida con bots. Los amigos usan el camino 7."
+        }
+      },
+      "github": {
+        "name": "Launcher y GitHub",
+        "via": "HTTPS, solo de salida",
+        "off": "El launcher solo consulta GitHub al abrirse o cuando buscas una actualización.",
+        "on": {
+          "open": "El launcher pide la lista de versiones del proyecto. No envía nada sobre ti, solo el nombre RE-⁠NASCIDO. Como cualquier sitio, GitHub ve tu IP.",
+          "update": "Si hay una versión nueva, el archivo solo se descarga cuando haces clic en Actualizar ahora. El launcher compara su SHA-256 con el publicado en GitHub y solo abre el archivo si es igual."
+        }
+      },
+      "door": {
+        "name": "Búsqueda y solicitud para entrar",
+        "via": "TCP 5071 y UDP 5071",
+        "off": "Este PC no le responde a nadie de la red por aquí.",
+        "on": {
+          "friends": "Los amigos preguntan en la red quién tiene un servidor abierto, y tu PC responde con tu nombre. La solicitud para entrar llega firmada con la clave de cada persona. Tú aceptas o rechazas.",
+          "joined": "La búsqueda solo ocurre con la pantalla Unirse al juego de un amigo o Amigos abierta. Después del sí, el launcher confirma cada tanto que sigues ahí y recibe la contraseña de la sala, si hay una."
+        }
+      },
+      "friends": {
+        "name": "Servidor y PC de los amigos",
+        "via": "TCP 5080 y UDP 5070, solo redes locales y VPN",
+        "off": "Ningún otro PC llega a tu servidor.",
+        "on": {
+          "friends": "El inicio de sesión y las salas usan el TCP 5080, sin cifrado. La partida usa el UDP 5070, con cifrado DTLS 1.2. El servidor corta la conexión de quien no fue aceptado."
+        }
+      },
+      "remote": {
+        "name": "Tu juego y el servidor del amigo",
+        "via": "TCP 5080 y UDP 5070, en el PC del anfitrión",
+        "off": "Tu juego no habla con el servidor de nadie.",
+        "on": {
+          "joined": "El inicio de sesión y las salas usan el TCP 5080, sin cifrado. La partida usa el UDP 5070, con cifrado DTLS 1.2. Tu nombre y tu dirección en esa red quedan en los registros del anfitrión."
+        }
+      }
+    },
+    "note": "El dibujo muestra lo que hace RE:NASCIDO. Las conexiones que Steam, la VPN o el propio juego hagan por su cuenta no aparecen aquí."
+  },
+  "entry": {
+    "title": "Tres cerrojos antes de que alguien entre",
+    "intro": "El servidor siempre empieza cerrado, aunque la última vez haya quedado abierto. Cuando lo abres, cada persona pasa por estos tres cerrojos.",
+    "items": [
+      [
+        "La red que elegiste",
+        "Para los demás PC, el servidor atiende en una sola dirección, la de la VPN o la de la red de casa. La red de casa nunca se elige sola."
+      ],
+      [
+        "Tu sí",
+        "Cada persona tiene una clave propia, creada por el launcher. Copiar el nombre o la dirección de alguien no deja entrar a nadie."
+      ],
+      [
+        "El Firewall de Windows",
+        "La regla vale solo para este programa y solo para redes locales y VPN. Con el firewall apagado, el servidor no se abre para los amigos."
+      ]
+    ],
+    "note": "Quien tú aceptas entra directo las próximas veces. Quien llegó a tu lista porque te recibió en su servidor queda en Pregunta antes. Para cambiarlo, abre la pantalla Amigos y elige Entra directo, Pregunta antes o Bloqueado.",
+    "alt": "Pantalla Ser anfitrión para amigos del launcher, con Dani pidiendo entrar y los botones Aceptar y Rechazar.",
+    "caption": "Pantalla Ser anfitrión para amigos, con nombres de ejemplo. Imagen del juego: Capcom."
+  },
+  "changes": {
+    "title": "Todo lo que cambia en el PC",
+    "intro": "No se modifica ningún archivo original del juego. El programa se instala en tu cuenta de Windows, sin pedir permisos de administrador.",
+    "head": [
+      "Qué",
+      "Dónde",
+      "Por qué y cuándo",
+      "Cómo deshacerlo"
+    ],
+    "groups": [
+      {
+        "name": "El programa",
+        "rows": [
+          [
+            "Programa, ajustes, datos y registros",
+            "<c>%LOCALAPPDATA%\\Programs\\RE-Nascido</c>",
+            "Es donde vive el programa. Ocupa unos 12 MB, más los registros, que crecen con el uso.",
+            "Se va con Quitar RE:NASCIDO."
+          ],
+          [
+            "Dos accesos directos",
+            "Escritorio y menú Inicio",
+            "Para abrir el programa.",
+            "Se van al quitarlo."
+          ],
+          [
+            "Dos entradas en el registro de Windows",
+            "<c>HKCU\\Software\\RE-NASCIDO</c> y la lista de aplicaciones instaladas",
+            "Para que Windows muestre el programa y sepa quitarlo. Solo en tu cuenta.",
+            "Se van al quitarlo."
+          ]
+        ]
+      },
+      {
+        "name": "La carpeta del juego",
+        "rows": [
+          [
+            "Un archivo nuevo junto a los originales",
+            "<c>re_chunk_000.pak.patch_001.pak</c>",
+            "Lleva el aspecto, el Pase Premium y los 8 paquetes. Se arma en tu PC a partir de tu juego y ocupa unos 22 MB con todo activado. Si otro mod ya usa ese nombre, el programa no lo toca.",
+            "En Opciones, pestaña Juego, desactiva el aspecto, el Pase y los paquetes. El archivo se va la próxima vez que el juego se abra desde el launcher. También se va al quitar el programa."
+          ],
+          [
+            "Un archivo de aviso",
+            "<c>RE-NASCIDO-visual.txt</c>",
+            "Dice que el archivo de arriba es de RE:NASCIDO y qué contiene.",
+            "Se va junto con él."
+          ],
+          [
+            "Una lista de logros",
+            "<c>steam_settings\\achievements.json</c>",
+            "Solo con el origen Externo, si la carpeta steam_settings ya existe y no tiene una lista.",
+            "Se va al quitar el programa."
+          ],
+          [
+            "Una línea más en un archivo de ajustes",
+            "<c>steam_settings\\configs.overlay.ini</c>",
+            "Solo con el origen Externo, si el archivo ya existe. Evita que dos ventanas avisen del mismo logro. Una copia del archivo de antes queda al lado.",
+            "Al quitar el programa vuelve el archivo de antes."
+          ]
+        ]
+      },
+      {
+        "name": "Tu progreso en el juego",
+        "rows": [
+          [
+            "Puntos, nivel, objetos y monedas RE",
+            "El progreso guardado del juego",
+            "Solo si eliges Poner la cuenta al máximo. Antes se guarda todo tu progreso, en la carpeta conta-guardada.",
+            "Haz clic en Restaurar mi progreso. Lo que jugaste después se pierde."
+          ],
+          [
+            "Logros",
+            "Tu perfil de Steam o, con el origen Externo, el progreso guardado",
+            "En Steam, solo después de que confirmas. Con el origen Externo, el launcher mantiene iguales las listas de logros y puede escribir uno en el progreso sin preguntar, con el juego cerrado.",
+            "Puedes bloquearlos de nuevo en la pantalla Logros. En Steam se pierde la fecha."
+          ]
+        ]
+      },
+      {
+        "name": "La memoria del juego abierto",
+        "note": "Cada ajuste se hace solo si esa parte del juego es, byte por byte, la que el programa conoce. Nada de esto se guarda en el disco.",
+        "rows": [
+          [
+            "Pase Premium y paquetes",
+            "2 instrucciones del juego",
+            "Para que el juego no borre el Pase y los paquetes al volver a la pantalla de título. Se aplica a todo juego abierto con el launcher en marcha.",
+            "Cierra el juego."
+          ],
+          [
+            "Logos de apertura",
+            "2 bytes",
+            "Solo con Saltar la intro del juego activado.",
+            "Cierra el juego."
+          ],
+          [
+            "Duración de la partida",
+            "1 número",
+            "Solo con el servidor de este PC encendido y una duración distinta de la predeterminada.",
+            "Se restaura cuando el servidor se apaga."
+          ],
+          [
+            "Mensajes y misiones del Tutorial y del Área de entrenamiento",
+            "3 bytes",
+            "Para que los dos lugares funcionen solo como mapa. Se aplica durante la partida, en todo PC con el launcher abierto.",
+            "Se restaura fuera de la partida."
+          ]
+        ]
+      },
+      {
+        "name": "Windows y Steam",
+        "rows": [
+          [
+            "Dos reglas en el firewall",
+            "TCP 5080 y 5071, UDP 5070 y 5071",
+            "Para que los amigos lleguen al servidor. Se crean la primera vez que eres anfitrión, y Windows pide tu permiso de administrador.",
+            "Opciones, Sistema, Avanzado, Quitar reglas. También se van al quitar el programa."
+          ],
+          [
+            "Una dirección vieja que sale de Steam",
+            "<c>localconfig.vdf</c>",
+            "Solo si una versión de prueba dejó una dirección en las opciones de lanzamiento del juego. Steam se cierra con tu permiso.",
+            "Una copia del archivo de antes queda al lado, con el final <c>.antes-do-RE-NASCIDO</c>."
+          ]
+        ]
+      }
+    ]
+  },
+  "remove": {
+    "title": "Qué se va y qué queda al quitarlo",
+    "intro": "Usa Opciones, Sistema, Quitar RE:NASCIDO, o la lista de aplicaciones instaladas de Windows. El juego tiene que estar cerrado.",
+    "goes": "Se va, en este orden",
+    "goesItems": [
+      "El servidor se cierra. Si alguna vez fuiste anfitrión, se van las reglas del firewall, y Windows pide permiso para eso. Si dices que no, no se quita nada.",
+      "El archivo de RE:NASCIDO y su aviso salen de la carpeta del juego. El aspecto, el Pase Premium y los 8 paquetes se van con ellos.",
+      "Con el origen Externo, sale nuestra lista de logros y vuelve el archivo de ajustes de antes.",
+      "Se borran los accesos directos, las entradas del registro y la carpeta del programa, con los registros de las partidas."
+    ],
+    "stays": "Queda en el PC",
+    "staysItems": [
+      "Tu progreso en el juego, como esté en ese momento. Una cuenta al máximo sigue al máximo. Si quieres la de antes, haz clic en Restaurar mi progreso antes de quitar el programa.",
+      "Los logros ya desbloqueados.",
+      "La carpeta conta-guardada, con tu progreso anterior, si alguna vez pusiste la cuenta al máximo. Queda dentro de la carpeta del programa.",
+      "Una copia temporal del programa, en la carpeta temporal de Windows. Es la que borra la carpeta principal.",
+      "La copia del archivo de Steam, si llegó a hacerse."
+    ]
+  },
+  "never": {
+    "title": "Lo que no hace",
+    "items": [
+      "No modifica ningún archivo original del juego.",
+      "No arranca con Windows.",
+      "No abre el servidor a la red sin que tú lo pidas.",
+      "No envía tus datos al proyecto.",
+      "No registra las teclas que presionas.",
+      "No cambia tu perfil de Steam sin preguntar."
+    ]
+  },
+  "know": {
+    "title": "Qué saber antes de usarlo",
+    "items": [
+      [
+        "Guarda registros en tu PC",
+        "Son nombres, direcciones de red, horarios y las posiciones de los jugadores en partidas pasadas. El anfitrión guarda también los de sus amigos. Los tickets y tokens de Steam quedan fuera. Si pides ayuda, no publiques el registro completo."
+      ],
+      [
+        "Parte de la conversación no va cifrada",
+        "Entre los PC, el inicio de sesión, las salas y las solicitudes para entrar viajan sin cifrado. La partida va cifrada. Usa una red con personas en las que confíes."
+      ],
+      [
+        "El servidor es el PC del anfitrión",
+        "Quien entra ve la dirección de ese PC en la red, y el anfitrión ve la dirección de quien entra. Si el anfitrión se va, la partida termina para todos."
+      ],
+      [
+        "Sin el Firewall de Windows no se abre",
+        "Si el firewall está apagado en alguna red, el servidor se niega a abrirse para los amigos. Jugar con bots sigue funcionando."
+      ],
+      [
+        "El archivo no tiene firma digital",
+        "Por eso Windows puede mostrar un aviso azul al abrirlo. Si el archivo vino de la página del proyecto, comprueba el SHA-256 antes de abrirlo. Si vino de otro lugar, bórralo."
+      ],
+      [
+        "Un antivirus puede marcar el archivo",
+        "Ya pasó con versiones de prueba y puede volver a pasar. No podemos prometer lo contrario. Si pasa, no permitas el archivo ni crees una excepción. Abre un issue y cuenta qué programa lo marcó."
+      ]
+    ]
+  },
+  "check": {
+    "title": "Compruébalo por tu cuenta",
+    "intro": "El SHA-256 es un número calculado a partir del archivo completo. Si cambia un solo byte, cambia el número. Muestra si tu archivo es el mismo que publicó el proyecto. No prueba que el programa no tenga fallas: para eso el código está abierto.",
+    "hash": "SHA-256 de RE-NASCIDO.exe {version}",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyHash": "Copiar el SHA-256",
+    "copyCommand": "Copiar el comando",
+    "copyFail": "Selecciona y copia",
+    "here": "Comprobar aquí",
+    "hereText": "Elige el archivo que descargaste. El cálculo se hace en este navegador, y el archivo no sale de tu dispositivo.",
+    "pick": "Elegir el archivo",
+    "working": "Calculando…",
+    "same": "Igual al publicado. {name} es el archivo de la versión {version}.",
+    "different": "Distinto del publicado. {name} no es el RE-NASCIDO.exe de la versión {version}. Si esperabas esa versión, borra el archivo y descárgalo de nuevo desde la página del proyecto.",
+    "big": "{name} es demasiado grande para ser RE-NASCIDO.exe. Elige el archivo que descargaste.",
+    "fail": "El navegador no pudo leer el archivo. Usa el comando de PowerShell.",
+    "windows": "Comprobar en Windows",
+    "windowsText": "Abre PowerShell en la carpeta del archivo, usa este comando y compara el resultado con el número de arriba. Las mayúsculas y minúsculas no importan.",
+    "release": "Página de la versión {version} en GitHub"
+  },
+  "code": {
+    "title": "Lee el código",
+    "intro": "Lo que esta página dice sobre el programa está en el código de la versión {version}. Estas son las partes que más importan para la seguridad.",
+    "items": {
+      "keeper": "Los ajustes en la memoria del juego",
+      "tracker": "Lo que el programa lee del juego abierto",
+      "firewall": "Las reglas del firewall",
+      "door": "Cómo un amigo encuentra el servidor y pide entrar",
+      "update": "La consulta a GitHub y la comprobación del archivo nuevo",
+      "setup": "Lo que entra en la carpeta del juego y lo que se quita",
+      "privacy": "Lo que queda fuera de los registros",
+      "build": "Cómo compilar el programa a partir del código"
+    },
+    "all": "Código completo de la versión {version}",
+    "license": "Licencia MIT",
+    "licenseText": "La licencia MIT permite que cualquiera lea, copie y cambie el código. No incluye garantía."
+  },
+  "test": {
+    "title": "Prueba tu PC",
+    "text": "En el launcher, abre Opciones, Sistema, Probar todo. Muestra el estado del juego, del servidor, de la red y del firewall. Solo ve este PC y no repara nada.",
+    "alt": "Resultado de Probar todo, con Juego, Aspecto de RE:NASCIDO, Dirección del servidor, Servidor, Red, Firewall de Windows y Panel en el juego sin problemas.",
+    "caption": "Resultado de Probar todo con todo en orden."
+  },
+  "report": {
+    "title": "Si encuentras una falla de seguridad",
+    "text": "Abre un issue en GitHub y pide un contacto antes de contar los detalles. Los issues son públicos, y una falla descrita ahí puede poner en riesgo a otras personas antes de que se corrija.",
+    "logs": "No pegues registros completos, porque tienen nombres y direcciones de red.",
+    "link": "Abrir los issues del proyecto",
+    "help": "Ver la solución de problemas",
+    "legal": "Leer el aviso legal y la privacidad"
+  }
+}

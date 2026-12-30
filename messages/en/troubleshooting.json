@@ -1,0 +1,558 @@
+{
+  "meta": {
+    "title": "Troubleshooting",
+    "description": "The game does not open, your friend's server is not listed, F8 does nothing: find the symptom or paste the program's message, and follow the steps."
+  },
+  "title": "Tell us where it hurts.",
+  "lead": "Type what happens, or paste the message you got. Each problem has a sheet: what it is, what to do and how to know it worked.",
+  "ask": {
+    "label": "Symptom",
+    "example": "firewall, F8, won't open",
+    "clear": "Clear the search",
+    "see": "{n, plural, one {See the sheet} other {See the # sheets}}",
+    "none": "No sheet has those words.",
+    "found": "{n, plural, =0 {No sheets found} one {1 sheet found} other {# sheets found}}"
+  },
+  "tests": {
+    "title": "Start with Run tests",
+    "how": "In the launcher, open <b>Options > System > Run tests</b>. It actually tries each part. If the server is off, it turns it on for a moment, on this PC only, and off again.",
+    "result": "The title sums it up: <b>All good</b>, <b>Playable, with 1 warning</b> or <b>1 problem to fix</b>. Each line says what is wrong.",
+    "head": "If a line shows a warning or a problem, open its sheet",
+    "lines": [
+      "Game",
+      "RE:NASCIDO look",
+      "Server address",
+      "Server",
+      "Network",
+      "Windows Firewall",
+      "In-game panel"
+    ],
+    "caption": "Screen of the launcher. The shortcuts to the sheets belong to this site. Game images in the screens on this page: Capcom.",
+    "limits": [
+      "The test fixes nothing, and it only sees this PC, never your friend's.",
+      "If the game does not open, the launcher runs the test by itself and shows only what failed.",
+      "The lines change with the situation. With the game set to <b>Steam</b>, there is one more, about Steam itself. With the game set to <b>External</b>, its version is not checked."
+    ]
+  },
+  "triage": {
+    "title": "Choose the symptom",
+    "intro": "The sheets are sorted by the moment when the problem shows up. The search looks in all of them, ignores accents, and understands the program's messages in Portuguese, English and Spanish."
+  },
+  "moments": {
+    "label": "Moment when the problem shows up",
+    "install": "Install and open",
+    "game": "Find and open the game",
+    "server": "Server and connection",
+    "friends": "Play with friends",
+    "rest": "F8 and the rest"
+  },
+  "nothing": {
+    "text": "No sheet mentions <q></q>. Try a single word, or choose a moment above.",
+    "tests": "Run the launcher's tests",
+    "report": "Report the problem"
+  },
+  "chart": {
+    "says": "On screen",
+    "means": "What it is",
+    "do": "What to do",
+    "works": "It worked when",
+    "else": "If it did not",
+    "done": "{n} of {total} steps",
+    "finished": "Steps done"
+  },
+  "copy": {
+    "sheet": "Copy the address of this sheet",
+    "report": "Copy the template",
+    "done": "Copied",
+    "failed": "The browser did not allow copying. Select and copy:"
+  },
+  "shots": {
+    "test-everything": "Run tests screen of the launcher, titled All good, with seven green lines: game, look, server address, server, network, firewall and in-game panel",
+    "options-game": "Launcher options, Game tab, with the Game source row selected",
+    "options-system": "Launcher options, System tab, with the panel key, the controller buttons and the update check",
+    "join": "Join a friend's game page, with the servers of Ana and Eva on the list",
+    "friends": "Friends page, with Beto, Caio and Dani under People you know and Gabi under Blocked",
+    "host": "Host for friends page: Beto and Caio searching for a match, Dani only with the game open",
+    "overlay-bots": "The F8 panel open over a match with bots",
+    "achievements": "Achievements page of the launcher, with 5 of 12 unlocked",
+    "advanced": "Advanced page of the launcher, with the Technical log row"
+  },
+  "sheets": {
+    "windows-protected": {
+      "name": "Windows protected your PC",
+      "means": "Windows shows this for new programs that do not have a paid digital signature. RE:NASCIDO does not have one.",
+      "steps": [
+        "Check where the file came from. Only go on if it was the <a>project's page</a>.",
+        "In the blue window, click <b>More info</b>.",
+        "Click <b>Run anyway</b>."
+      ],
+      "works": "RE:NASCIDO installs itself and opens on the page <b>Get the game ready</b>.",
+      "else": "If the file came from anywhere else, delete it and <a>download it again from the project's page</a>."
+    },
+    "antivirus": {
+      "name": "The antivirus or the browser flagged the file",
+      "means": "This has happened with test versions, because of a guess by a cloud classifier. We cannot tell from here if that is your case.",
+      "steps": [
+        "Do not allow the file, and do not create an exception.",
+        "Check where it came from. If it was not the project's page, delete it.",
+        "<issue>Open an issue</issue> with the name of the antivirus and the name it gave to the threat."
+      ],
+      "works": "There is an answer about your case in the issue. Until then, leave the file closed.",
+      "else": "When in doubt, delete it. If the file was never opened, nothing was installed."
+    },
+    "already-open": {
+      "name": "RE:NASCIDO is already open",
+      "means": "Another RE:NASCIDO is running on this PC, with the game open or with the server open to friends. That is why the new file did not install.",
+      "steps": [
+        "Close Resident Evil Re:Verse.",
+        "In the launcher, choose <b>Quit</b>. The server stops with it.",
+        "Open the downloaded file again."
+      ],
+      "works": "The launcher opens without the message.",
+      "else": "If you cannot find its window, restart the PC and open the file right after. RE:NASCIDO does not start with Windows."
+    },
+    "cannot-install": {
+      "name": "Windows did not let it install",
+      "means": "The program's folder is in use or protected, and Windows refused to write there.",
+      "steps": [
+        "Close the launcher and the game.",
+        "Also close any window showing <b>%LOCALAPPDATA%\\Programs\\RE-Nascido</b>.",
+        "Open the downloaded file again."
+      ],
+      "works": "The launcher opens, and the <b>RE-NASCIDO</b> shortcut is on the desktop and in the Start menu.",
+      "else": "Restart the PC and try before opening other programs. If it keeps happening, <report>report it in an issue</report>, with the text of the message."
+    },
+    "game-not-found": {
+      "name": "Game not found",
+      "means": "The launcher did not find the game where it was told to look. The game does not come with RE:NASCIDO: it has to be on the PC already.",
+      "steps": [
+        "In the launcher, open <b>Options > Game</b> and look at <b>Game source</b>.",
+        "If you have the game on Steam, leave it on <b>Steam</b>. If it is not installed yet, use <b>Install via Steam</b>.",
+        "If it is in a folder, change to <b>External</b> and click <b>Choose folder</b>. The right one has the file <b>re_chunk_000.pak</b>."
+      ],
+      "works": "The right corner of the menu says <b>Ready to play</b>.",
+      "else": "If Steam is still downloading or updating the game, wait for it to finish. If the folder was refused, see <a>This is not the game folder</a>."
+    },
+    "wrong-folder": {
+      "name": "This is not the game folder",
+      "means": "The folder you chose does not have <b>re_chunk_000.pak</b>, the main file of the game.",
+      "steps": [
+        "In File Explorer, search for <b>re_chunk_000.pak</b>.",
+        "In the launcher, open <b>Options > Game</b> and click <b>Change folder</b>.",
+        "Choose the folder where that file is. Not the one above it, and not one inside it."
+      ],
+      "works": "The message goes away, and the menu says <b>Ready to play</b>.",
+      "else": "Network folders do not work. The game has to be on a disk of this PC."
+    },
+    "no-exe": {
+      "name": "The program that opens the game is missing",
+      "means": "The files of Re:Verse are in the folder, but <b>Reverse.exe</b> is not.",
+      "steps": [
+        "If you have the game on Steam, have Steam verify its files, in the properties of the game.",
+        "If it is in a folder, restore the files of the game from your own copy.",
+        "Go back to <b>Options > Game</b> and choose the folder again."
+      ],
+      "works": "The launcher accepts the folder and says <b>Ready to play</b>.",
+      "else": "If <b>Reverse.exe</b> is there and the message stays, <report>report it in an issue</report>."
+    },
+    "folder-moved": {
+      "name": "The game is no longer in its folder",
+      "means": "The folder of the game was moved or renamed since the last time.",
+      "steps": [
+        "Close the game, if it is open.",
+        "In the launcher, open <b>Options > Game</b> and click <b>Change folder</b>.",
+        "Choose the new folder. It is the one with <b>re_chunk_000.pak</b>."
+      ],
+      "works": "The menu says <b>Ready to play</b> again.",
+      "else": "If you deleted the folder, the game has to come back to the PC first. See <a>Game not found</a>."
+    },
+    "game-did-not-open": {
+      "name": "The game hasn't opened yet",
+      "means": "90 seconds went by and the game did not show up. The launcher runs the test by itself at that point and shows only what failed.",
+      "steps": [
+        "Look at the Steam window. It may be asking you to sign in, or updating.",
+        "With the game set to <b>External</b>, open it once from its own folder, to see if an error shows up.",
+        "Fix what shows up and use <b>Open the game</b> again, in the launcher."
+      ],
+      "works": "The game opens, and the menu of the launcher says <b>All running</b>.",
+      "else": "Use <test>Run tests</test> and open the sheet of the line with the problem."
+    },
+    "game-closed": {
+      "name": "The game closed right after opening",
+      "means": "The game opened and closed in less than 30 seconds. The launcher runs the test by itself and shows only what failed.",
+      "steps": [
+        "Look at the Steam window. It may be asking you to sign in, or updating.",
+        "With the game set to <b>External</b>, open it once from its own folder, to see if an error shows up.",
+        "If you have the game on Steam, have Steam verify its files and try again."
+      ],
+      "works": "The game gets past the first 30 seconds and reaches the title screen.",
+      "else": "Try once with the <b>RE:NASCIDO look</b> off, in <b>Options > Game</b>. If it still closes, <report>report it in an issue</report>."
+    },
+    "steam-must-close": {
+      "name": "Steam has to close for a moment",
+      "means": "An old test version left an address in the game's options on Steam. To remove it, Steam has to close, and something got in the way.",
+      "steps": [
+        "Close every Steam game that is open.",
+        "In Steam, open the <b>Steam</b> menu and choose <b>Exit</b>.",
+        "In RE:NASCIDO, click <b>Get ready and continue</b> again."
+      ],
+      "works": "The message does not come back. In the test, the <b>Server address</b> line says the game will open on this PC's server.",
+      "else": "This is only needed once, and the launcher keeps a copy of Steam's file before changing it. If the test still shows the old address, delete it yourself: in Steam, in the launch options of the game, remove the text that starts with <b>/Rebe/HjmUriStr</b>."
+    },
+    "port-in-use": {
+      "name": "The server did not start: port in use",
+      "means": "The server uses ports 5080, 5070 and 5071, and another program is using one of them. It may be another Re:Verse server, or a second copy of RE:NASCIDO.",
+      "steps": [
+        "Close any other Re:Verse server.",
+        "In the launcher, choose <b>Quit</b>, and open it again.",
+        "If you do not know which program it is, restart the PC and open RE:NASCIDO first."
+      ],
+      "works": "The menu of the launcher says <b>Server running</b>.",
+      "else": "Use <test>Run tests</test>. The <b>Server</b> line starts it, asks for an answer, stops it, and says if 5080 or 5070 is taken. Port 5071 is only used with the server open to friends."
+    },
+    "network-error": {
+      "name": "Failed to connect to the network",
+      "means": "This message comes from the game. The server was off, or the game was opened outside the launcher, so it does not know which server to join.",
+      "steps": [
+        "Close the game.",
+        "In the launcher, go to <b>Play with bots</b> or <b>Host for friends</b>.",
+        "Open the game from there: <b>Open the game</b> or <b>Open server and play</b>."
+      ],
+      "works": "The game gets past the connection screen and reaches the menu.",
+      "else": "If you were on a friend's server, it may have closed. See <a>Your friend's server stopped answering</a>."
+    },
+    "game-was-open": {
+      "name": "The game was opened before the server",
+      "means": "The game only learns about the server when it opens. This one opened with the server off.",
+      "steps": [
+        "Close the game.",
+        "In the launcher, go to <b>Play with bots</b> or <b>Host for friends</b>.",
+        "Open the game from there. The server starts with it."
+      ],
+      "works": "The menu of the launcher says <b>All running</b>.",
+      "else": "Use <test>Run tests</test> with the game closed, and look at the <b>Server</b> line."
+    },
+    "bot-maps": {
+      "name": "The maps for the bots could not be made",
+      "means": "The launcher makes the maps for the bots from the files of your game. The files of this game are from a version it does not know.",
+      "steps": [
+        "If you have the game on Steam, have Steam verify its files, and wait for it to finish.",
+        "Use <test>Run tests</test>. With the game on Steam, the <b>Game</b> line says if the version is the tested one.",
+        "Open <b>Play with bots</b> and try again."
+      ],
+      "works": "The server starts, and the bots join the Standard Match by themselves.",
+      "else": "Matches with people only do not use those maps. You can still <b>Host for friends</b>, without bots."
+    },
+    "stuck-loading": {
+      "name": "The match is stuck loading",
+      "means": "The game keeps loading, or waiting for players, and never gets out of it. Most likely, a message between it and the server was lost.",
+      "steps": [
+        "Stop the server. In the menu it is <b>Stop server</b>. If you are hosting, it is <b>Close for friends</b>.",
+        "Start it again. If the game does not go back to the menu by itself, close it and open it from the launcher.",
+        "In the game, search once more: <b>Standard Match > Start Matchmaking</b>."
+      ],
+      "works": "The match gets past the loading and begins.",
+      "else": "If it happens again, write down the time and what was on the screen, and <report>report it in an issue</report>."
+    },
+    "busy": {
+      "name": "Another action is still running",
+      "means": "The launcher is still finishing what you asked before. Most often it is just one click too many.",
+      "steps": [
+        "Wait a few seconds.",
+        "Try again, with a single click."
+      ],
+      "works": "The launcher does what you asked, without the message.",
+      "else": "If the message is still there after a minute, quit the launcher and open it again."
+    },
+    "no-vpn": {
+      "name": "No VPN is on",
+      "means": "To play with friends, every PC has to be on the same network, and the launcher found none. You do not need this to play against bots.",
+      "steps": [
+        "Turn on <a>Radmin VPN</a> and join the same network as your friends. Any other VPN that connects the PCs works too.",
+        "If everyone is in the same house, you do not need a VPN: choose <b>Use the home network</b>.",
+        "Click <b>Open server and play</b>."
+      ],
+      "works": "The server opens, and the <b>Host for friends</b> page now shows who wants to join.",
+      "else": "Open the VPN's window and check that it is really connected. Then go back to the launcher."
+    },
+    "firewall-off": {
+      "name": "Windows Firewall is off",
+      "means": "The server only opens to friends with Windows Firewall on for every kind of network. For one of them, it is off or open.",
+      "steps": [
+        "In Windows, open <b>Windows Security > Firewall & network protection</b>.",
+        "Turn the firewall on for the three networks: domain, private and public.",
+        "Go back to the launcher and click <b>Open server and play</b>."
+      ],
+      "works": "In the test, the <b>Windows Firewall</b> line starts with On, and the server opens.",
+      "else": "Without it, the launcher does not open to friends, even if your antivirus has a firewall of its own. Playing with bots still works."
+    },
+    "windows-permission": {
+      "name": "Windows did not get your permission",
+      "means": "The first time you host, Windows asks if it may create the firewall rule. The answer was no, or the window was closed.",
+      "steps": [
+        "Click <b>Open server and play</b> again.",
+        "When Windows asks, choose <b>Yes</b>."
+      ],
+      "works": "The server opens. From then on, Windows does not ask again.",
+      "else": "If yours is not an administrator account, Windows asks for the password of one. Only the host goes through this. Joining a friend's game does not need it."
+    },
+    "firewall-rules": {
+      "name": "The firewall rules were not ready",
+      "means": "Windows took more than 1 minute to create the rules. It happens when the PC is slow or busy.",
+      "steps": [
+        "Wait for the PC to finish what it is doing.",
+        "Click <b>Open server and play</b> again."
+      ],
+      "works": "The server opens and the page shows who wants to join.",
+      "else": "Restart the PC and try before opening other programs. If it keeps happening, <report>report it in an issue</report>."
+    },
+    "friend-not-listed": {
+      "name": "My friend's server is not on the list",
+      "means": "The list only shows servers that are open on the same network as you. Some networks also keep one PC from finding another.",
+      "steps": [
+        "Check that you are both on the same Radmin VPN network, or on the same home network.",
+        "The host checks that the server is open, in <b>Host for friends</b>.",
+        "Wait 8 seconds on the page. If nobody shows up, the field <b>Type the address</b> appears. The host sees the address in the <b>Network</b> row before opening the server, or in the VPN's window."
+      ],
+      "works": "Your friend's name shows up under <b>Servers on your network</b>.",
+      "else": "If the address does not work either, see <a>Nobody answered at that address</a>."
+    },
+    "address-no-answer": {
+      "name": "Nobody answered at that address",
+      "means": "The address is wrong, or there is no open server at it.",
+      "steps": [
+        "Ask for the address again. The host sees it in the <b>Network</b> row before opening the server, or in the VPN's window.",
+        "Check that you are both on the same network.",
+        "The host opens the server. Then you try once more."
+      ],
+      "works": "The launcher says <b>Waiting for Ana to let you in</b>, with your friend's name.",
+      "else": "On the host's PC, with the server open, use <test>Run tests</test>. The <b>Open to friends</b> line says if it answers on the network."
+    },
+    "other-version": {
+      "name": "You have different versions",
+      "means": "The two versions of RE:NASCIDO do not work together. Both PCs need the same one.",
+      "steps": [
+        "On each PC, close the game.",
+        "Open <b>Options > System > Check for updates</b>.",
+        "If there is a new version, choose <b>Update now</b>."
+      ],
+      "works": "Both show the same number in the <b>Check for updates</b> row.",
+      "else": "If the update does not download, see <a>The new version was not downloaded</a>."
+    },
+    "close-game-first": {
+      "name": "Close the game before joining",
+      "means": "The game picks its server when it opens. To go to your friend's, it has to open again.",
+      "steps": [
+        "Close Resident Evil Re:Verse.",
+        "In the launcher, choose your friend's server once more.",
+        "Wait. When they accept, the game opens by itself."
+      ],
+      "works": "The game opens on your friend's server.",
+      "else": "If you already closed it and the message stays, look in Task Manager to see if the game is still open."
+    },
+    "request-refused": {
+      "name": "The request to join was not accepted",
+      "means": "The host refused the request, removed you from the server, or blocked you. The message is the same in all three cases.",
+      "steps": [
+        "Talk to the host, outside the game.",
+        "If it was a mistake, wait 30 seconds and ask again.",
+        "If it was a block, the host opens <b>Friends</b>, picks your name and changes the row <b>When they want to join</b>."
+      ],
+      "works": "When the request is accepted, the game opens by itself.",
+      "else": "A request with no answer lasts 15 minutes. After that, ask again."
+    },
+    "server-stopped": {
+      "name": "Your friend's server stopped answering",
+      "means": "The host closed the server, or the network was down for about 20 seconds. The match runs on the host's PC: if they leave, it ends for everyone.",
+      "steps": [
+        "Leave the game open. The launcher keeps trying by itself.",
+        "Ask if the server is still open, and if the VPN is on at both ends.",
+        "If they closed it and opened it again, close the game and join once more through <b>Join a friend's game</b>."
+      ],
+      "works": "The menu of the launcher says <b>On a friend's server</b> again.",
+      "else": "If it is no longer on the list, see <a>My friend's server is not on the list</a>."
+    },
+    "match-does-not-begin": {
+      "name": "The match with friends does not begin",
+      "means": "Someone has the game open and is not searching yet, or there are fewer than 2 people.",
+      "steps": [
+        "In the game, everyone chooses <b>Standard Match > Start Matchmaking</b>. No password needed.",
+        "The host looks at <b>Who's here</b>. Each person has to show up as <b>Searching for a match</b>.",
+        "Whoever shows up as <b>In game menu</b> has not started searching. Tell them."
+      ],
+      "works": "Everyone changes to <b>In match</b>.",
+      "else": "After 1 minute, the match begins without whoever is late, and they get into the next one. If someone was accepted and has not opened the game yet, the match waits for them for up to 2 minutes."
+    },
+    "no-response": {
+      "name": "A friend shows up as No response",
+      "means": "Their PC went about 35 seconds without answering. It is only a notice: nobody is removed from the server for it.",
+      "steps": [
+        "Wait a little. The state changes by itself when the PC answers again.",
+        "If it takes a while, ask them to check that their VPN is still on."
+      ],
+      "works": "The state goes back to <b>In game menu</b>, <b>Searching for a match</b> or <b>In match</b>.",
+      "else": "If it changes to <b>Connection dropped</b>, they close the game and join again through <b>Join a friend's game</b>."
+    },
+    "password-not-typed": {
+      "name": "Ctrl+V does not type the room password",
+      "means": "The game does not accept pasted text. RE:NASCIDO types the password for you, and only with the game in front.",
+      "steps": [
+        "Click the password box in the game and press <b>Ctrl+V</b> again.",
+        "If it still fails, type it by hand. It is four digits and one letter, and it shows up in the launcher and in the F8 panel.",
+        "In <b>Options > System</b>, look at the <b>Key</b> row. If it is on <b>Disabled</b>, Ctrl+V does not type."
+      ],
+      "works": "The password shows up in the box, and you get into the room.",
+      "else": "The game closes the room after 15 minutes with nothing happening. Whoever made it has to make another."
+    },
+    "f8": {
+      "name": "F8 does not open the panel",
+      "means": "In exclusive fullscreen, no window can show up over the game. And the key only works with the game in front.",
+      "steps": [
+        "In the video options of the game, use borderless window mode.",
+        "Click on the game and press the key. On a controller, hold <b>View + Menu</b> for half a second.",
+        "In <b>Options > System</b>, look at the <b>Key</b> row. It may be another one, or set to <b>Disabled</b>."
+      ],
+      "works": "The panel shows up over the match. The game does not pause.",
+      "else": "On the same page, <b>Preview</b> opens the panel in the corner of the screen, without the game. If it shows up there, only the video mode is left to fix."
+    },
+    "key-in-use": {
+      "name": "The key for the panel is already taken",
+      "means": "Another program on the PC took the key before RE:NASCIDO.",
+      "steps": [
+        "In the launcher, open <b>Options > System</b>.",
+        "In the <b>Key</b> row, choose another. It goes from F5 to F11."
+      ],
+      "works": "With the game in front, the new key opens the panel.",
+      "else": "If that one does not open it either, see <a>F8 does not open the panel</a>."
+    },
+    "other-mod": {
+      "name": "The look was left out: there is another mod",
+      "means": "Another mod already uses the same file name in the game folder. RE:NASCIDO leaves it alone. The look, the Premium Pass and the packs stay out.",
+      "steps": [
+        "Decide which of the two you want.",
+        "To use RE:NASCIDO, close the game and take the other mod out. The file is <b>re_chunk_000.pak.patch_001.pak</b>.",
+        "In <b>Options > Game</b>, turn on the <b>RE:NASCIDO look</b>."
+      ],
+      "works": "In the test, the <b>RE:NASCIDO look</b> line says Installed in the game.",
+      "else": "If there is no other mod in the folder, see <a>The look was left out: another game version</a>. You can play without the look: it only changes appearance."
+    },
+    "unknown-files": {
+      "name": "The look was left out: another game version",
+      "means": "The look is made from the files of your game. The files of this game are not the ones the program knows.",
+      "steps": [
+        "If you have the game on Steam, let Steam update it and verify its files.",
+        "With the game closed, turn on the <b>RE:NASCIDO look</b> again, in <b>Options > Game</b>."
+      ],
+      "works": "The game opens with the RE:NASCIDO logo on the title screen.",
+      "else": "Play without it. The Premium Pass and the packs still go in."
+    },
+    "game-folder-locked": {
+      "name": "Windows did not allow writing in the game folder",
+      "means": "The game is open and holds the files, or the folder is protected against writing.",
+      "steps": [
+        "Close the game.",
+        "Repeat what you were doing in the launcher."
+      ],
+      "works": "The change is made, without the message.",
+      "else": "If the game was already closed, check in the properties of the folder that your Windows account can write in it."
+    },
+    "no-save": {
+      "name": "No saved progress was found",
+      "means": "The game has not created your progress on this PC yet. Without it, <b>Max out the account</b> has nothing to change.",
+      "steps": [
+        "Open the game once from the launcher and get to the menu.",
+        "Close the game.",
+        "Go back to <b>Options > Game</b> and try again."
+      ],
+      "works": "The launcher says that the account is maxed out and that your earlier progress is kept.",
+      "else": "If more than one person plays on this PC, see <a>More than one Steam account on this PC</a>."
+    },
+    "many-accounts": {
+      "name": "More than one Steam account on this PC",
+      "means": "Two or more accounts have saved progress here. The launcher does not choose for you, so that it never changes the wrong one.",
+      "steps": [
+        "Close the game.",
+        "Open Steam on the account you play Re:Verse with.",
+        "Go back to <b>Options > Game</b> and try again."
+      ],
+      "works": "The launcher makes the change on the account that is open in Steam.",
+      "else": "Leave Steam through <b>Steam > Exit</b>, sign in on the right account and repeat."
+    },
+    "steam-sign-in": {
+      "name": "Achievements need Steam open",
+      "means": "With the game set to <b>Steam</b>, the achievements are the ones on your profile. The launcher only reads and changes them with Steam open and signed in.",
+      "steps": [
+        "Open Steam and sign in to the account that has the game.",
+        "Close the game, if it is open.",
+        "In the launcher, open <b>Options > Game > Achievements</b>."
+      ],
+      "works": "The page shows how many of the 12 are unlocked.",
+      "else": "Check that Steam is online and that the game really belongs to that account."
+    },
+    "update-check": {
+      "name": "Could not check for updates",
+      "means": "The launcher asks GitHub if there is a new version. Your internet failed, or GitHub did not answer.",
+      "steps": [
+        "Check that your internet is working.",
+        "Later, try <b>Options > System > Check for updates</b>."
+      ],
+      "works": "The launcher says <b>You already have the newest version</b>, or offers the new one.",
+      "else": "This does not stop you from playing. You can also <a>see the current version on this site</a>."
+    },
+    "update-download": {
+      "name": "The new version was not downloaded",
+      "means": "The download failed, or the file was not identical to the published one. Either way, the launcher does not open the file and stays as it was.",
+      "steps": [
+        "Close the game.",
+        "Later, open <b>Options > System > Check for updates</b>.",
+        "Choose <b>Update now</b>."
+      ],
+      "works": "The launcher opens again, with the new number in the <b>Check for updates</b> row.",
+      "else": "<a>Download the file</a> and open it. It installs over the old one and keeps your settings."
+    },
+    "removal-leftover": {
+      "name": "A folder was left after removing",
+      "means": "The program is already gone. Windows was still using the folder and did not let it be deleted.",
+      "steps": [
+        "Write down the path that the message shows.",
+        "Close any window that has that folder open.",
+        "Delete the folder. If you ever used <b>Max out the account</b>, first copy <b>conta-guardada</b>, which is inside it: it is your earlier progress."
+      ],
+      "works": "The folder is gone, and RE:NASCIDO is not in <b>Installed apps</b>, in Windows.",
+      "else": "Restart the PC and delete the folder right after."
+    },
+    "copy-not-installed": {
+      "name": "This copy was not installed",
+      "means": "You opened a copy that runs straight from a folder. To Windows, it is not an installed program.",
+      "steps": [
+        "Close the launcher.",
+        "Delete the folder of that copy."
+      ],
+      "works": "The folder and the program are no longer there.",
+      "else": "If you also installed RE:NASCIDO, remove it through <b>Installed apps</b>, in Windows."
+    }
+  },
+  "report": {
+    "title": "If none of this worked, tell us",
+    "intro": "In the launcher, <b>Options > System > Report a bug</b> opens the project's page on GitHub. You need an account there. A report helps when somebody else can repeat what you did.",
+    "form": "Template to fill in",
+    "lines": [
+      "RE:NASCIDO version",
+      "Game on Steam or External",
+      "Alone with bots, hosting or joining",
+      "What I was doing",
+      "What the screen said, word for word",
+      "What Run tests showed",
+      "Every time, or just once"
+    ],
+    "button": "Open the issues on GitHub",
+    "attach": "What to attach",
+    "attachText": "One picture of the screen with the message and one of <test>Run tests</test>. Issues are public: cover the names of your friends.",
+    "log": "Do not post the whole technical log",
+    "logText": "It is in <b>Options > System > Advanced > Technical log</b>, and it keeps the names and network addresses of the PCs. If someone asks for it, copy only the part from the time of the error, and delete names and addresses first."
+  },
+  "password": {
+    "title": "Nobody from the project will ask for your password.",
+    "text": "Not the one for Steam, not GitHub, not Windows. The only password here is the one for the room: four digits and one letter, which RE:NASCIDO shows by itself to everyone who was accepted. If someone asks for any other in the name of the project, do not answer."
+  }
+}

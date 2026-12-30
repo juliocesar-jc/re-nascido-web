@@ -1,0 +1,338 @@
+{
+  "title": {
+    "h1": "O multiplayer do Re:Verse, de volta.",
+    "lead": "Um launcher gratuito, feito por fãs. Ele liga um servidor no seu PC, para você jogar com amigos ou contra bots.",
+    "button": "Baixar para Windows",
+    "fan": "Projeto de fã, gratuito e não oficial. Sem ligação com a Capcom. O jogo não vem junto.",
+    "menu": {
+      "features": [
+        "Funções",
+        "Tudo o que o launcher faz, tela por tela."
+      ],
+      "trailer": [
+        "Trailer",
+        "Veja o projeto em movimento, no YouTube."
+      ],
+      "faq": [
+        "Perguntas frequentes",
+        "Respostas curtas para as dúvidas mais comuns."
+      ],
+      "troubleshooting": [
+        "Algo não funciona",
+        "O que conferir quando o jogo não abre ou o servidor não aparece."
+      ],
+      "security": [
+        "Segurança",
+        "O que o programa muda no seu PC e como desfazer."
+      ]
+    },
+    "keys": {
+      "confirm": "Confirmar",
+      "choose": "Escolher",
+      "panel": "Painel"
+    }
+  },
+  "walk": {
+    "off": "O servidor oficial foi desligado. Sem ele, o jogo não passa da tela de conexão.",
+    "botsTitle": "Sem ninguém para jogar? Chame os bots.",
+    "botsText": "De 1 a 5 bots entram na partida com você. Eles andam pelo mapa, miram, atiram, esquivam, buscam armas especiais e podem voltar como criatura.",
+    "bots": "Bots",
+    "difficulty": "Dificuldade",
+    "levels": [
+      "Fácil",
+      "Médio",
+      "Difícil",
+      "Pesadelo"
+    ],
+    "less": "Menos",
+    "more": "Mais",
+    "note": "Demonstração. Cada lanterna no saguão é um bot.",
+    "botsLink": "Ver tudo sobre os bots",
+    "on": "O RE:NASCIDO liga um servidor no seu próprio PC e abre o jogo já apontado para ele."
+  },
+  "friends": {
+    "title": "Só entra quem você aceitar",
+    "text": "Todos precisam estar na mesma rede: Radmin VPN, outra VPN ou a rede de casa. Cabem até 6 jogadores por partida.",
+    "steps": [
+      [
+        "Ana abre o servidor.",
+        "Em Hospedar para amigos. O servidor fica no PC dela e só abre quando ela manda.",
+        "Tela Hospedar para amigos, com a rede escolhida e o botão Abrir servidor e jogar."
+      ],
+      [
+        "Dani encontra Ana na lista.",
+        "Em Entrar no jogo de um amigo. Dani escolhe Ana e pede para entrar. Normalmente, ninguém digita IP.",
+        "Tela Entrar no jogo de um amigo, com o servidor de Ana na lista."
+      ],
+      [
+        "Ana aceita.",
+        "O jogo de Dani abre sozinho, já apontado para o servidor certo. Por padrão, cada pessoa só precisa ser aceita uma vez.",
+        "Tela Hospedar para amigos, com Dani pedindo para entrar e os botões Aceitar e Recusar."
+      ],
+      [
+        "Todos procuram partida.",
+        "No jogo: Partida Padrão > Organizar partida. A partida começa quando todos com o jogo aberto estiverem procurando.",
+        "Partida no saguão da delegacia, com uma personagem mirando uma besta."
+      ]
+    ],
+    "caption": "Telas do RE:NASCIDO, com nomes de exemplo. Imagens do jogo: Capcom.",
+    "link": "Como jogar com amigos",
+    "pcA": "PC de Dani",
+    "pcB": "PC de Ana"
+  },
+  "f8": {
+    "title": "Aperte F8 sem sair da partida",
+    "steps": [
+      [
+        "O painel abre por cima do jogo.",
+        "O jogo não pausa: abra em um lugar seguro."
+      ],
+      [
+        "Aceite um amigo.",
+        "Veja quem pediu para entrar e quem já está aqui, sem voltar para o Windows."
+      ],
+      [
+        "Mude a dificuldade na hora.",
+        "Vale até no meio da partida. Quando você joga só com bots, o número deles, o mapa e a duração também ficam aqui. Mudar um desses três reinicia o servidor e tira você da partida, e o painel pergunta antes."
+      ]
+    ],
+    "alt": [
+      "Partida no saguão da delegacia, sem o painel.",
+      "Painel do RE:NASCIDO sobre a partida, com o pedido de Dani para entrar.",
+      "Painel do RE:NASCIDO com Bots, Mapa, Duração e Dificuldade."
+    ],
+    "note": "O painel não aparece em tela cheia exclusiva: use janela sem bordas. No controle de Xbox, segure View + Menu por meio segundo.",
+    "caption": "Demonstração do painel sobre uma partida, com nomes de exemplo. Imagens do jogo: Capcom.",
+    "button": "Abrir o painel deste site"
+  },
+  "security": {
+    "title": "O que ele muda no seu PC",
+    "text": "O código é aberto, com licença MIT. Qualquer pessoa pode ler e conferir.",
+    "items": [
+      "Nenhum arquivo original do jogo é alterado. O que o RE:NASCIDO coloca na pasta do jogo são arquivos novos, que ele sabe remover. Na origem Externo, ele também pode acrescentar uma linha a um arquivo de configuração que já exista na pasta. Uma cópia fica guardada e volta quando você remove o programa.",
+      "Com o jogo aberto, o programa lê dados da partida na memória, como posição, vida, itens e relógio, e pode fazer pequenos ajustes, de até quatro tipos. Fechar o jogo desfaz todos.",
+      "O servidor começa fechado, só para o seu PC. Ele abre para a sua rede quando você manda.",
+      "Na primeira vez que você hospeda, o Windows pede permissão para o firewall. A regra vale só para redes locais e VPNs.",
+      "O programa não manda dados seus para o projeto. Ele consulta o GitHub para saber se há versão nova e só fala com outros PCs quando você hospeda, procura ou entra no jogo de alguém."
+    ],
+    "link": "Segurança e como funciona"
+  },
+  "faq": {
+    "title": "Antes de baixar",
+    "items": [
+      [
+        "O jogo vem junto?",
+        "Não. Você precisa ter o Resident Evil Re:Verse no PC, pela Steam ou em uma pasta."
+      ],
+      [
+        "É pago?",
+        "Não. O RE:NASCIDO é gratuito e não tem fins lucrativos."
+      ],
+      [
+        "Dá para jogar com amigos de outra cidade?",
+        "Dá, se todos estiverem na mesma rede do Radmin VPN ou de outra VPN. Não existe servidor público nem busca por jogadores desconhecidos."
+      ],
+      [
+        "O Windows mostrou um aviso. E agora?",
+        "O Windows avisa porque o programa não tem uma assinatura digital paga. Baixe só pela página do projeto. Se o antivírus acusar o arquivo, não libere: abra uma issue no GitHub."
+      ]
+    ],
+    "link": "Ver todas as perguntas"
+  },
+  "download": {
+    "title": "A delegacia reabriu.",
+    "text": "É um arquivo só, para quem hospeda e para quem entra. Ele se instala na sua conta do Windows, sem pedir administrador.",
+    "needs": "Para jogar, você precisa de:",
+    "items": [
+      "Windows 10 ou 11, de 64 bits",
+      "Resident Evil Re:Verse já no PC",
+      "Uma rede em comum, só para jogar com amigos"
+    ],
+    "button": "Baixar o RE:NASCIDO",
+    "version": "versão {number}",
+    "guide": "Ver o passo a passo",
+    "code": "Ver o código no GitHub"
+  },
+  "passage": {
+    "title": "Três medalhas abrem a passagem.",
+    "medals": [
+      [
+        "Leão: os bots.",
+        "Não ter com quem jogar não é mais problema."
+      ],
+      [
+        "Unicórnio: os amigos.",
+        "Eles acham o seu servidor na rede e pedem para entrar."
+      ],
+      [
+        "Donzela: o servidor.",
+        "Ele roda no seu PC e abre quando você manda."
+      ]
+    ],
+    "open": "A passagem abriu."
+  },
+  "explore": {
+    "title": "Veja o launcher de perto",
+    "lead": "Ele roda aqui no computador da recepção. No seu PC, é um programa só.",
+    "label": "Detalhes do launcher",
+    "previous": "Detalhe anterior",
+    "next": "Próximo detalhe",
+    "close": "Fechar detalhe",
+    "choose": "Escolher",
+    "leave": "Fechar",
+    "of": "{n} de {total}",
+    "caption": "Telas do RE:NASCIDO, com nomes de exemplo. Imagens do jogo: Capcom.",
+    "items": {
+      "host": [
+        "Hospedar para amigos",
+        "Você abre o servidor, e quem quer jogar pede para entrar. Só entra quem você aceitar. Por padrão, cada pessoa só precisa ser aceita uma vez.",
+        "Tela Hospedar para amigos, com Dani pedindo para entrar e os botões Aceitar e Recusar."
+      ],
+      "bots": [
+        "Jogar com bots",
+        "De 1 a 5 bots, em quatro dificuldades prontas. Na Personalizada, são 33 ajustes, com uma lista só para a criatura.",
+        "Tela Jogar com bots, com a dificuldade Personalizada e os ajustes dos bots."
+      ],
+      "join": [
+        "Entrar no jogo de um amigo",
+        "A lista mostra os servidores abertos na sua rede. Escolha um e peça para entrar. O jogo abre sozinho quando o pedido for aceito.",
+        "Lista de servidores na rede, com o servidor de Ana aberto."
+      ],
+      "panel": [
+        "Painel F8",
+        "Aperte F8 e o painel abre por cima da partida. Aceite um amigo, mude a dificuldade ou feche o servidor. O jogo não pausa.",
+        "Painel do RE:NASCIDO aberto sobre uma partida, com o pedido de Dani para entrar."
+      ],
+      "friends": [
+        "Amigos",
+        "Mostra quem você conhece e quem está com o servidor aberto agora. Você decide quem entra direto, quem pergunta antes e quem fica bloqueado.",
+        "Tela Amigos, com as pessoas conhecidas e quem está bloqueado."
+      ],
+      "test": [
+        "Testar tudo",
+        "Confere o jogo, o visual, o servidor, a rede e o painel neste PC, e o firewall quando há uma rede para abrir. Depois diz o que falta.",
+        "Resultado de Testar tudo, com todos os itens certos."
+      ],
+      "achievements": [
+        "Conquistas",
+        "Veja as 12 conquistas do jogo. Ganhe jogando ou libere as que quiser. Na Steam, isso muda o seu perfil, que os seus amigos podem ver, e o launcher pergunta antes.",
+        "Tela Conquistas, com a lista de conquistas do jogo."
+      ],
+      "pass": [
+        "Passe Premium e pacotes",
+        "Libera a parte Premium do Passe de Batalha e os 8 pacotes de visuais que eram vendidos à parte. As duas opções vêm ligadas, e cada uma pode ser desligada.",
+        "Opções, aba Jogo, com Liberar o Passe Premium e Liberar todos os pacotes ligados."
+      ],
+      "source": [
+        "Origem do jogo",
+        "Steam, se o seu Re:Verse está lá. Externo, se ele está em uma pasta do seu PC. Dá para trocar depois, nas Opções.",
+        "Opções, aba Jogo, com a Origem do jogo em Steam."
+      ]
+    }
+  },
+  "highlights": {
+    "title": "Comece pelo essencial",
+    "region": "Destaques do RE:NASCIDO",
+    "previous": "Destaque anterior",
+    "next": "Próximo destaque",
+    "pause": "Pausar os destaques",
+    "play": "Continuar os destaques",
+    "go": "Ir para o destaque {n}: {name}",
+    "caption": "Trechos de uma partida e telas do RE:NASCIDO, com nomes de exemplo. Imagens do jogo: Capcom.",
+    "items": {
+      "bots": [
+        "Bots",
+        "Ninguém por perto? De 1 a 5 bots entram na partida.",
+        "Partida com bots na delegacia: uma criatura avança sobre o jogador."
+      ],
+      "friends": [
+        "Amigos",
+        "Seu amigo aparece na lista. Normalmente, ninguém digita IP.",
+        "Telas do launcher: Ana aparece na lista de servidores, Dani pede para entrar e é aceito."
+      ],
+      "f8": [
+        "Painel F8",
+        "Aceite um amigo ou mude a dificuldade sem sair da partida.",
+        "Demonstração do painel do RE:NASCIDO aberto sobre uma partida, com os botões Aceitar Dani e Recusar Dani."
+      ],
+      "program": [
+        "Um programa só",
+        "Instalar, hospedar, entrar e atualizar ficam no mesmo lugar.",
+        "Telas do launcher em sequência: menu, Jogar com bots, Hospedar para amigos, Amigos e Opções."
+      ],
+      "languages": [
+        "Três idiomas",
+        "Português, inglês e espanhol, trocados na hora.",
+        "Menu do launcher passando de português para inglês e espanhol."
+      ],
+      "code": [
+        "Código aberto",
+        "É grátis, e o código é aberto. Qualquer pessoa pode ler e conferir.",
+        "Trecho do código do RE:NASCIDO que define a personalidade dos bots."
+      ]
+    }
+  },
+  "numbers": {
+    "title": "O RE:NASCIDO em números",
+    "items": {
+      "bots": [
+        "bots, no máximo, em cada partida",
+        "Escolha de 1 a 5. Eles vêm em quatro dificuldades prontas: Fácil, Médio, Difícil e Pesadelo."
+      ],
+      "characters": [
+        "personagens para os bots",
+        "Escolha um para cada bot ou deixe no aleatório."
+      ],
+      "settings": [
+        "ajustes na dificuldade Personalizada",
+        "São 22 para o bot humano, 7 para a criatura que ele vira e 4 que valem para os dois."
+      ],
+      "achievements": [
+        "conquistas do jogo em uma lista",
+        "Ganhe jogando ou libere as que quiser. Na Steam, isso muda o seu perfil, e o launcher pergunta antes."
+      ],
+      "languages": [
+        "idiomas, trocados na hora",
+        "A troca vale também para o painel F8, que abre por cima do jogo."
+      ],
+      "ips": [
+        "IPs para digitar, normalmente",
+        "O servidor do seu amigo aparece na lista, com o nome dele. Se a lista ficar vazia, dá para digitar o endereço."
+      ]
+    },
+    "open": "Aberto",
+    "groups": [
+      "Humano",
+      "BOW",
+      "Os dois"
+    ]
+  },
+  "statement": {
+    "lines": {
+      "off": "O servidor oficial foi desligado. O jogo continuou no seu PC, sem ninguém do outro lado.",
+      "on": "Agora o servidor é o seu PC. Quem entra é quem você chamar.",
+      "end": "Feito por fãs, de graça e com código aberto. Para a luz não apagar de novo."
+    },
+    "notes": [
+      "o servidor caiu em junho",
+      "tem alguém aí?",
+      "a luz voltou",
+      "siga até o portão",
+      "esperei a noite toda"
+    ]
+  },
+  "compare": {
+    "title": "Do silêncio à partida",
+    "text": "Arraste a linha para acender a sala.",
+    "before": "Sem o servidor oficial",
+    "after": "Com o RE:NASCIDO",
+    "label": "Comparar sem o servidor oficial e com o RE:NASCIDO",
+    "value": "{n}% da imagem com o RE:NASCIDO",
+    "connecting": "Conectando ao servidor",
+    "dead": "Sem resposta",
+    "since": "Última resposta: junho de 2025",
+    "illustration": "Ilustração",
+    "alt": "Partida de verdade: uma criatura com o corpo em brasa avança sobre o jogador, em um corredor destruído.",
+    "caption": "O lado escuro é uma ilustração nossa, não uma tela do jogo. O lado aceso é uma partida de verdade. Imagens do jogo: Capcom."
+  }
+}

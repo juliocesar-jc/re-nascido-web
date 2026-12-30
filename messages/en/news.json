@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "title": "What's new: what changed in each version",
+    "description": "What is new, what changed and what was fixed in each version of RE:NASCIDO, and how an update reaches your PC."
+  },
+  "title": "What's new",
+  "lead": "What changed in the launcher, version by version. The newest one is always at the top of the board.",
+  "jump": "How an update reaches you",
+  "filters": {
+    "label": "Show on the board",
+    "all": "All",
+    "new": "New",
+    "changed": "Changed",
+    "fixed": "Fixed",
+    "shown": "{n, plural, one {# note on the board} other {# notes on the board}}"
+  },
+  "version": "Version",
+  "release": "See {number} on GitHub",
+  "before": "What happened",
+  "now": "How it is now",
+  "v1-0-0": {
+    "text": [
+      "The first final version of RE:NASCIDO.",
+      "If you are on a test version, the launcher offers you this one by itself."
+    ],
+    "new": {
+      "weapons": {
+        "title": "Bots use the special weapons",
+        "text": [
+          "They go for the launchers that turn up on the map about a minute into the match, carry them in hand, fire the single round from the right distance and go back to their own gun.",
+          "When you pick one up, one or two bots get the same one. Now and then, a bot comes back to life with one. This goes for every difficulty: the higher it is, the more often and the sooner it happens."
+        ],
+        "alt": "A match with bots: the player aims at Bot 1, and the weapon menu in the middle shows a rocket launcher with a single round.",
+        "caption": "A match with bots, with the game in Portuguese. In the weapon menu, in the middle, the player's rocket launcher and its single round. Game image: Capcom."
+      },
+      "custom": {
+        "title": "Custom in two lists: Human and BOW",
+        "text": [
+          "The creature now has settings of its own: ability use, blows in a row, rest, speed, reaction and memory.",
+          "Special weapons, capsules, items, dodges, reload and grudge have new settings too. The same goes for how many bots go after one target and how much they prefer players. That makes 33 in all."
+        ],
+        "switch": "Show settings of",
+        "options": [
+          "Human",
+          "BOW"
+        ],
+        "alts": [
+          "Options, Bots tab: Custom difficulty with the list of Human settings, such as Missed shots and Shots per second.",
+          "Options, Bots tab: Custom difficulty with the list of BOW settings, such as Blows in a row and Speed."
+        ],
+        "caption": "Options, Bots tab. Game image: Capcom."
+      },
+      "training": {
+        "title": "Something to fight for on Tutorial and Training area",
+        "text": [
+          "The game puts no special weapons on these two maps. Now, in matches with bots, everyone starts there with a special weapon and 1 or 2 virus capsules, bots included.",
+          "In later lives, each one spawns with 0, 1 or 2 capsules and may spawn with a special weapon. Never with nothing two lives in a row."
+        ]
+      },
+      "pass": {
+        "title": "Premium Pass and packs, each with its own option",
+        "text": [
+          "They are right below “Max out the account”. Each one turns on and off separately. Both are on by default, as before."
+        ]
+      },
+      "duration": {
+        "title": "Match duration with friends too",
+        "text": [
+          "Whoever opens the server picks one of ten durations, from 1 to 30 minutes, and can change it with the server open. It applies from the next match on.",
+          "In a Passcode Match, it applies when you are the one who creates the room."
+        ],
+        "alt": "The Host for friends screen: three people on the server and, below them, the Duration row at 5 minutes.",
+        "caption": "Host for friends. The duration is under “Your match”. Game image: Capcom."
+      },
+      "panel": {
+        "title": "Difficulty and every map in the F8 panel",
+        "text": [
+          "The difficulty changes at once, even in the middle of a match, with nothing to restart. Custom is on the list, and its settings are kept while you try the others. A change made in the launcher also applies at once.",
+          "The maps are the same as in the launcher, including Tutorial and Training area. Changing the map restarts the server and leaves the match, and the panel asks first."
+        ],
+        "alt": "The RE:NASCIDO panel open over a match, with the rows Bots, Map, Duration and Difficulty.",
+        "caption": "The F8 panel during a match with bots. Game image: Capcom."
+      }
+    },
+    "changed": {
+      "levels": {
+        "title": "Easy, Medium and Hard are easier",
+        "text": [
+          "Bots take longer to react, miss more, attack in shorter sequences, use fewer abilities and get fewer virus capsules. On Easy, they also gang up on you less.",
+          "Nightmare has not changed. Anyone using one of the other three moves to the new numbers automatically. Custom stays as it is."
+        ],
+        "table": {
+          "caption": "Where each level stands now",
+          "head": [
+            "Setting",
+            "Easy",
+            "Medium",
+            "Hard",
+            "Nightmare"
+          ],
+          "rows": [
+            [
+              "Reaction time",
+              "1 s",
+              "0.65 s",
+              "0.33 s",
+              "0.22 s"
+            ],
+            [
+              "Missed shots",
+              "58%",
+              "28%",
+              "7%",
+              "3%"
+            ],
+            [
+              "Shots per burst, at most",
+              "5",
+              "8",
+              "10",
+              "11"
+            ],
+            [
+              "Ability use",
+              "15%",
+              "45%",
+              "75%",
+              "100%"
+            ],
+            [
+              "Capsule chance",
+              "10%",
+              "40%",
+              "45%",
+              "75%"
+            ],
+            [
+              "Bots on one target",
+              "1",
+              "2",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      },
+      "countdown": {
+        "title": "Bots wait for the countdown",
+        "text": [
+          "They stand still, without aiming or using abilities, until the round starts. Just like you."
+        ]
+      },
+      "size": {
+        "title": "Smaller download",
+        "figure": [
+          "18.5 MB",
+          "11 MB"
+        ],
+        "text": [
+          "The program went from 18.5 MB to about 11 MB, with nothing left out."
+        ]
+      },
+      "look": {
+        "title": "The look is built on your PC",
+        "text": [
+          "The program comes only with the RE:NASCIDO logo and phrases. It builds the rest of the look from your own game, during setup, in less than a second.",
+          "What you see in the game is the same. If you already had the look, you get the new one the first time you open the game."
+        ],
+        "alt": "Results screen of the game with three characters and the RE:NASCIDO logo at the top.",
+        "caption": "One of the results screens, with the RE:NASCIDO logo. The game in the picture is in Portuguese. Game image: Capcom."
+      },
+      "maps": {
+        "title": "The bot maps are built on your PC",
+        "text": [
+          "They come from your own game too, the first time the server starts. It takes less than a second."
+        ]
+      },
+      "less": {
+        "title": "What comes in the program",
+        "text": [
+          "The background images of the launcher and the bot maps come from your own game. They are not in the program.",
+          "The program still includes a recorded network match, the numbers the game uses to recognize objects and each character's equipment. Bots need them to join the match."
+        ]
+      },
+      "finals": {
+        "title": "Final versions only",
+        "text": [
+          "Test versions no longer show up as an update, for anyone."
+        ]
+      },
+      "plain": {
+        "title": "Tutorial and Training area as plain maps",
+        "text": [
+          "Pick one of them for a match, and the messages, the missions and the dummies stay out. So does the tutorial's lock that kept a player's creature from aiming and attacking.",
+          "The game's own tutorial and training, in its menu, have not changed."
+        ]
+      },
+      "library": {
+        "title": "Library up to date",
+        "text": [
+          "The library that reads the game file (klauspost/compress 1.21.0) now has the fix for two known security flaws."
+        ]
+      }
+    },
+    "fixed": [
+      {
+        "title": "The match",
+        "items": [
+          [
+            "With another duration chosen, the clock showed 5 minutes and the match ended early, or the clock stopped at the start.",
+            "It counts down from the chosen time, on everyone's screen."
+          ],
+          [
+            "If a bot lost messages from the game at the start of the round, it never said it was ready, and time did not move for anyone.",
+            "The bot asks again for what it lost, the others cover for it, and the server holds more messages when they all arrive at once."
+          ],
+          [
+            "Anyone who spawned far away had nobody around, especially in the police station. The game chooses where each one spawns.",
+            "One or two bots, the nearest ones that are not in a fight, go all the way to whoever is alone on their side of the map."
+          ]
+        ]
+      },
+      {
+        "title": "The bots",
+        "items": [
+          [
+            "A bot that was hit or dying, or a creature in the middle of an execution, could jump many meters, even off the map, and take its victim along.",
+            "It no longer happens."
+          ],
+          [
+            "A hard blow could throw a bot onto a ledge or behind a rail. It stayed there, standing still, and so did whoever was after it.",
+            "It walks back. Bots leave a target alone when there is no way to it, and give up sooner on an item they cannot reach."
+          ],
+          [
+            "Human bots walked even while stunned or on the floor.",
+            "They stay put until they are up again, just like you."
+          ],
+          [
+            "A bot with two virus capsules stood still over a third one, because it did not count those it had been given.",
+            "It counts them all."
+          ],
+          [
+            "On Medium, a bot aimed at you without firing: the pause between two bursts could last over two seconds.",
+            "The pause lasts about one second at most."
+          ],
+          [
+            "On Easy, bots were always rolling.",
+            "They dodge far less."
+          ],
+          [
+            "Almost all bots told the game that they had Claire's gun.",
+            "Each one tells it the gun it really carries."
+          ],
+          [
+            "A bot with no health left kept walking while it turned into a creature.",
+            "The body stays where it fell, and the creature only starts to play when its first animation is over, just like yours."
+          ],
+          [
+            "Creatures kept hitting someone who had already died.",
+            "A bot knows at once when a creature has died and goes for another target. It leaves a fallen victim much sooner, does not go back to the body and does not attack the spot where someone is coming back."
+          ]
+        ]
+      },
+      {
+        "title": "The launcher and the look",
+        "items": [
+          [
+            "Now and then, an option you had just changed went back to what it was, and the next change saved it that way.",
+            "The option stays the way you left it."
+          ],
+          [
+            "On the results screens, a piece of the scenery appeared out of place around the logo.",
+            "The logo is applied directly on top of your game's image."
+          ]
+        ]
+      }
+    ]
+  },
+  "updates": {
+    "title": "How an update reaches you",
+    "intro": "The launcher looks for it. You decide when to update.",
+    "steps": [
+      "Each time it opens, the launcher asks GitHub if there is a new version. To ask right away, go to Options, System tab, <b>Check for updates</b> row.",
+      "If there is one, it tells you and shows two buttons: <b>Update now</b> and <b>Later</b>.",
+      "With <b>Update now</b>, it downloads the file from GitHub, compares it with what was published and only then opens the new version. The game has to be closed."
+    ],
+    "alt": "Options, System tab: the Check for updates row shows the installed version, 1.0.0.",
+    "caption": "Options, System tab. The Check for updates row shows the installed version.",
+    "notes": [
+      "Only final versions are offered, and the launcher never goes back to an older one.",
+      "To play together, you and your friends need the same version.",
+      "The request carries nothing about you, only the name of the program. GitHub, like any site, sees your IP."
+    ],
+    "link": "What else the program does on your PC"
+  }
+}

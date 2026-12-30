@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "Security and how it works",
+    "description": "Where RE:NASCIDO sends and receives data, on which ports, everything it changes on your PC, how to undo it, and how to check the file and the code."
+  },
+  "title": "See everything it does on your PC",
+  "lead": "RE:NASCIDO is a free, open source fan project. This page shows the paths it uses, what it changes, how to undo it and how to check all of it yourself.",
+  "jump": {
+    "label": "On this page",
+    "paths": "The paths",
+    "changes": "The changes",
+    "know": "What to know first",
+    "check": "How to check"
+  },
+  "paths": {
+    "title": "What is connected at each moment",
+    "intro": "Pick a situation. The drawing lights up the paths in use and shuts the other doors. Then pick a number to see what goes through it.",
+    "situation": "Situation",
+    "path": "Paths in the drawing",
+    "shut": "What stays closed",
+    "state": {
+      "on": "In use",
+      "idle": "Not in use now",
+      "closed": "Closed"
+    },
+    "places": {
+      "pc": "Your PC",
+      "launcher": "Launcher",
+      "panel": "Panel",
+      "server": "Local server",
+      "game": "Game",
+      "firewall": "Windows Firewall",
+      "network": "VPN or home network",
+      "friends": "Friends' PCs"
+    },
+    "situations": {
+      "open": [
+        "Launcher just opened",
+        "The server starts off. The launcher asks GitHub one question: is there a new version?",
+        "Every port to the network. TCP 5090 exists only inside the PC. It lets a second copy of the program show the window that is already open."
+      ],
+      "bots": [
+        "Playing with bots",
+        "The game talks to a server that runs on your own PC. No other PC takes part.",
+        "Every port to the network. The server only answers this PC."
+      ],
+      "friends": [
+        "Open to friends",
+        "The server also answers the network you chose. Only people you accepted can connect.",
+        "The way in for anyone outside your network. The firewall rule only lets in local networks and the address ranges that VPNs use."
+      ],
+      "joined": [
+        "In a friend's game",
+        "The server on this PC is turned off. Your game talks to the PC of whoever hosts, Ana's in this example.",
+        "Your own server. Joining someone's game does not create a firewall rule."
+      ],
+      "update": [
+        "Checking for updates",
+        "The launcher asks the project's page on GitHub. It does this when it opens and when you click Check for updates.",
+        "Every port to the network. The game has to be closed before an update."
+      ]
+    },
+    "items": {
+      "steam": {
+        "name": "Launcher, Steam and game",
+        "via": "No port. It is a command inside the PC",
+        "off": "This path is only used to open the game.",
+        "on": {
+          "all": "Steam opens the game with the address of the server on this PC. The address is for that one time only and is not saved in Steam. With the External source, the launcher opens the game directly.",
+          "joined": "Steam opens the game with the address of the host's PC. The address is for that one time only and is not saved in Steam. With the External source, the launcher opens the game directly."
+        }
+      },
+      "panel": {
+        "name": "F8 panel and game",
+        "via": "No port. It is one window over another",
+        "off": "The panel only shows while the game is open.",
+        "on": {
+          "bots": "The panel is a window of the launcher over the game. None of it goes inside the game. To notice the F8 key, the program uses a keyboard feature of Windows, only while the game is open, and does not record the other keys.",
+          "friends": "The panel is a window of the launcher over the game. There you accept or refuse whoever asks to join and see who is on the server.",
+          "joined": "The panel is a window of the launcher over the game. On a friend's server it only shows the room password, if there is one. It cannot change the match."
+        }
+      },
+      "memory": {
+        "name": "RE:NASCIDO and the game's memory",
+        "via": "No port. It reads and adjusts inside the PC",
+        "off": "With the game closed there is nothing to read or adjust.",
+        "on": {
+          "all": "The server reads positions, health, items and the match clock, because the bots need them. The program also makes up to four kinds of change, listed in the table on this page. Closing the game undoes them all.",
+          "joined": "With the server on this PC off, the players' positions are not read here. The changes for the Premium Pass, the packs and the maps still apply, and so does the one for the intro, if you turned it on. Closing the game undoes them all."
+        }
+      },
+      "server": {
+        "name": "Game and local server",
+        "via": "TCP 5080 and UDP 5070, inside the PC only",
+        "off": "The server on this PC is off.",
+        "on": {
+          "bots": "The login, the rooms and the match with the bots go through here. The server only answers this PC, so nobody on the network can reach it.",
+          "friends": "Your own game still talks to the server inside the PC, as it does with bots. Friends use path 7."
+        }
+      },
+      "github": {
+        "name": "Launcher and GitHub",
+        "via": "HTTPS, outgoing only",
+        "off": "The launcher only asks GitHub when it opens or when you check for updates.",
+        "on": {
+          "open": "The launcher asks for the project's list of versions. It sends nothing about you, only the name RE-⁠NASCIDO. Like any site, GitHub sees your IP address.",
+          "update": "If there is a new version, the file is only downloaded after you click Update now. The launcher compares its SHA-256 with the one published on GitHub and only opens the file if they match."
+        }
+      },
+      "door": {
+        "name": "Search and request to join",
+        "via": "TCP 5071 and UDP 5071",
+        "off": "This PC does not answer anyone on the network here.",
+        "on": {
+          "friends": "Friends ask the network who has a server open, and your PC answers with your name. Each request to join arrives signed with that person's key. You accept or refuse.",
+          "joined": "The search only runs while the Join a friend's game or Friends page is open. Once you are accepted, the launcher confirms from time to time that you are still there and receives the room password, if there is one."
+        }
+      },
+      "friends": {
+        "name": "Server and friends' PCs",
+        "via": "TCP 5080 and UDP 5070, local networks and VPNs only",
+        "off": "No other PC can reach your server.",
+        "on": {
+          "friends": "The login and the rooms use TCP 5080, without encryption. The match uses UDP 5070, encrypted with DTLS 1.2. The server hangs up on anyone who was not accepted."
+        }
+      },
+      "remote": {
+        "name": "Your game and a friend's server",
+        "via": "TCP 5080 and UDP 5070, on the host's PC",
+        "off": "Your game is not talking to anyone's server.",
+        "on": {
+          "joined": "The login and the rooms use TCP 5080, without encryption. The match uses UDP 5070, encrypted with DTLS 1.2. Your name and your address on that network stay in the host's logs."
+        }
+      }
+    },
+    "note": "The drawing shows what RE:NASCIDO does. Connections that Steam, the VPN or the game itself may make on their own are not in it."
+  },
+  "entry": {
+    "title": "Three locks before anyone gets in",
+    "intro": "The server always starts closed, even if you left it open last time. When you open it, each person has to pass these three locks.",
+    "items": [
+      [
+        "The network you chose",
+        "For other PCs, the server answers at one address only: the one on the VPN or on the home network. The home network is never chosen for you."
+      ],
+      [
+        "Your yes",
+        "Each person has a key of their own, made by the launcher. Copying someone's name or address does not let anyone in."
+      ],
+      [
+        "Windows Firewall",
+        "The rule covers this program only, and only local networks and VPNs. With the firewall off, the server does not open to friends."
+      ]
+    ],
+    "note": "Whoever you accept joins directly from then on. Someone who got on your list by hosting you stays on Asks first. To change that, open the Friends page and choose Joins directly, Asks first or Blocked.",
+    "alt": "The Host for friends page of the launcher, with Dani asking to join and the Accept and Refuse buttons.",
+    "caption": "The Host for friends page, with example names. Game image: Capcom."
+  },
+  "changes": {
+    "title": "Everything that changes on the PC",
+    "intro": "No original game file is changed. The program installs itself in your Windows account, without asking for administrator rights.",
+    "head": [
+      "What",
+      "Where",
+      "Why and when",
+      "How to undo it"
+    ],
+    "groups": [
+      {
+        "name": "The program",
+        "rows": [
+          [
+            "Program, settings, data and logs",
+            "<c>%LOCALAPPDATA%\\Programs\\RE-Nascido</c>",
+            "This is where the program lives. It takes about 12 MB, plus the logs, which grow with use.",
+            "Goes away with Remove RE:NASCIDO."
+          ],
+          [
+            "Two shortcuts",
+            "Desktop and Start menu",
+            "To open the program.",
+            "Go away when you remove the program."
+          ],
+          [
+            "Two entries in the Windows registry",
+            "<c>HKCU\\Software\\RE-NASCIDO</c> and the Installed apps list",
+            "So that Windows can list the program and remove it. In your account only.",
+            "Go away when you remove the program."
+          ]
+        ]
+      },
+      {
+        "name": "The game folder",
+        "rows": [
+          [
+            "One new file next to the originals",
+            "<c>re_chunk_000.pak.patch_001.pak</c>",
+            "Holds the look, the Premium Pass and the 8 packs. It is built on your PC from your own game and takes about 22 MB with everything on. If another mod already uses that name, the program leaves it alone.",
+            "In Options, Game tab, turn off the look, the Pass and the packs. The file goes away the next time the game opens from the launcher, or when you remove the program."
+          ],
+          [
+            "One note",
+            "<c>RE-NASCIDO-visual.txt</c>",
+            "Says that the file above belongs to RE:NASCIDO and what is in it.",
+            "Goes away with it."
+          ],
+          [
+            "A list of achievements",
+            "<c>steam_settings\\achievements.json</c>",
+            "External source only, if the steam_settings folder already exists and has no list.",
+            "Goes away when you remove the program."
+          ],
+          [
+            "One line added to a settings file",
+            "<c>steam_settings\\configs.overlay.ini</c>",
+            "External source only, if the file already exists. It keeps two windows from announcing the same achievement. A copy of the earlier file stays beside it.",
+            "Removing the program puts the earlier file back."
+          ]
+        ]
+      },
+      {
+        "name": "Your progress in the game",
+        "rows": [
+          [
+            "Points, level, items and RE Coins",
+            "The game's saved progress",
+            "Only if you choose Max out the account. All of your progress is kept first, in the conta-guardada folder.",
+            "Click Restore my progress. What you played after that is lost."
+          ],
+          [
+            "Achievements",
+            "Your Steam profile or, with the External source, the saved progress",
+            "With Steam, only after you confirm. With the External source, the launcher keeps the lists of achievements the same and may write one into the progress without asking, with the game closed.",
+            "You can lock them again on the Achievements page. On Steam, the date is lost."
+          ]
+        ]
+      },
+      {
+        "name": "The memory of the open game",
+        "note": "Each change is only made if that part of the game is, byte by byte, the one the program knows. None of it is saved to disk.",
+        "rows": [
+          [
+            "Premium Pass and packs",
+            "2 instructions of the game",
+            "Keeps the game from wiping the Pass and the packs when it goes back to the title screen. Applies to every game opened while the launcher runs.",
+            "Close the game."
+          ],
+          [
+            "Opening logos",
+            "2 bytes",
+            "Only with Skip the game's intro on.",
+            "Close the game."
+          ],
+          [
+            "Match duration",
+            "1 number",
+            "Only while the server on this PC runs with a duration other than the default.",
+            "Goes back when the server stops."
+          ],
+          [
+            "Messages and missions of the Tutorial and the Training area",
+            "3 bytes",
+            "So that both places work as plain maps. Applies during a match, on every PC with the launcher open.",
+            "Goes back outside a match."
+          ]
+        ]
+      },
+      {
+        "name": "Windows and Steam",
+        "rows": [
+          [
+            "Two firewall rules",
+            "TCP 5080 and 5071, UDP 5070 and 5071",
+            "So that friends can reach the server. They are made the first time you host, and Windows asks for your permission as administrator.",
+            "Options, System, Advanced, Remove rules. They also go away when you remove the program."
+          ],
+          [
+            "An old address taken out of Steam",
+            "<c>localconfig.vdf</c>",
+            "Only if a test version left an address in the game's launch options. Steam is closed with your permission.",
+            "A copy of the earlier file stays beside it, ending in <c>.antes-do-RE-NASCIDO</c>."
+          ]
+        ]
+      }
+    ]
+  },
+  "remove": {
+    "title": "What goes and what stays after removing",
+    "intro": "Use Options, System, Remove RE:NASCIDO, or the Installed apps list in Windows. The game has to be closed.",
+    "goes": "Goes away, in this order",
+    "goesItems": [
+      "The server closes. If you ever hosted, the firewall rules go too, and Windows asks for your permission. If you say no, nothing is removed.",
+      "The RE:NASCIDO file and its note leave the game folder. The look, the Premium Pass and the 8 packs go with them.",
+      "With the External source, our list of achievements goes and the earlier settings file comes back.",
+      "The shortcuts, the registry entries and the program's folder are deleted, with the logs of your matches."
+    ],
+    "stays": "Stays on the PC",
+    "staysItems": [
+      "Your progress in the game, as it is at that moment. A maxed out account stays maxed out. If you want the earlier one, click Restore my progress before you remove the program.",
+      "The achievements already unlocked.",
+      "The conta-guardada folder, with your earlier progress, if you ever maxed out the account. It stays inside the program's folder.",
+      "A temporary copy of the program, in the Windows temporary folder. It is what deletes the main folder.",
+      "The copy of the Steam file, if one was ever made."
+    ]
+  },
+  "never": {
+    "title": "What it does not do",
+    "items": [
+      "It does not change any original game file.",
+      "It does not start with Windows.",
+      "It does not open the server to the network unless you say so.",
+      "It does not send your data to the project.",
+      "It does not record the keys you press.",
+      "It does not change your Steam profile without asking."
+    ]
+  },
+  "know": {
+    "title": "What to know before you use it",
+    "items": [
+      [
+        "It keeps logs on your PC",
+        "They hold names, network addresses, times and the positions of the players in past matches. Whoever hosts also keeps those of their friends. Steam tickets and tokens are left out. If you ask for help, do not post the whole log."
+      ],
+      [
+        "Part of the traffic is not encrypted",
+        "Between the PCs, the login, the rooms and the requests to join travel without encryption. The match is encrypted. Use a network where you trust the people on it."
+      ],
+      [
+        "The server is the host's PC",
+        "Whoever joins sees the address of that PC on the network, and the host sees the address of whoever joins. If the host leaves, the match ends for everyone."
+      ],
+      [
+        "Without Windows Firewall, it does not open",
+        "If the firewall is off on any network, the server refuses to open to friends. Playing with bots still works."
+      ],
+      [
+        "The file has no digital signature",
+        "That is why Windows may show the notice “Windows protected your PC”. If the file came from the project's page, check its SHA-256 before you open it. If it came from anywhere else, delete it."
+      ],
+      [
+        "An antivirus may flag the file",
+        "It has happened with test versions and it may happen again. We cannot promise otherwise. If it does, do not allow the file or create an exception. Open an issue and say which program flagged it."
+      ]
+    ]
+  },
+  "check": {
+    "title": "Check it yourself",
+    "intro": "The SHA-256 is a number worked out from the whole file. If a single byte changes, the number changes. It shows whether your file is the same one the project published. It does not prove that the program has no flaws: that is what the open code is for.",
+    "hash": "SHA-256 of RE-NASCIDO.exe {version}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyHash": "Copy the SHA-256",
+    "copyCommand": "Copy the command",
+    "copyFail": "Select and copy",
+    "here": "Check it here",
+    "hereText": "Choose the file you downloaded. The number is worked out in this browser, and the file does not leave your device.",
+    "pick": "Choose the file",
+    "working": "Working it out…",
+    "same": "Same as the published one. {name} is the file of version {version}.",
+    "different": "Different from the published one. {name} is not the RE-NASCIDO.exe of version {version}. If you expected that version, delete the file and download it again from the project's page.",
+    "big": "{name} is too large to be RE-NASCIDO.exe. Choose the file you downloaded.",
+    "fail": "The browser could not read the file. Use the PowerShell command.",
+    "windows": "Check it in Windows",
+    "windowsText": "Open PowerShell in the folder of the file, run this command and compare the result with the number above. Upper and lower case make no difference.",
+    "release": "Version {version} page on GitHub"
+  },
+  "code": {
+    "title": "Read the code",
+    "intro": "What this page says about the program is in the code of version {version}. These are the parts that matter most for security.",
+    "items": {
+      "keeper": "The changes in the game's memory",
+      "tracker": "What the program reads from the open game",
+      "firewall": "The firewall rules",
+      "door": "How a friend finds the server and asks to join",
+      "update": "The question to GitHub and the check of the new file",
+      "setup": "What goes into the game folder and what comes out",
+      "privacy": "What is left out of the logs",
+      "build": "How to build the program from the code"
+    },
+    "all": "Full code of version {version}",
+    "license": "MIT license",
+    "licenseText": "The MIT license lets anyone read, copy and change the code. It comes with no warranty."
+  },
+  "test": {
+    "title": "Test your PC",
+    "text": "In the launcher, open Options, System, Run tests. It shows the state of the game, the server, the network and the firewall. It only sees this PC and fixes nothing.",
+    "alt": "Result of Run tests, with Game, RE:NASCIDO look, Server address, Server, Network, Windows Firewall and In-game panel without problems.",
+    "caption": "Result of Run tests with everything in order."
+  },
+  "report": {
+    "title": "If you find a security flaw",
+    "text": "Open an issue on GitHub and ask for a contact before you give the details. Issues are public, and a flaw described there can put other people at risk before it is fixed.",
+    "logs": "Do not paste whole logs, because they hold names and network addresses.",
+    "link": "Open the project's issues",
+    "help": "See troubleshooting",
+    "legal": "Read the legal notice and privacy"
+  }
+}

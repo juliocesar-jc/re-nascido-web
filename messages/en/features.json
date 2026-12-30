@@ -1,0 +1,789 @@
+{
+  "meta": {
+    "title": "Launcher features, screen by screen",
+    "description": "Everything RE:NASCIDO 1.0.0 does, with pictures of the program: bots and their 33 settings, matches with friends, the F8 panel, Premium Pass, achievements and more."
+  },
+  "title": "The launcher, screen by screen",
+  "lead": "Everything RE:NASCIDO 1.0.0 does, with pictures of the program itself. Each part says what the option changes, what its default is, and what it does not do.",
+  "index": {
+    "label": "Features on this page",
+    "names": {
+      "menu": "Main menu",
+      "bots": "Play with bots",
+      "difficulty": "Difficulty",
+      "custom": "Custom",
+      "host": "Host",
+      "join": "Join",
+      "password": "Password room",
+      "friends": "Friends",
+      "panel": "F8 panel",
+      "look": "Look",
+      "source": "Game source",
+      "account": "Maxed account",
+      "pass": "Pass and packs",
+      "achievements": "Achievements",
+      "test": "Run tests",
+      "controller": "Keys, controller",
+      "languages": "Languages",
+      "update": "Updates"
+    }
+  },
+  "caption": "Screens of RE:NASCIDO 1.0.0, with example names. Game images: Capcom.",
+  "alts": {
+    "menu": "RE:NASCIDO main menu, with Play with bots, Host for friends, Join a friend's game, Friends, Options and Quit. In the corner, the name Ana and the state Ready to play.",
+    "setup": "Get the game ready screen, with Your name, Game source and Get ready and continue.",
+    "request": "Host for friends screen, with Dani asking to join and the Accept and Refuse buttons.",
+    "host": "Host for friends screen, with Beto and Caio searching for a match and Dani in the game menu.",
+    "join": "Join a friend's game screen, with Ana's server open and Eva's room with 3 of 6 people.",
+    "friends": "Friends screen, with Beto, Caio and Dani under People you know and Gabi under Blocked.",
+    "overlay-bots": "F8 panel over a match with bots, showing Bots, Map, Duration and Difficulty.",
+    "overlay-friends": "F8 panel over a match, with the notice that Dani wants to join and the options Accept Dani and Refuse Dani.",
+    "f8-guest": "F8 panel on Ana's server, with only Back to the game and Open RE:NASCIDO.",
+    "options-game": "Options, Game tab, with the source, the look, the intro and the Account and unlocks section.",
+    "achievements": "Achievements screen, with 5 of 12 unlocked.",
+    "options-system": "Options, System tab, with the language, the tests, the in-game panel and the program.",
+    "test-everything": "Result of Run tests: All good, with game, look, address, server, network, firewall and panel in order.",
+    "advanced": "Advanced screen, with Who hosts, Game content and the options for the server and the shortcut.",
+    "play-ready": "Play with bots screen, with Bots, Difficulty, Map, Duration, Names and characters, and Open the game.",
+    "host-closed": "Host for friends screen before it opens, with the Radmin VPN network, Friends, and Open server and play.",
+    "host-room": "Host for friends screen with the room password, 4821Q, and Beto, Caio and Dani in the room.",
+    "friend": "Beto's page, with Nickname, When they want to join, Remove from the server and Remove from the list.",
+    "options-bots-who": "Options, Bots tab, with the behavior and the name and character of each bot."
+  },
+  "menu": {
+    "title": "One short menu for everything",
+    "intro": "The launcher is a single program, and everything starts from this menu. The right corner shows your name and a heart monitor that tells the state of the server.",
+    "items": [
+      [
+        "Play with bots",
+        "Starts the server on this PC only and opens the game.",
+        "bots"
+      ],
+      [
+        "Host for friends",
+        "Opens your match to whoever is on the same network as you.",
+        "host"
+      ],
+      [
+        "Join a friend's game",
+        "Shows who has a server open on your network.",
+        "join"
+      ],
+      [
+        "Friends",
+        "People you know, who is hosting and who is blocked.",
+        "friends"
+      ],
+      [
+        "Options",
+        "The game, the bots, the language, the F8 panel and the tests.",
+        "look"
+      ],
+      [
+        "Stop server",
+        "Only appears while the server is on and closed to friends.",
+        ""
+      ],
+      [
+        "Quit",
+        "Closes the program and stops the server. If friends are on it, or the game is open, it asks first.",
+        ""
+      ]
+    ]
+  },
+  "setup": {
+    "title": "The first time",
+    "intro": "The Get the game ready screen appears only once. After that, everything on it is in Options.",
+    "rows": [
+      [
+        "Your name",
+        "up to 16 characters",
+        "The name your friends see in the server list and in the game."
+      ],
+      [
+        "Game source",
+        "default: Steam",
+        "Tells whether the game is on Steam or in a folder on the PC. If it is not on Steam, the launcher looks in the usual folders. <source>See what changes in each case</source>."
+      ],
+      [
+        "Get ready and continue",
+        "",
+        "Puts the RE:NASCIDO look in the game, saves your choices and goes on to the menu."
+      ]
+    ]
+  },
+  "bots": {
+    "title": "Play with bots",
+    "intro": "From 1 to 5 bots join you in the Standard Match. They walk the map, aim, shoot, reload, dodge, use abilities and go for herbs, ammo and virus capsules.",
+    "rows": [
+      [
+        "Bots",
+        "default: 5",
+        "How many bots play with you. With the server already on, a new number only takes effect after the server restarts."
+      ],
+      [
+        "Difficulty",
+        "default: Hard",
+        "Four ready-made levels and one that you build. It applies at once, even in the middle of a match. <difficulty>Compare the levels</difficulty>."
+      ],
+      [
+        "Map",
+        "default: Random",
+        "Raccoon City Police Dept., Baker House, Village, Tutorial, Training area or Random. The program itself warns that map selection is experimental. Tutorial and Training area have no special weapons lying around, so everyone starts with one."
+      ],
+      [
+        "Duration",
+        "default: 5 minutes",
+        "1, 2, 3, 4, 5, 7, 10, 15, 20 or 30 minutes. The game clock counts down from the time you chose, from the next match on."
+      ],
+      [
+        "Open the game",
+        "",
+        "Starts the server on this PC only and opens the game. Once inside, go to Standard Match > Start Matchmaking."
+      ],
+      [
+        "Names and characters",
+        "in Options, Bots tab",
+        "Each bot has its own name and character: Leon, Claire, Hunk, Jill, Ada, Chris, Umber Eyes, Canine, Lobo, Night Howl or Tundra. If you do not choose, it is random."
+      ]
+    ],
+    "more": "Behavior, on the same tab",
+    "list": [
+      "<b>Shoot.</b> On by default. Without it, the bots only move and dodge.",
+      "<b>Shoot while moving.</b> On by default: they change position between one burst and the next. Without it, they stand still during a gunfight.",
+      "<b>Infinite ammo.</b> Off by default. With it, the bots never need to reload.",
+      "<b>Become creature on death.</b> On by default. With no capsules, the bot comes back as a Fat Molded. With one, Hunter, Jack or Lycan. With two, Super Tyrant or Nemesis."
+    ]
+  },
+  "difficulty": {
+    "title": "The bot test bench",
+    "intro": "Pick a level and see the numbers the program uses for it. In the launcher or in the F8 panel, the change applies at once and does not restart the server."
+  },
+  "bench": {
+    "level": "Difficulty",
+    "levels": [
+      "Easy",
+      "Medium",
+      "Hard",
+      "Nightmare"
+    ],
+    "custom": "Custom",
+    "sentence": "The bot sees you and waits <b>{react} s</b>. It fires up to <b>{burst} shots</b>, {fire} per second. It stops for <b>{pause} s</b> and starts again.<sr> In 6 seconds, {total} shots.</sr>",
+    "shots": "shots in 6 seconds",
+    "sees": "sees you",
+    "plain": "{name}",
+    "ofCreature": "{name} (BOW)",
+    "names": {
+      "brains": "Intelligence",
+      "hunt": "Preference for players",
+      "gang": "Bots on one target",
+      "grudge": "Grudge",
+      "miss": "Missed shots",
+      "spread": "Aim spread",
+      "fire": "Shots per second",
+      "burst": "Shots per burst",
+      "pause": "Burst pause",
+      "reload": "Reload at",
+      "range": "Range",
+      "react": "Reaction time",
+      "track": "Aim tracking",
+      "lead": "Target lead",
+      "memory": "Target memory",
+      "speed": "Run speed",
+      "aim": "Aim speed",
+      "near": "Min distance",
+      "far": "Max distance",
+      "roll": "Dodge chance",
+      "dodge": "Time between dodges",
+      "evade": "Creature dodge",
+      "skill": "Ability use",
+      "arms": "Special weapon chance",
+      "capsules": "Capsule chance",
+      "items": "Item search",
+      "bowSkill": "Ability use",
+      "bowThink": "Wait between abilities",
+      "bowCombo": "Blows in a row",
+      "bowRest": "Rest between combos",
+      "bowSpeed": "Speed",
+      "bowReact": "Reaction time",
+      "bowMemory": "Target memory"
+    },
+    "about": {
+      "brains": "How much the bot thinks like an experienced player: it flanks, waits for the right moment, retreats when hurt and chains abilities. It also reacts faster and lands more of the hard shots.",
+      "hunt": "The higher the number, the more it prefers people over other bots. At zero, it makes no difference. Below zero, it prefers bots.",
+      "gang": "How many bots can go after the same target at once.",
+      "grudge": "How angry each death makes the bot at whoever killed it. It looks for that person more and aims better at them.",
+      "miss": "Share of bursts that the bot misses on purpose.",
+      "spread": "How far from the target the shots of the other bursts may go.",
+      "fire": "How fast the shots of a burst come out.",
+      "burst": "Each burst has between half of this number and all of it.",
+      "pause": "The shortest pause between two bursts. The longest reaches 2.5 times this.",
+      "reload": "How many shots are left when it uses a pause to reload. At zero, only when empty.",
+      "range": "How far away it shoots from.",
+      "react": "Time before it opens fire on someone it has just seen. It may take up to 0.4 s more.",
+      "track": "How fast the aim follows a target.",
+      "lead": "How much it makes up for the movement of the target.",
+      "memory": "How long it stays alert after losing sight of someone.",
+      "speed": "How fast the bot runs.",
+      "aim": "It has no effect in version 1.0.0. The slider is in the program, but the bots do not use this number.",
+      "near": "The closest it likes to be.",
+      "far": "The farthest it likes to be. It is always at least 1 m above the minimum.",
+      "roll": "Chance of rolling when someone aims at it.",
+      "dodge": "Time between one dodge and the next.",
+      "evade": "Chance of rolling away when a creature gets very close.",
+      "skill": "How readily it uses the abilities of its character.",
+      "arms": "Chance of getting a special weapon in each life. At the Police Dept., Baker House and Village, only after the first one shows up on the map.",
+      "capsules": "Chance of getting a virus capsule in each life. With more capsules, the creature is stronger.",
+      "items": "How far it goes for herbs and ammo. It always goes for capsules and special weapons.",
+      "bowSkill": "How readily the creature uses its abilities.",
+      "bowThink": "How long it takes, on average, to use an ability that is ready.",
+      "bowCombo": "How many blows it lands before it rests.",
+      "bowRest": "How long it rests after a combo. That is your chance to run or hit back.",
+      "bowSpeed": "100% is the creature's speed in the game.",
+      "bowReact": "How long it takes to react. In the ready-made levels, it is zero.",
+      "bowMemory": "How long it still looks for someone who went out of sight."
+    },
+    "lists": "Lists of settings",
+    "groups": {
+      "both": "Both sides",
+      "human": "Human",
+      "bow": "BOW"
+    },
+    "ready": "Using the numbers of {level}. Move a setting to switch to Custom.",
+    "own": "Custom, starting from {level}.",
+    "reset": "Back to the numbers of {level}",
+    "alts": [
+      "Options, Bots tab, with the Custom difficulty and the Human settings.",
+      "Options, Bots tab, with the Custom difficulty and the BOW settings."
+    ]
+  },
+  "benchNote": "The drawing uses only the numbers, at the fastest pace they allow. In a match the bot also walks, reloads, loses sight of you and has a mood of its own. The marks under each scale are the four ready-made levels.",
+  "table": {
+    "open": "Table of the 33 settings, level by level",
+    "setting": "Setting"
+  },
+  "custom": {
+    "title": "Custom: 33 settings",
+    "intro": "It begins as a copy of the level in use. There are 4 settings that always apply, 22 for the human bot and 7 for the BOW, the creature it comes back as. All the lists apply at the same time.",
+    "try": "Move the sliders and the bench above follows. This is a demonstration: nothing here goes to your PC."
+  },
+  "host": {
+    "title": "Host for friends",
+    "intro": "The server lives on your PC. It starts closed, opens when you say so and closes with the launcher. A match holds up to 6, people and bots together.",
+    "rows": [
+      [
+        "Network",
+        "default: the VPN that is on",
+        "Where your friends find you. Everyone must be on the same network: Radmin VPN, another VPN that connects the PCs, or the home network. The home network is never chosen for you."
+      ],
+      [
+        "Open server and play",
+        "",
+        "Opens the server and the game at once. The first time, Windows asks for permission for the firewall rule. With Windows Firewall off, the server does not open to friends."
+      ],
+      [
+        "Want to join",
+        "",
+        "Each request becomes a line with Accept and Refuse. Whoever you accept joins directly from then on, without asking again."
+      ],
+      [
+        "Everyone in Standard Match",
+        "",
+        "In the game, everyone goes to Standard Match > Start Matchmaking. No password needed. The match starts when you and every friend with the game open are searching. Whoever takes more than 1 minute waits for the next one."
+      ],
+      [
+        "Who's here",
+        "",
+        "Shows where each friend is: In game menu, Searching for a match, In room, In match or No response."
+      ],
+      [
+        "Duration",
+        "default: 5 minutes",
+        "The same ten choices as in matches with bots. It applies to the matches you are in."
+      ],
+      [
+        "Fill the Standard Match with bots",
+        "default: Off",
+        "Bots take the seats that are left, and no friend is left out because of them. You can change it with the server open. A match that has already begun does not change."
+      ],
+      [
+        "Close for friends",
+        "",
+        "Ends the match for everyone. The list of people you accepted is kept."
+      ]
+    ],
+    "link": "Playing with friends, step by step"
+  },
+  "join": {
+    "title": "Join a friend's game",
+    "intro": "The screen shows the servers open on your network, by the host's name. Normally, nobody types an address.",
+    "rows": [
+      [
+        "Open",
+        "",
+        "Choose the server to ask to join, with your game closed. Once the request is accepted, the game opens by itself, already on the right server."
+      ],
+      [
+        "Room open, 3 of 6",
+        "",
+        "This friend has a password room open. The number shows how many people are already in it."
+      ],
+      [
+        "Waiting for Ana to let you in",
+        "up to 15 minutes",
+        "The request stays up while you wait, and you can cancel it."
+      ],
+      [
+        "Other version",
+        "",
+        "Your versions of RE:NASCIDO do not work together. Update both to play together."
+      ],
+      [
+        "Type the address",
+        "",
+        "This field only appears when the search finds nobody in 8 seconds, or when no VPN is on."
+      ]
+    ]
+  },
+  "password": {
+    "title": "Password room",
+    "intro": "It is optional, for those who want to choose the map or the teams. The room is created inside the game, in Passcode Match.",
+    "rows": [
+      [
+        "People only",
+        "",
+        "Bots never join, whatever is on in the launcher. It takes at least 2 people, and the owner starts once everyone else is ready."
+      ],
+      [
+        "The password shows up by itself",
+        "",
+        "It is four digits and one letter. It appears in the launcher and in the F8 panel of the host and of every friend who was accepted. Nobody else gets it."
+      ],
+      [
+        "Ctrl+V types the password",
+        "",
+        "In the game, your friend goes to Passcode Match > Join Room, clicks the box and presses Ctrl+V. The game does not accept pasted text, so RE:NASCIDO types it. With the panel key disabled, this does not work."
+      ],
+      [
+        "15 minutes of waiting",
+        "",
+        "That is how long an idle room lasts before the game closes it. The launcher's Duration only applies there if the host created the room."
+      ]
+    ]
+  },
+  "friends": {
+    "title": "Friends",
+    "intro": "The list fills itself with the people you accepted and the people who let you in. It holds up to 200.",
+    "rows": [
+      [
+        "People you know",
+        "",
+        "Each person, with the last day they were seen. Whoever has a server open, or is playing on yours, moves up to On the network now."
+      ],
+      [
+        "Nickname",
+        "up to 16 characters",
+        "Changes the person's name in your launcher only. Nobody else sees it."
+      ],
+      [
+        "When they want to join",
+        "",
+        "Joins directly, Asks first or Blocked. People you accepted are set to Joins directly. People who let you in begin at Asks first."
+      ],
+      [
+        "Blocked",
+        "",
+        "The person cannot join, and their requests are refused without telling you."
+      ],
+      [
+        "Remove from the server",
+        "",
+        "Takes the person out now, but they stay on the list and can ask again after 30 seconds."
+      ],
+      [
+        "Remove from the list",
+        "",
+        "Next time, that person has to ask to join again."
+      ]
+    ]
+  },
+  "panel": {
+    "title": "The F8 panel, over the game",
+    "intro": "F8 opens and closes it. On a controller, hold View + Menu for half a second. The game does not pause, so open it somewhere safe.",
+    "caption": "The panel over a match, with example names. Game images: Capcom.",
+    "rows": [
+      [
+        "Difficulty",
+        "applies at once",
+        "The four levels and Custom, with no restart, even in the middle of a match. The numbers of Custom are changed in the launcher. With friends, this line only appears while the bots are on."
+      ],
+      [
+        "Bots, Map and Duration",
+        "restarts the server",
+        "Only when you play with bots, without friends. Choose and confirm with Apply changes. The server restarts and you leave the match. The panel asks first."
+      ],
+      [
+        "Stop server",
+        "asks first",
+        "Ends the match. With the server open to friends, the line is Close for friends, and the match ends for everyone."
+      ],
+      [
+        "Accept or Refuse",
+        "applies at once",
+        "A friend's request becomes the first two lines of the panel. Above them you see where each person is."
+      ],
+      [
+        "Fill Standard Match with bots",
+        "from the next match",
+        "Turns the bots on or off in the seats that are left. The match in progress does not change."
+      ],
+      [
+        "Type the password in the game",
+        "only with a room open",
+        "The panel types the password into the game's box, or copies it for you to send to a friend."
+      ],
+      [
+        "On a friend's server",
+        "",
+        "The panel only has Back to the game, Open RE:NASCIDO and, if there is a room, its password. Nothing about the match can be changed there."
+      ]
+    ],
+    "note": "The panel is a window of the launcher over the game. It does not show in exclusive fullscreen: in that case, use a borderless window. <trouble>What to do if F8 does not open</trouble>."
+  },
+  "look": {
+    "title": "RE:NASCIDO look",
+    "intro": "Swaps the logo and the menu inside the game. It only changes how the game looks: the match stays the same.",
+    "rows": [
+      [
+        "RE:NASCIDO look",
+        "default: On",
+        "Changes the title logo, 4 loading screens, 3 results screens and a few texts. The texts only change with the game in English or Portuguese. Close the game before turning it on or off."
+      ],
+      [
+        "Skip the game's intro",
+        "default: Off",
+        "Goes past the logos and the notice by itself and reaches the menu. It only acts while the game is in front."
+      ]
+    ],
+    "note": "The images are built on your PC, from your own game, and go into a new file. If another mod is already in its place, RE:NASCIDO leaves it alone, and the look, the Premium Pass and the packs stay out."
+  },
+  "source": {
+    "title": "Game source",
+    "intro": "The game does not come with RE:NASCIDO. You need to have Resident Evil Re:Verse, and this option says where it is. You can change it later, with the game closed.",
+    "rows": [
+      [
+        "Steam",
+        "default",
+        "The launcher finds the game in your library and opens it through Steam. The achievements are the ones on your profile. If the game is not installed, there is a button to Steam's own install page."
+      ],
+      [
+        "External",
+        "",
+        "For a game that is in a folder on the PC, outside Steam. It is the folder with the file re_chunk_000.pak. Network folders are refused."
+      ]
+    ],
+    "more": "What changes with External",
+    "list": [
+      "Achievements stay on this PC only, and RE:NASCIDO is the one that announces them.",
+      "Run tests does not check the version of the game.",
+      "If the folder already has a configuration in steam_settings, the launcher may add one line and a list of achievements to it. The original file is kept and comes back when you remove the program."
+    ]
+  },
+  "account": {
+    "title": "Max out the account",
+    "intro": "It is optional and off by default. The program asks first, and the game must be closed.",
+    "rows": [
+      [
+        "Max out the account",
+        "off by default",
+        "The Battle Pass goes to level 120 and the points go to 999,999. Every item in the save is unlocked, and each RE Coin goes to its last level. While it is on, the points go back to 999,999 every time the game opens."
+      ],
+      [
+        "Restore my progress",
+        "",
+        "Your earlier progress is kept, and this option brings it back. What you played after that is lost."
+      ]
+    ],
+    "more": "Before you decide",
+    "list": [
+      "The achievement for Battle Pass level 10 is unlocked too. With Steam as the source, it shows on your profile and stays there, even if you go back to the old progress.",
+      "Removing the program does not undo a maxed out account. If you want the old progress, choose Restore my progress before removing."
+    ]
+  },
+  "pass": {
+    "title": "Premium Pass and packs",
+    "intro": "These are two separate options, and both are on by default. Each change takes effect the next time the game opens through the launcher.",
+    "rows": [
+      [
+        "Unlock the Premium Pass",
+        "default: On",
+        "Unlocks the Premium side of the Battle Pass. Your level does not change."
+      ],
+      [
+        "Unlock all packs",
+        "default: On",
+        "Unlocks the 8 costume packs that were sold separately. When off, they stay locked."
+      ]
+    ],
+    "note": "Both leave the game when you remove RE:NASCIDO. <security>What the program changes on your PC</security>."
+  },
+  "achievements": {
+    "title": "Achievements",
+    "intro": "The game's 12 achievements, with what each one asks for. You can earn them by playing, unlock them here or lock them again.",
+    "rows": [
+      [
+        "Unlock all",
+        "",
+        "Unlocks the missing ones at once. The game must be closed."
+      ],
+      [
+        "One by one",
+        "",
+        "Set each line to Unlocked or Locked. Nothing changes until you choose Apply changes."
+      ],
+      [
+        "With Steam as the source",
+        "",
+        "These are the achievements on your profile, which your friends can see. Steam must be open, and the program asks first. The ones you lock lose the date they were earned."
+      ],
+      [
+        "With External as the source",
+        "",
+        "Nothing leaves the PC. When you earn an achievement by playing, its name shows in the corner of the screen, with a sound. You can turn this notice off in Notify in game when unlocked."
+      ]
+    ],
+    "open": "How to earn each of the 12",
+    "list": [
+      [
+        "Raccoon City Survival Squad",
+        "Finish first once with each: Chris, Jill, Leon, Claire, Ada and Hunk."
+      ],
+      [
+        "Mmmonster Kill",
+        "Get a streak of 5 kills."
+      ],
+      [
+        "Knock 'em Dead",
+        "Get 10 kills in one match."
+      ],
+      [
+        "You're Gonna Regret That",
+        "Take revenge as a creature twice in one match."
+      ],
+      [
+        "I Only Like the Creatures",
+        "Die as a human 5 times in one match."
+      ],
+      [
+        "A Rising Challenger",
+        "Reach level 10 of the Battle Pass."
+      ],
+      [
+        "High Hopes for This One",
+        "Finish the tutorial."
+      ],
+      [
+        "Newbie No More",
+        "Reach an MMR of 1,300."
+      ],
+      [
+        "Officer in Training",
+        "Finish in the top 3 at the R.P.D."
+      ],
+      [
+        "Mold Buster",
+        "Finish in the top 3 at the Baker House."
+      ],
+      [
+        "Finishing the Job",
+        "Defeat a player with a creature's finishing move."
+      ],
+      [
+        "Hee-Hee-Hee Thank You!",
+        "Spend 10,000 RP."
+      ]
+    ]
+  },
+  "test": {
+    "title": "Run tests",
+    "intro": "A button in Options, System tab, checks what the launcher needs to work. Each line comes out as fine, a warning or a problem. The test fixes nothing, and it only sees this PC, never your friend's.",
+    "rows": [
+      [
+        "Game",
+        "",
+        "Whether the game is on the PC and in the tested version. With Steam as the source, also whether Steam is installed and open."
+      ],
+      [
+        "RE:NASCIDO look",
+        "",
+        "Whether the look is in the game."
+      ],
+      [
+        "Server address",
+        "",
+        "Whether Steam still points the game to another server."
+      ],
+      [
+        "Server",
+        "",
+        "Whether it answers. If it is off, it is turned on for a moment, on this PC only, and off again."
+      ],
+      [
+        "Network and Windows Firewall",
+        "",
+        "Whether a VPN is on, which you only need to play with friends, and whether the firewall has RE:NASCIDO's permission. The firewall is only checked when there is a network to open on. While you host for friends, one more line says whether the server is open."
+      ],
+      [
+        "In-game panel",
+        "",
+        "The panel key, or why it does not work."
+      ]
+    ],
+    "note": "If the game does not open, the launcher runs this test by itself and shows only what failed. <trouble>Troubleshooting</trouble>."
+  },
+  "controller": {
+    "title": "Keys and controller",
+    "intro": "The launcher and the F8 panel work with a keyboard, a mouse or an XInput controller, the standard of Xbox controllers.",
+    "rows": [
+      [
+        "Key",
+        "default: F8",
+        "The key that opens the panel in the game: F5 to F11, or Disabled."
+      ],
+      [
+        "Controller buttons",
+        "default: View + Menu",
+        "Hold both together for half a second. The other choice is L3 + R3, or Disabled."
+      ],
+      [
+        "Show quick notifications in game",
+        "default: On",
+        "Short notices at the top of the game, such as when a friend wants to join."
+      ],
+      [
+        "Preview",
+        "",
+        "Shows the panel right away, in the corner of the screen. Esc closes it."
+      ]
+    ],
+    "keys": {
+      "title": "Keys in the launcher",
+      "head": [
+        "Action",
+        "Keyboard and mouse",
+        "Controller"
+      ],
+      "rows": [
+        [
+          "Move",
+          "Arrows or WASD, mouse",
+          "D-pad or left stick"
+        ],
+        [
+          "Confirm",
+          "Enter or Space, click",
+          "A"
+        ],
+        [
+          "Back",
+          "Esc or Backspace, right click",
+          "B"
+        ],
+        [
+          "Change tab",
+          "Q and E",
+          "LB and RB"
+        ],
+        [
+          "Restart the server, when a change needs it",
+          "R",
+          "X"
+        ],
+        [
+          "Copy the room password",
+          "C",
+          "None"
+        ]
+      ]
+    }
+  },
+  "languages": {
+    "title": "Three languages",
+    "intro": "Portuguese, English and Spanish, in the launcher and in the F8 panel.",
+    "rows": [
+      [
+        "Language",
+        "default: Windows language",
+        "Changes at once, without reopening the program. If Windows is not in Portuguese or Spanish, the launcher starts in English."
+      ]
+    ],
+    "speak": "See the same screen in another language",
+    "names": {
+      "pt": "Português",
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "update": {
+    "title": "Updates, advanced and removal",
+    "intro": "When it opens, the launcher checks the project's page on GitHub and tells you if there is a new version. Only final versions are offered.",
+    "rows": [
+      [
+        "Check for updates",
+        "",
+        "Checks whenever you want. If you accept the update, the file is downloaded from GitHub, compared with what was published and only then opened. The game must be closed."
+      ],
+      [
+        "Report a bug",
+        "",
+        "Opens the <issues>project's issues page</issues> on GitHub in your browser."
+      ],
+      [
+        "About",
+        "",
+        "What the project is, where it comes from, the legal text and the address of its page."
+      ],
+      [
+        "Remove RE:NASCIDO",
+        "",
+        "Takes the look, the Premium Pass and the packs out of the game, and the firewall rule, the shortcuts and the program off the PC. Your progress and your achievements stay as they are. <security>What goes and what stays</security>."
+      ]
+    ],
+    "advanced": {
+      "title": "Advanced",
+      "intro": "What almost nobody needs to touch.",
+      "rows": [
+        [
+          "Who hosts",
+          "default: You",
+          "Recorded bot replays a recorded match, with 1 bot."
+        ],
+        [
+          "Game content",
+          "default: Update 3.5",
+          "Which characters the game shows. With content newer than 3.5, the game says that another version exists and drops the connection."
+        ],
+        [
+          "Start the server only",
+          "",
+          "Starts the server without opening the game."
+        ],
+        [
+          "Technical log",
+          "",
+          "What the server recorded, for whoever is helping you. It has names and network addresses: do not paste it whole in a public report."
+        ],
+        [
+          "Remove rules",
+          "",
+          "Removes the firewall rules. It only appears when they exist and the server is closed."
+        ],
+        [
+          "Remove shortcut",
+          "",
+          "Removes the program's shortcut, or creates it again."
+        ]
+      ]
+    }
+  }
+}
