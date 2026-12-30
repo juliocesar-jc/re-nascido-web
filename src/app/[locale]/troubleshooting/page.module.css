@@ -1,0 +1,47 @@
+/* the screen of the test runs into the page: its own lines go on to the right, and each one ends in the sheet that treats it */
+.tests { position: relative; margin: 0; container-type: inline-size; }
+.tests > div:first-child { margin: 0; }
+.tests > div:first-child :is(button, img) { mix-blend-mode: screen; }
+.tests > div:first-child button::after { content: none; }
+.sheets p { color: var(--t70); font: 400 max(16px, calc(16.4 * var(--u)))/1.3 var(--ui); }
+.sheets li { border-bottom: 1px solid var(--line-thin); }
+.sheets span { display: block; color: var(--t70); font: 400 15px/1.2 var(--ui); }
+.sheets a { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--t89); font-weight: 500; }
+.sheets a::after { content: ''; flex: none; width: .45em; height: .45em; border: solid currentColor; border-width: 1.4px 1.4px 0 0; rotate: 45deg; transition: translate .2s var(--ease); }
+.sheets a:hover { color: #fff; }
+.sheets a:hover::after { translate: 4px 0; }
+.limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px calc(34 * var(--u)); margin-top: calc(30 * var(--u)); padding-top: calc(18 * var(--u)); border-top: 1px solid var(--line); font-size: max(16px, calc(16.5 * var(--u))); line-height: 1.45; }
+
+/* the picture is 2276 wide and 830 high; its seven lines are 90.7 apart, from 175.5 down */
+@media (min-width: 1000px) {
+  .sheets { position: absolute; inset: 0 0 auto 60.5%; }
+  .sheets p { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: calc(-6.4cqw); }
+  .sheets ul { padding-top: 7.71cqw; }
+  .sheets li { height: 3.985cqw; border: 0; }
+  .sheets span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sheets a { height: 100%; padding: .16cqw 4px 0 0; font-size: max(16px, 1.45cqw); white-space: nowrap; }
+}
+@media (max-width: 999px) {
+  /* without the empty side of the screen, to be larger */
+  .tests > div:first-child { --w: 1340 !important; }
+  .sheets { margin-top: 22px; }
+  .sheets li { padding-top: 12px; }
+  .sheets a { min-height: 44px; padding: 6px 0 8px; line-height: 1.35; }
+}
+@media (max-width: 760px) { .limits { grid-template-columns: 1fr; } .limits li + li { padding-top: 12px; border-top: 1px solid var(--line-thin); } }
+
+.report { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: calc(60 * var(--u)); align-items: start; }
+.report h3 { color: var(--t97); font: 400 max(20px, calc(21 * var(--u)))/1.25 var(--ui); }
+.form ul { margin-top: calc(16 * var(--u)); border-top: 1px solid var(--line); }
+.form li { display: flex; align-items: center; min-height: max(48px, calc(50 * var(--u))); padding: 8px 0; border-bottom: 1px solid var(--line-thin); color: var(--t89); font: 400 max(17px, calc(17 * var(--u)))/1.3 var(--title); }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: calc(26 * var(--u)); }
+.notes { display: grid; gap: 12px; }
+.notes h3:not(:first-child) { margin-top: calc(20 * var(--u)); }
+.notes > div { margin-top: 12px; }
+.notes a { color: var(--t97); text-decoration: underline; text-decoration-color: #6b6b6b; text-underline-offset: .22em; }
+@media (max-width: 999px) { .report { grid-template-columns: 1fr; gap: 44px; } }
+@media (max-width: 560px) { .send, .send > * { width: 100%; } }
+
+.password { margin-top: calc(110 * var(--u)); padding-top: calc(44 * var(--u)); border-top: 1px solid var(--line); display: grid; gap: calc(18 * var(--u)); }
+.password h2 { scroll-margin-top: 90px; max-width: 17em; color: var(--t97); font: 400 clamp(30px, min(46 * var(--u), 13vw), 68px)/1.1 var(--title); letter-spacing: -.02em; }
+.password p { max-width: 62ch; color: var(--t80); }

@@ -1,0 +1,41 @@
+.tour { display: grid; }
+.tour > div { min-width: 0; }
+
+/* the window in front of the picture. --r = its proportion */
+.view { position: relative; aspect-ratio: var(--r); overflow: hidden; background: #000; }
+.view::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); transition: box-shadow .25s; }
+.view:hover::after { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); }
+.view:has(> .plane > button:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+.plane { position: absolute; left: 0; top: 0; width: calc(var(--pw) / var(--v) * 100%); aspect-ratio: var(--pw) / var(--ph);
+  transform: translate(calc(var(--x) / var(--pw) * -100%), calc(var(--top) / var(--ph) * -100%)); opacity: 0; visibility: hidden; transition: opacity .4s linear, visibility 0s .4s, transform .9s var(--ease); }
+.plane[data-on] { opacity: 1; visibility: visible; transition: opacity .4s linear, visibility 0s, transform .9s var(--ease); }
+.plane > button { outline: none; }
+.plane > button::after { content: none; }
+.plane > button, .plane > button > img { height: 100%; aspect-ratio: auto; object-fit: fill; }
+/* the lit part: everything around it goes dark */
+.plane > i { position: absolute; left: calc(var(--ax) / var(--pw) * 100%); top: calc(var(--ay) / var(--ph) * 100%); width: calc(var(--aw) / var(--pw) * 100%); height: calc(var(--ah) / var(--ph) * 100%); pointer-events: none;
+  outline: 1px solid rgb(255 255 255 / .62); box-shadow: 0 0 0 200vmax rgb(0 0 0 / .55), 0 0 26px rgb(255 255 255 / .1); opacity: 0; transition: left .7s var(--ease), top .7s var(--ease), width .7s var(--ease), height .7s var(--ease), opacity .4s linear; }
+.plane > i[data-on] { opacity: 1; }
+
+.big { display: none; }
+.still { margin: 4px 0 calc(26 * var(--u)); }
+@media (max-width: 860px) { .still { margin-inline: -24px; } }
+
+@media (min-width: 900px) {
+  .tour { grid-template-columns: minmax(0, 394fr) minmax(0, 488fr); gap: calc(52 * var(--u)); align-items: start; }
+  .big { --r: .93; display: block; position: sticky; top: max(116px, calc(50svh + 40px - 262 * var(--u))); margin-top: var(--lead, calc(74 * var(--u))); }
+  /* a picture shorter than the window stands in its middle */
+  .big > .plane { --top: calc(var(--y) + min(0, (var(--ph) - var(--v) / var(--r)) / 2)); }
+  .tour .still { display: none; }
+}
+@media (min-width: 1180px) { .big { top: max(72px, calc(50svh + 26px - 262 * var(--u))); } }
+
+.speak { padding-top: calc(20 * var(--u)); border-top: 1px solid var(--line-thin); }
+.speak > p { color: var(--t89); }
+.speak > [role='group'] { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 0; border-top: 1px solid var(--line-thin); }
+.speak button { justify-content: center; padding: 0 6px; }
+.speak .still { margin-top: 22px; }
+html[data-motion='paused'] .view :is(.plane, i) { transition: none; }
+
+/* without JavaScript nothing calls the big picture: each part keeps its own */
+@media (scripting: none) { .tour { display: block; } .tour .big { display: none; } .tour .still { display: block; } .speak > [role='group'] { display: none; } }

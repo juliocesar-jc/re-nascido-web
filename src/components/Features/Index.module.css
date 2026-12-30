@@ -1,0 +1,21 @@
+/* a row of tabs under the bar; with room for it, a list at the side */
+.index { position: sticky; z-index: 20; top: 52px; margin-inline: calc(-1 * var(--margin)); background: #000; border-bottom: 1px solid var(--line); }
+.index ol { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-inline: calc(var(--margin) - 14px); }
+.index li { flex: none; }
+.index a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; color: var(--t63); font: 400 15.5px/1.2 var(--ui); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; transition: color .25s; }
+.index a:hover, .index a[aria-current] { color: #fff; }
+.index a:focus-visible { outline-offset: -4px; }
+/* the lit line of the launcher's tabs */
+.index ol::after { content: ''; position: absolute; left: 0; bottom: 0; width: var(--w); height: 2px; translate: var(--x) 0; background: linear-gradient(90deg, transparent, #fff 22% 78%, transparent); box-shadow: 0 0 12px rgb(255 255 255 / .45); opacity: 0; transition: translate .6s var(--ease), width .6s var(--ease), opacity .3s; }
+.index ol[data-on]::after { opacity: 1; }
+@media (max-width: 860px) { .index { margin-inline: -24px; } .index ol { padding-inline: 10px; } }
+
+@media (min-width: 1180px) {
+  .index { top: calc(52px + 5svh); margin: 0; align-self: start; background: none; border: 0; }
+  .index ol { display: block; max-height: calc(95svh - 72px); overflow: hidden auto; padding: 0; box-shadow: inset 1px 0 var(--line-thin); }
+  .index a { min-height: calc(28 * var(--u)); padding: 0 0 0 calc(18 * var(--u)); font-size: max(14px, calc(13.8 * var(--u))); }
+  .index a:focus-visible { outline-offset: -2px; }
+  .index li[data-first]:not(:first-child) { margin-top: calc(13 * var(--u)); }
+  .index ol::after { top: 0; bottom: auto; width: 2px; height: var(--h); translate: 0 var(--y); background: linear-gradient(transparent, #fff 25% 75%, transparent); transition: translate .6s var(--ease), opacity .3s; }
+}
+html[data-motion='paused'] .index :is(a, ol)::after { transition: none; }

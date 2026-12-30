@@ -1,0 +1,12 @@
+.print { justify-self: start; min-height: 48px; padding: 0 20px; color: var(--t97); outline: 1px solid rgb(255 255 255 / .35); outline-offset: -1px; transition: background .2s; }
+.print:hover { background: rgb(255 255 255 / .1); }
+.print:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* without scripts the button has nothing to call: the browser menu prints the same document */
+@media (scripting: none) { .print { display: none; } }
+
+.summary { position: sticky; top: 76px; align-self: start; max-height: calc(100svh - 100px); overflow-y: auto; scrollbar-width: thin; border-top: 1px solid var(--line-thin); }
+.summary a { justify-content: start; align-items: baseline; gap: 12px; min-height: 44px; padding: calc(9 * var(--u)) 14px calc(8 * var(--u)) 10px; font: 400 max(16px, calc(15.2 * var(--u)))/1.28 var(--body); }
+.summary a:hover { color: #fff; }
+.summary a:focus-visible { outline-offset: -3px; }
+.summary span { flex: none; width: 1.9em; text-align: right; font-family: var(--title); letter-spacing: -.04em; }
+@media (max-width: 860px) { .summary { position: static; max-height: none; } .summary a { padding: 12px 0 11px; font-size: 17px; } .summary a[data-on] { padding-inline: 0; } .summary span { width: 1.6em; } }

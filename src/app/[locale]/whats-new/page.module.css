@@ -1,0 +1,12 @@
+/* room for a finger around a thin link */
+.tap { position: relative; }
+.tap::before { content: ''; position: absolute; inset: -8px 0; }
+.updates { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: calc(60 * var(--u)); align-items: start; }
+.updates ol { counter-reset: step; }
+.updates li { counter-increment: step; display: grid; grid-template-columns: calc(38 * var(--u)) 1fr; padding: calc(20 * var(--u)) 0; border-top: 1px solid var(--line); color: var(--t80); }
+.updates li:last-child { border-bottom: 1px solid var(--line); }
+.updates li::before { content: counter(step); color: var(--t97); font: 400 max(20px, calc(22 * var(--u)))/1.2 var(--title); }
+.end { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: calc(30 * var(--u)) calc(60 * var(--u)); align-items: start; margin-top: calc(56 * var(--u)); }
+.end ul { display: grid; gap: .6em; max-width: 64ch; }
+.end > div { display: grid; gap: 22px; justify-items: start; }
+@media (max-width: 860px) { .updates, .end { grid-template-columns: 1fr; gap: 32px; } .updates li { grid-template-columns: 34px 1fr; } }

@@ -1,0 +1,110 @@
+/* the front desk in the dark: wood, a dark with a hole of light, the sheets of paper, and a second, thinner dark over them */
+.room { --ink: #15100a; --paper: #bcaa87; position: relative; isolation: isolate; overflow: clip; scroll-margin-top: 52px; width: 100vw; margin: calc(-40 * var(--u)) calc(50% - 50vw) 0; padding: 0 var(--margin) calc(120 * var(--u)); background: url(/scene/oak-color.webp) 50% 0 / 620px; }
+/* the desk comes out of the dark and goes back into it */
+.room::before, .room::after { content: ''; position: absolute; z-index: 4; inset: 0 0 auto; height: calc(50 * var(--u)); background: linear-gradient(#000, transparent); pointer-events: none; }
+.room::after { inset: auto 0 0; height: calc(118 * var(--u)); background: linear-gradient(transparent, #000 92%); }
+.under, .over { --x: 60%; --y: 46%; --r: clamp(300px, 34vw, 620px); position: sticky; top: 0; height: 100lvh; margin: 0 calc(-1 * var(--margin)) -100lvh; pointer-events: none; will-change: transform; }
+.under { z-index: 0; background: radial-gradient(circle var(--r) at var(--x) var(--y), rgb(0 0 0 / .08), rgb(0 0 0 / .5) 42%, #000 96%); }
+.over { z-index: 2; background: radial-gradient(circle calc(var(--r) * .86) at var(--x) var(--y), rgb(255 210 134 / .16), rgb(255 206 128 / .06) 30%, transparent 42%, rgb(8 5 0 / .2) 70%, rgb(8 5 0 / .33)); }
+/* with a finger the light stays where the eyes are and the sheets go by under it */
+@media (hover: none) {
+  .under, .over { --x: 50%; --y: 45%; }
+  .under { background: radial-gradient(120% 52% at var(--x) var(--y), rgb(0 0 0 / .1), rgb(0 0 0 / .55) 45%, #000); }
+  .over { background: radial-gradient(130% 46% at var(--x) var(--y), rgb(255 210 134 / .16), rgb(255 206 128 / .05) 34%, transparent 48%, rgb(8 5 0 / .38)); }
+}
+/* without movement the whole desk has the same light */
+.room[data-still] .under { background: rgb(0 0 0 / .86); }
+.room[data-still] .over { display: none; }
+
+.columns { display: grid; grid-template-columns: calc(272 * var(--u)) minmax(0, 1fr); gap: calc(62 * var(--u)); align-items: start; padding-top: calc(52 * var(--u)); }
+
+/* ---------- search and index, in the language of the launcher ---------- */
+.side { position: sticky; z-index: 5; top: calc(52px + 34 * var(--u)); padding-top: calc(14 * var(--u)); }
+.search { display: block; }
+.search label { color: var(--t89); font: 400 max(17px, calc(17 * var(--u)))/1.2 var(--ui); }
+.search span { position: relative; display: block; margin-top: 8px; }
+.search input { width: 100%; height: max(48px, calc(46 * var(--u))); padding: 0 80px 0 14px; border: 0; border-radius: 0; outline: 1px solid #757575; outline-offset: -1px; background: rgb(0 0 0 / .72); color: #fff; font: 400 max(17px, calc(17 * var(--u)))/1 var(--body); appearance: none; transition: outline-color .2s; }
+.search input:hover { outline-color: #b5b5b5; }
+.search input:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search button { position: absolute; right: 0; top: 0; height: 100%; min-width: 44px; padding: 0 14px; color: var(--t89); font: 400 16px/1 var(--ui); }
+.search button:hover { color: #fff; }
+.search button:focus-visible { outline-offset: -4px; }
+.search p { margin-top: 10px; color: var(--t70); font: 400 15.5px/1.3 var(--ui); }
+.side nav { margin-top: calc(22 * var(--u)); }
+.side nav a { gap: 14px; padding-inline: 14px; min-height: max(44px, calc(42 * var(--u))); background-color: rgb(0 0 0 / .4); }
+.side nav a:hover { color: #fff; }
+.side nav small { color: var(--t70); font: 400 15.5px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.side nav a[aria-current] { background-color: rgb(0 0 0 / .4); }
+
+/* ---------- sheets ---------- */
+.sheets { display: grid; gap: calc(36 * var(--u)); }
+.sheet { position: relative; padding: calc(38 * var(--u)) calc(46 * var(--u)) calc(34 * var(--u)); }
+.sheet::before, .sheet::after { content: ''; position: absolute; inset: 0; rotate: var(--tilt, -.35deg); }
+.sheet::before { inset: 22px 4px -10px; background: rgb(0 0 0 / .85); filter: blur(20px); }
+/* the paper of the map: its torn edge as a mask, and only its middle as the surface, always larger than the sheet. Some are turned over. */
+.sheet::after { inset: -6px; scale: var(--turn, 1) 1; background: url(/map/paper.webp) var(--at, 10% 8%) / auto max(1450px, 112%) var(--paper); background-blend-mode: screen; box-shadow: inset 0 0 calc(70 * var(--u)) rgb(74 46 8 / .38); mask: url(/map/paper.webp) 0 0 / 100% 100%; }
+.sheet:nth-child(even) { --tilt: .3deg; --turn: -1; margin-inline: calc(14 * var(--u)) calc(-14 * var(--u)); }
+.sheet:nth-child(3n) { --tilt: -.12deg; margin-inline: calc(-8 * var(--u)) calc(8 * var(--u)); }
+.sheet:nth-child(2) { --at: 88% 10%; } .sheet:nth-child(3) { --at: 45% 88%; } .sheet:nth-child(4) { --at: 95% 30%; }
+.sheet:nth-child(5) { --at: 5% 90%; } .sheet:nth-child(6) { --at: 62% 8%; } .sheet:nth-child(7) { --at: 92% 86%; } .sheet:nth-child(8) { --at: 28% 50%; }
+.sheet h2 { position: relative; z-index: 1; padding-bottom: calc(16 * var(--u)); color: var(--ink); font: 400 clamp(25px, calc(30 * var(--u)), 44px)/1.12 var(--title); letter-spacing: -.02em; scroll-margin-top: calc(52px + 60 * var(--u)); outline: none; }
+
+/* ---------- a question ---------- */
+.sheet details { --out: calc(25 * var(--u)); position: relative; z-index: 1; color: var(--ink); scroll-margin-top: calc(52px + 30 * var(--u)); interpolate-size: allow-keywords; }
+.sheet details::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(21 16 10 / .3); }
+.sheet summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: calc(56 * var(--u)); padding: calc(13 * var(--u)) 0; cursor: pointer; list-style: none; }
+.sheet summary::-webkit-details-marker { display: none; }
+.sheet summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+.sheet h3 { font: 400 max(18.5px, calc(19.5 * var(--u)))/1.28 var(--title); letter-spacing: -.02em; text-wrap: pretty; }
+/* a plus that lies down when the answer is open */
+.sheet summary i { position: relative; flex: none; width: 15px; height: 15px; }
+.sheet summary i::before, .sheet summary i::after { content: ''; position: absolute; inset: 6.7px 0 auto; height: 1.6px; background: currentColor; transition: rotate .45s var(--ease); }
+.sheet summary i::after { rotate: 90deg; }
+.sheet details[open] summary i::after { rotate: 0deg; }
+
+/* the open answer comes out of the dark: over the thin dark, on the brightest piece of paper */
+.sheet details[open] { z-index: 3; }
+.sheet details[open]::before { height: auto; inset: 16px calc(4px - var(--out)) -10px; z-index: -1; background: rgb(20 10 0 / .5); filter: blur(14px); }
+.sheet details::after { content: ''; position: absolute; z-index: -1; inset: -4px calc(-1 * var(--out)) -8px; scale: 1 -1; background: url(/map/paper.webp) 55% 8% / auto max(1450px, 112%) #e0cfaa; background-blend-mode: screen; box-shadow: inset 0 0 calc(46 * var(--u)) rgb(120 78 20 / .2); mask: url(/map/paper.webp) 0 0 / 100% 100%; opacity: 0; }
+.sheet details[open]::after { opacity: 1; transition: opacity .35s linear; }
+.sheet li:has(> details[open]) + li > details::before { opacity: 0; }
+.answer { padding: 2px 0 calc(16 * var(--u)); }
+.answer > p { max-width: 62ch; font-size: max(17.5px, calc(18 * var(--u))); line-height: 1.52; }
+.answer > p + p { margin-top: .75em; }
+.answer b { color: inherit; font-weight: 500; }
+.answer p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.answer p a:hover { text-decoration-thickness: 2px; }
+.answer :is(a, button):focus-visible { outline-color: var(--ink); }
+.answer > button { margin-top: calc(20 * var(--u)); }
+.copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 10px; font: 400 16px/1.3 var(--ui); }
+.copy button { min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.copy button:hover { text-decoration-thickness: 2px; }
+
+/* opening unrolls the paper; what closes because another one opened closes at once */
+.sheet details::details-content { block-size: 0; overflow: clip; overflow-clip-margin: 24px; }
+.sheet details[open]::details-content { block-size: auto; }
+.room:not([data-still]) details[open]::details-content { transition: block-size .5s var(--ease), content-visibility .5s allow-discrete; }
+
+.empty { position: relative; z-index: 3; padding: calc(40 * var(--u)) 0 40svh; }
+.empty p { color: var(--t89); font: 400 clamp(22px, calc(26 * var(--u)), 38px)/1.25 var(--title); letter-spacing: -.015em; max-width: 24em; }
+.empty button { margin-top: 18px; min-height: 44px; }
+
+::highlight(found) { background-color: #ffd777; color: #000; }
+
+@media (max-width: 900px) {
+  .room { padding-inline: 24px; }
+  .under, .over { margin-inline: -24px; }
+  .columns, .side { display: contents; }
+  .search { position: relative; z-index: 5; }
+  .side nav { position: sticky; z-index: 5; top: 52px; margin: 20px -24px 18px; background: #000; }
+  .side nav ul { display: flex; overflow-x: auto; padding: 0 12px; scrollbar-width: none; overscroll-behavior-x: contain; border-bottom: 1px solid var(--line); }
+  .side nav a { width: auto; min-height: 48px; padding-inline: 12px; border: 0; white-space: nowrap; }
+  .side nav small { display: none; }
+  .sheet, .sheet:nth-child(n) { margin-inline: -16px; }
+  .sheet { padding: 28px 16px 20px; }
+  .sheet h2, .sheet details { scroll-margin-top: 118px; }
+  .sheet details { --out: 10px; }
+  .sheet summary { min-height: 58px; gap: 18px; }
+}
+@media (scripting: none) { .search, .copy { display: none; } }

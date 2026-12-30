@@ -1,0 +1,125 @@
+/* ---------- the field, drawn as a row of the launcher ---------- */
+.ask { width: 100%; }
+.field { --v: rgb(255 255 255 / .28) 1px, rgb(255 255 255 / .17) 2px, rgb(255 255 255 / .09) 4px, rgb(255 255 255 / .05) 8px, transparent 18px; position: relative; display: flex; align-items: center; height: max(56px, calc(54 * var(--u))); background: rgb(0 0 0 / .62); box-shadow: inset 0 0 0 1.3px rgb(255 255 255 / .34); transition: box-shadow .2s; }
+.field:hover { box-shadow: inset 0 0 0 1.3px rgb(255 255 255 / .6); }
+.field:focus-within { background: linear-gradient(to bottom, var(--v)), linear-gradient(to top, var(--v)), linear-gradient(to right, var(--v)), linear-gradient(to left, var(--v)), rgb(10 11 12 / .8); box-shadow: inset 0 0 0 2px #fff; }
+.field label { flex: none; padding-left: calc(20 * var(--u)); color: var(--t80); font: 400 max(18px, calc(18 * var(--u)))/1.2 var(--ui); }
+.field input { flex: 1; min-width: 0; height: 100%; padding: 0 18px 0 calc(22 * var(--u)); border: 0; background: none; color: #fff; font: 400 max(19px, calc(20 * var(--u)))/1.2 var(--ui); outline: 0; appearance: none; }
+.field input::placeholder { color: var(--t63); opacity: 1; }
+.field input::-webkit-search-cancel-button { display: none; }
+.field button { flex: none; display: grid; place-items: center; width: 52px; height: 100%; color: var(--t80); }
+.field button:hover { color: #fff; }
+.field button:focus-visible { outline-offset: -5px; }
+.ask[data-top] { max-width: calc(560 * var(--u)); margin-top: calc(10 * var(--u)); }
+.see { display: flex; align-items: center; gap: .6em; min-height: 48px; color: var(--t97); font: 400 max(18px, calc(18 * var(--u)))/1 var(--ui); }
+button.see::after { content: ''; width: .42em; height: .42em; margin-top: -.25em; border: solid currentColor; border-width: 0 1.4px 1.4px 0; rotate: 45deg; transition: translate .2s var(--ease); }
+button.see:hover::after { translate: 0 4px; }
+/* what comes under the field at the top must not push the page down */
+.ask[data-top] { min-height: calc(max(56px, 54 * var(--u)) + 48px); }
+
+/* ---------- moments, drawn as the tabs of the launcher ---------- */
+.triage { scroll-margin-top: 80px; }
+.triage input { scroll-margin-top: 84px; }
+.moments { position: relative; display: flex; margin-top: calc(26 * var(--u)); border-bottom: 1.3px solid var(--line); scroll-margin-top: 66px; }
+.moments button { position: relative; flex: 1 1 auto; min-height: 52px; padding: 0 14px; color: var(--t63); font: 400 max(17px, calc(17.5 * var(--u)))/1.1 var(--ui); text-transform: uppercase; white-space: nowrap; transition: color .2s; }
+.moments button + button::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 12px; width: 1px; background: var(--line); }
+.moments button:hover, .moments [aria-pressed='true'] { color: #fff; }
+.moments button::after { content: ''; position: absolute; left: 50%; bottom: -1.3px; width: min(100%, 190px); height: 15px; translate: -50% 0; background: linear-gradient(90deg, transparent, #fff 22%, #fff 78%, transparent) 0 100% / 100% 2px no-repeat, radial-gradient(50% 100% at 50% 100%, rgb(255 255 255 / .3), transparent); opacity: 0; scale: .3 1; transition: opacity .25s, scale .45s var(--ease); }
+.moments [aria-pressed='true']::after { opacity: 1; scale: 1; }
+.moments button:focus-visible { outline-offset: -3px; }
+
+.nothing { display: grid; gap: 16px; padding: calc(34 * var(--u)) 0; color: var(--t89); }
+.nothing q { color: #fff; overflow-wrap: anywhere; }
+.nothing p:last-child { display: flex; flex-wrap: wrap; gap: 14px 30px; }
+
+/* ---------- the list and the sheet ---------- */
+.list { padding-top: calc(14 * var(--u)); }
+.list h3 { font: inherit; scroll-margin-top: 58px; }
+.list h3 button { gap: 18px; padding-block: 10px; }
+.list small { flex: none; color: var(--t63); font: 400 15px/1.2 var(--ui); }
+
+/* room for the bar and for its own row, which is over it */
+.chart { padding: calc(6 * var(--u)) 0 calc(30 * var(--u)); scroll-margin-top: 122px; }
+.chart:not([hidden]) { animation: arrive .4s var(--ease); }
+/* it only gets the focus when a link brings somebody here: the lit row already says where they are */
+.chart:focus { outline: 0; }
+@keyframes arrive { from { opacity: 0; translate: 0 8px; } }
+.name { display: none; }
+.state { display: flex; align-items: center; gap: 14px; min-height: 56px; color: var(--t70); font: 400 max(16px, calc(14.5 * var(--u)))/1 var(--ui); text-transform: uppercase; }
+
+.monitor { flex: none; width: calc(var(--n) * 38 * var(--u)); min-width: calc(var(--n) * 42px); height: auto; overflow: visible; fill: none; stroke-width: 1.7; }
+.monitor { background: linear-gradient(90deg, rgb(255 255 255 / .13) 1px, transparent 1px) 0 0 / calc(100% / var(--n) / 4 - .1px) 100%, linear-gradient(rgb(255 255 255 / .13) 1px, transparent 1px) 0 0 / 100% 33%; }
+.monitor path { stroke: #6d7274; transition: stroke .5s; }
+.monitor path + path { stroke: #eef2f4; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s linear, stroke .5s; }
+.monitor [data-on] path:first-child { stroke: transparent; }
+.monitor [data-on] path + path { stroke-dashoffset: 0; }
+.monitor circle { fill: #fff; filter: drop-shadow(0 0 4px #fff); transition: transform .7s linear; }
+.chart[data-well] .monitor path + path { stroke: #73db8c; }
+.chart[data-well] .state { color: var(--t97); }
+
+.part { display: grid; gap: 6px; padding: calc(16 * var(--u)) 0; border-top: 1px solid var(--line-thin); }
+.part h4 { color: var(--t70); font: 400 max(16px, calc(16 * var(--u)))/1.5 var(--ui); }
+.part p, .part label > span:last-child { max-width: 58ch; color: var(--t89); }
+.part a { color: #fff; text-decoration: underline; text-decoration-color: #7a7a7a; text-underline-offset: .22em; transition: text-decoration-color .2s; }
+.part a:hover { text-decoration-color: #fff; }
+.part b { overflow-wrap: anywhere; }
+.said { padding-left: 16px; border-left: 2px solid rgb(var(--tint) / .7); font-family: var(--ui); font-size: max(17.5px, calc(18 * var(--u))); line-height: 1.35; }
+.said + .said { margin-top: 12px; }
+
+.chart li + li { margin-top: calc(6 * var(--u)); }
+.chart label { display: flex; align-items: flex-start; gap: 16px; padding: 6px 0; cursor: pointer; }
+.chart label > span:last-child { padding-top: 5px; transition: color .3s; }
+.chart label:has(:checked) > span:last-child { color: var(--t70); }
+.box { --b: max(36px, calc(31 * var(--u))); position: relative; flex: none; width: var(--b); height: var(--b); }
+.box input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; cursor: pointer; box-shadow: inset 0 0 0 1.3px rgb(255 255 255 / .4); transition: background .2s, box-shadow .2s; }
+.chart label:hover .box input { box-shadow: inset 0 0 0 1.3px #fff; }
+.box input:checked { background: #e8ecee; }
+.box input::after { content: ''; position: absolute; left: 25%; top: 30%; width: 47%; height: 25%; border: solid #000; border-width: 0 0 2.2px 2.2px; rotate: -45deg; opacity: 0; }
+.box input:checked::after { opacity: 1; }
+.box i { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 3px; color: var(--t97); font: 400 calc(var(--b) * .56)/1 var(--title); pointer-events: none; }
+.box input:checked + i { opacity: 0; }
+
+.shot { margin-top: calc(18 * var(--u)); }
+.shot button { aspect-ratio: var(--w) / var(--h); overflow: hidden; }
+.shot button img { width: calc(100% * 2560 / var(--w)); max-width: none; height: auto; aspect-ratio: 16 / 9; translate: calc(-100% * var(--x) / 2560) calc(-100% * var(--y) / 1440); }
+
+.copy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; min-height: 48px; }
+.copy button { min-height: 48px; color: var(--t89); font: 400 max(17px, calc(17 * var(--u)))/1.2 var(--ui); text-decoration: underline; text-decoration-color: #6b6b6b; text-underline-offset: .3em; transition: color .2s, text-decoration-color .2s; }
+.copy button:hover { color: #fff; text-decoration-color: #fff; }
+.copy > div { color: var(--t89); font: 400 16px/1.4 var(--ui); }
+.copy code { display: block; margin-top: 4px; color: #fff; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.chart .copy { border-top: 1px solid var(--line-thin); padding-top: 6px; }
+
+/* the sheet beside the list, as in the launcher: the rows on the left, the detail on the right */
+@media (min-width: 1000px) {
+  .list { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--n), auto) 1fr; column-gap: calc(54 * var(--u)); align-items: start; }
+  .list h3 { grid-column: 1; }
+  .chart { position: sticky; top: 72px; grid-column: 2; grid-row: 1 / -1; padding: 0; scroll-margin-top: 136px; }
+  .chart header { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; padding: 10px 0 calc(22 * var(--u)); }
+  .name { display: block; color: var(--t97); font: 400 max(24px, calc(26 * var(--u)))/1.16 var(--title); letter-spacing: -.01em; text-wrap: balance; }
+  .state { flex: none; min-height: 0; }
+  .part { grid-template-columns: calc(112 * var(--u)) minmax(0, 1fr); gap: calc(20 * var(--u)); }
+  .part h4 { line-height: 1.4; padding-top: 2px; }
+}
+@media (max-width: 999px) {
+  .moments { margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; user-select: none; }
+  .moments::-webkit-scrollbar { display: none; }
+  /* a plus that lies down when the row is open */
+  .list h3 button::before, .list h3 button::after { content: ''; position: absolute; right: 16px; top: calc(50% - .7px); width: 13px; height: 1.4px; background: currentColor; transition: rotate .35s var(--ease); }
+  .list h3 button::before { rotate: 90deg; }
+  .list h3 button[data-on]::before { rotate: 0deg; }
+  .list h3 button { min-height: 52px; padding-right: 44px; }
+  .list h3 button[data-on] { padding-inline: calc(20 * var(--u)) 44px; }
+  .list small { display: none; }
+}
+@media (max-width: 860px) { .moments { margin-inline: -24px; padding-inline: 24px; } }
+
+@media (scripting: none) {
+  /* the rows are the titles then */
+  .ask, .moments, .copy, .chart header { display: none; }
+  .list { display: block; }
+  .list [hidden] { display: block; }
+  .chart { position: static; }
+  .list h3 button { padding: 34px 0 12px; color: var(--t97); font: 400 26px/1.2 var(--title); pointer-events: none; }
+  .list h3 button::before, .list h3 button::after { content: none; }
+}

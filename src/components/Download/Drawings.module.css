@@ -1,0 +1,27 @@
+.warning { width: 100%; height: 100%; background: #05070a; font: 400 27px/1 var(--ui); }
+.warning path { fill: none; }
+.warning text { fill: #fff; }
+.sheet { fill: #0d2f52; stroke: #4f86b8; stroke-width: 1; }
+.heading { stroke: #a9c6e0; stroke-width: 9; }
+.words { stroke: #44719b; stroke-width: 6; }
+.under { stroke: #fff; stroke-width: 1.6; }
+.button { fill: #05070a; stroke: #fff; stroke-width: 1.6; }
+.warning .way { stroke: #e8ecee; stroke-width: 1.6; }
+.mark rect { fill: #e8ecee; }
+.warning .mark text { fill: #000; font-size: 24px; }
+
+.password { height: 100%; display: grid; place-content: center; justify-items: center; gap: 26px; background: #05070a; }
+.cells { display: flex; gap: 10px; }
+.cells span { display: grid; place-items: center; width: clamp(46px, 7vw, 74px); aspect-ratio: 4 / 5; border-bottom: 2px solid var(--key); background: rgb(255 255 255 / .06); color: #fff; font: 400 clamp(34px, 5vw, 54px)/1 var(--title); }
+.keys { display: flex; gap: 8px; }
+.keys kbd { height: 40px; min-width: 44px; padding: 0 12px; font-size: 22px; }
+.note { color: var(--t70); font-size: max(16px, calc(15 * var(--u))); }
+
+/* when the reading gets here, the second sheet comes after the first and the password is typed */
+[data-on] > .warning .second { animation: come .5s linear .7s backwards; }
+[data-on] > .warning .way { stroke-dasharray: 300; animation: walk .6s linear .3s backwards; }
+[data-on] > .password .cells span { animation: type .01s linear backwards; }
+@media (prefers-reduced-motion: reduce) { [data-on] > .warning *, [data-on] > .password .cells span { animation: none !important; } }
+@keyframes come { from { opacity: 0; } }
+@keyframes walk { from { stroke-dashoffset: 300; } }
+@keyframes type { from { color: transparent; } }

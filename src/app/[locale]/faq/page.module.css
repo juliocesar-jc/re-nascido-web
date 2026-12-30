@@ -1,0 +1,4 @@
+/* under the text of the block, in its second column */
+.doors { display: flex; flex-wrap: wrap; gap: 4px calc(34 * var(--u)); margin-left: calc((100% - 60 * var(--u)) * 5 / 11 + 60 * var(--u)); }
+.doors a { padding-top: 14px; }
+@media (max-width: 860px) { .doors { margin-left: 0; } }

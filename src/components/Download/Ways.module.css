@@ -1,0 +1,23 @@
+/* the group titles of the launcher have the shape of a folder tab: here they are one */
+.tabs { display: flex; gap: 2px; scroll-margin-top: 92px; border-bottom: 1px solid var(--key); }
+.tabs a { position: relative; flex: 1 1 0; display: flex; align-items: center; min-height: calc(56 * var(--u)); padding: 10px calc(30 * var(--u)) 10px calc(16 * var(--u)); color: var(--t70); font: 400 max(17px, calc(17.5 * var(--u)))/1.15 var(--ui); background: linear-gradient(#2f3034 1px, transparent 1px), linear-gradient(#101013, #1b1c1f); clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 100%, 0 100%); transition: color .2s, background-color .2s; }
+.tabs a:hover { color: #fff; }
+.tabs a[aria-selected='true'] { color: #000; background: linear-gradient(#fff, #d9dee1); }
+.tabs a:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.tabs a[aria-selected='true']:focus-visible { outline-color: #000; }
+/* the open tab already says the name; only without tabs that work it has to be written again */
+.name { display: none; padding-top: 40px; font: 400 26px/1.2 var(--title); color: var(--t97); }
+.lead { max-width: 60ch; padding: calc(30 * var(--u)) 0 calc(54 * var(--u)); color: var(--t89); font-size: max(17.5px, calc(18.5 * var(--u))); }
+.panel:not([hidden]) { animation: arrive .4s linear; }
+@keyframes arrive { from { opacity: 0; } }
+
+@media (max-width: 860px) {
+  .tabs { display: grid; gap: 0; border: 0; scroll-margin-top: 72px; }
+  .tabs a { min-height: 52px; padding: 0 16px; clip-path: none; background: none; border-bottom: 1px solid var(--line-thin); color: #c4c4c4; font-size: 18px; }
+  .tabs a::after { content: ''; margin-left: auto; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.4px 1.4px 0; rotate: 45deg; opacity: .7; }
+  .tabs a[aria-selected='true']::after { width: 10px; height: 10px; border: 0; background: #000; rotate: none; opacity: 1; }
+  .tabs a:focus-visible { outline-offset: 2px; z-index: 1; }
+  .tabs a[aria-selected='true']:focus-visible { outline-color: #fff; }
+  .lead { padding: 24px 0 36px; }
+}
+@media (scripting: none) { .panel[hidden], .name { display: block; } .panel { padding-bottom: 60px; } }

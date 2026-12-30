@@ -1,0 +1,179 @@
+/* The notice board (cork.webp was drawn by a program, grain by grain). A sheet hangs from its pin a little crooked and in half light. When it is read, by the scroll (--read) or
+   by the hand (--hand), it swings straight, comes away from the cork and takes the light of the lamp. */
+@property --read { syntax: '<number>'; inherits: true; initial-value: .6; }
+@property --hand { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.board {
+  --out: min(calc(36 * var(--u)), var(--margin)); --paper: #dcd7cb; --shade: #a39d91; --ink: #14110d; --ink-2: #2d2922;
+  position: relative; isolation: isolate; margin: calc(18 * var(--u)) calc(-1 * var(--out)) 0; padding: 0 var(--out) calc(90 * var(--u)); background: #2a1d12 url(./cork.webp) 50% 0 / 560px; outline: 1px solid var(--line); outline-offset: -1px;
+}
+/* one lamp over the board: it stays with the visitor while the cork goes by */
+.lamp { position: absolute; z-index: -1; inset: 0; overflow: clip; pointer-events: none; }
+.lamp::before { content: ''; position: sticky; top: 0; display: block; height: 100svh; background: radial-gradient(75% 68% at 50% 44%, rgb(0 0 0 / .1), rgb(0 0 0 / .5) 62%, rgb(0 0 0 / .8)); }
+
+/* ---------- top edge: the tabs of the launcher ---------- */
+.rail { position: sticky; z-index: 5; top: 52px; display: flex; margin: 0 calc(-1 * var(--out)); padding: 0 var(--out); background: #0a0a0b; border-bottom: 1px solid var(--line); }
+.rail button { position: relative; flex: 1 1 0; min-height: 54px; padding: 0 8px; color: var(--t70); font: 400 max(16.5px, calc(16.5 * var(--u)))/1 var(--ui); text-transform: uppercase; letter-spacing: .02em; transition: color .2s; }
+.rail button + button::before { content: ''; position: absolute; left: 0; top: 15px; bottom: 15px; width: 1px; background: #4a4a4a; }
+.rail button:hover { color: #fff; }
+.rail span { margin-left: .3em; color: var(--t57); font-variant-numeric: tabular-nums; }
+.rail [aria-pressed='true'] { color: #fff; background: radial-gradient(60% 46% at 50% 100%, rgb(255 255 255 / .2), transparent); }
+.rail [aria-pressed='true']::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -1px; height: 2px; background: #fff; }
+.rail [aria-pressed='true'] span { color: var(--t80); }
+.rail button:focus-visible { outline-offset: -4px; }
+
+/* ---------- a version ---------- */
+.version > header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: calc(28 * var(--u)); align-items: end; padding-top: calc(64 * var(--u)); }
+.version h2 { font: 400 min(33vw, calc(150 * var(--u)))/.86 var(--title); letter-spacing: -.05em; color: #fff; scroll-margin-top: 170px; }
+.version header p { max-width: 40ch; color: var(--t89); }
+.version header .date { margin-bottom: .5em; color: var(--t97); font: 400 max(19px, calc(20 * var(--u)))/1.2 var(--ui); }
+.version header :global(.link) { position: relative; margin-top: 14px; }
+/* room for a finger around a thin link */
+.version header :global(.link)::before { content: ''; position: absolute; inset: -8px 0; }
+.version + .version { margin-top: calc(120 * var(--u)); }
+
+.group { padding-top: calc(76 * var(--u)); }
+.group h3 { display: flex; align-items: baseline; gap: calc(16 * var(--u)); margin-bottom: calc(40 * var(--u)); color: var(--t97); font: 400 clamp(26px, calc(34 * var(--u)), 48px)/1.1 var(--title); letter-spacing: -.01em; }
+.group h3::after { content: ''; order: 1; flex: 1; height: 1px; background: rgb(255 255 255 / .28); }
+.group h3 span { order: 2; color: var(--t80); font: 400 max(17px, calc(18 * var(--u)))/1 var(--ui); }
+.board:not([data-show='all'], [data-show='new']) [data-kind='new'],
+.board:not([data-show='all'], [data-show='changed']) [data-kind='changed'],
+.board:not([data-show='all'], [data-show='fixed']) [data-kind='fixed'] { display: none; }
+/* only after a choice: the sheets are pinned again */
+.board[data-used] .group { animation: pinned .5s var(--ease) backwards; }
+@keyframes pinned { from { opacity: 0; translate: 0 -14px; } }
+
+/* ---------- anything on a pin ---------- */
+.slot { --turn: -1deg; --near: max(var(--read), var(--hand)); position: relative; transform-origin: 50% 12px; rotate: calc(var(--turn) * (1 - var(--near))); transition: --hand .5s var(--ease); }
+.slot:is(:hover, :focus-within) { --hand: 1; }
+/* the shadow: tight at the pin, away from the cork at the bottom, longer as the sheet comes forward */
+.slot::before { content: ''; position: absolute; z-index: -1; inset: 24px 20px 26px; box-shadow: 0 0 26px 14px #000; opacity: calc(.62 + .25 * var(--near)); translate: var(--away, 0) calc(9px + 15px * var(--near)); }
+.paper { position: relative; height: 100%; outline: 1px solid transparent; color: var(--ink-2); background-color: color-mix(in srgb, var(--paper) calc(100% * var(--near)), var(--shade)); }
+.pin { position: absolute; z-index: 2; left: calc(50% - 7px); top: 9px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #fff, #b3b7bb 24%, #63676c 58%, #26282b); box-shadow: 3px 7px 5px rgb(0 0 0 / .5); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .slot { animation: read linear both; animation-timeline: view(); }
+    @keyframes read { 0% { --read: 0; } 34%, 66% { --read: 1; } 100% { --read: 0; } }
+  }
+}
+
+/* ---------- typed sheets ---------- */
+.sheets { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: calc(56 * var(--u)) calc(26 * var(--u)); align-items: start; }
+.place { grid-column: span var(--columns); grid-row: span var(--rows); }
+.sheet .paper { display: grid; align-content: start; gap: calc(14 * var(--u)); padding: calc(42 * var(--u)) calc(28 * var(--u)) calc(30 * var(--u)); }
+.sheet h4, .printout h4 { color: var(--ink); font: 400 max(21px, calc(23 * var(--u)))/1.18 var(--title); letter-spacing: -.01em; text-wrap: balance; }
+.text { display: grid; gap: .7em; font-size: max(17px, calc(16.6 * var(--u))); line-height: 1.46; }
+.place:nth-child(3n + 1) { --away: -5px; }
+.place:nth-child(3n) { --away: 5px; }
+.place:nth-child(4n + 2) > .slot { --turn: .8deg; }
+.place:nth-child(4n + 3) > .slot { --turn: -.6deg; }
+.place:nth-child(4n) > .slot { --turn: 1.3deg; }
+
+/* a large picture with its sheet over one side */
+.place:is([data-hang='left'], [data-hang='right']) { display: grid; grid-template-columns: subgrid; align-items: center; }
+.place:is([data-hang='left'], [data-hang='right']) > * { grid-row: 1; }
+.place:is([data-hang='left'], [data-hang='right']) > .sheet { z-index: 1; margin-top: calc(56 * var(--u)); }
+.place[data-hang='left'] > .sheet { grid-column: 8 / -1; margin-left: calc(30 * var(--u)); }
+.place[data-hang='left'] > :not(.sheet) { grid-column: 1 / span 8; }
+.place[data-hang='right'] > .sheet { grid-column: 1 / span 5; margin-right: calc(30 * var(--u)); }
+.place[data-hang='right'] > :not(.sheet) { grid-column: 5 / -1; }
+
+/* ---------- pictures ---------- */
+.print .paper { padding: calc(10 * var(--u)); }
+.print figcaption { padding: calc(12 * var(--u)) 4px 3px; color: var(--ink-2); font-size: max(15px, calc(14.6 * var(--u))); line-height: 1.35; }
+/* the sheet over the print leaves its words in sight */
+.place[data-hang='left'] figcaption { padding-right: calc(50 * var(--u)); }
+.place[data-hang='right'] figcaption { padding-left: calc(50 * var(--u)); }
+.swap { position: relative; isolation: isolate; padding: calc(26 * var(--u)) calc(26 * var(--u)) 0 0; }
+.swap .print { transition: --hand .5s var(--ease), translate .6s var(--ease), rotate .6s var(--ease); }
+.swap .print[data-front='true'] { z-index: 1; }
+.swap .print + .print { position: absolute; inset: calc(26 * var(--u)) calc(26 * var(--u)) auto 0; }
+.swap .print[data-front='false'] { --read: 0; animation: none; rotate: 1.4deg; translate: calc(26 * var(--u)) calc(-24 * var(--u)); }
+.switch { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 calc(10 * var(--u)); margin-top: calc(22 * var(--u)); color: var(--t89); font: 400 max(17px, calc(16.5 * var(--u)))/1 var(--ui); }
+.switch span { margin-right: 8px; }
+.place[data-hang='right'] .switch { margin-left: calc(52 * var(--u)); }
+.switch button { position: relative; min-width: 96px; min-height: 44px; padding: 0 16px; color: var(--t70); background: rgb(0 0 0 / .55); outline: 1px solid rgb(255 255 255 / .22); outline-offset: -1px; }
+.switch button:hover { color: #fff; }
+.switch [aria-pressed='true'] { color: #fff; background: rgb(255 255 255 / .1); outline-color: rgb(255 255 255 / .6); }
+.switch [aria-pressed='true']::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 7px; height: 2px; background: #fff; }
+.switch button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---------- figures on a sheet ---------- */
+.figure { display: grid; gap: calc(12 * var(--u)); color: var(--ink); font-family: var(--title); line-height: 1; white-space: nowrap; }
+.figure s { font-size: max(20px, calc(21 * var(--u))); text-decoration-thickness: 1.5px; }
+.figure b { font-weight: 400; font-size: clamp(50px, calc(54 * var(--u)), 80px); letter-spacing: -.05em; color: inherit; }
+.table { width: 100%; margin-top: calc(8 * var(--u)); border-collapse: collapse; color: var(--ink); font: 400 max(16.5px, calc(16.5 * var(--u)))/1.2 var(--ui); font-variant-numeric: tabular-nums; }
+.table caption { padding-bottom: 8px; text-align: left; font-family: var(--title); }
+.table th { font-weight: 400; text-align: left; }
+.table :is(th, td) { padding: calc(9 * var(--u)) 0; border-top: 1px solid rgb(20 17 13 / .3); }
+.table :is(td, thead th:not(:first-child)) { width: 15%; text-align: right; }
+.table thead th { padding-block: 6px; }
+
+/* ---------- the fixes: continuous paper of a printer ---------- */
+.printout { --turn: .3deg; }
+.printout .paper { padding: calc(40 * var(--u)) calc(60 * var(--u)) calc(40 * var(--u)); }
+.printout .paper::before, .printout .paper::after { content: ''; position: absolute; top: 0; bottom: 0; width: 26px; background: radial-gradient(circle, #120d08 0 4.4px, transparent 5px) 0 6px / 26px 26px; }
+.printout .paper::before { left: 0; border-right: 1px dashed rgb(20 17 13 / .3); }
+.printout .paper::after { right: 0; border-left: 1px dashed rgb(20 17 13 / .3); }
+.printout :is(.heads, .fixes) { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 20fr) minmax(0, 20fr); column-gap: calc(34 * var(--u)); }
+.printout :is(ul, li) { display: grid; grid-column: 2 / -1; grid-template-columns: subgrid; }
+.printout li { grid-column: 1 / -1; }
+.heads { padding-bottom: 10px; color: var(--ink); font: 400 max(16.5px, calc(16.5 * var(--u)))/1.2 var(--ui); }
+.heads span:first-child { grid-column: 2; }
+.fixes { padding-block: calc(4 * var(--u)) calc(26 * var(--u)); border-top: 1.5px solid var(--ink); }
+.fixes:last-child { padding-bottom: 0; }
+/* the name of a group goes along with its lines */
+.printout h4 { position: sticky; top: 130px; align-self: start; padding-top: calc(12 * var(--u)); }
+.printout li { padding: calc(13 * var(--u)) 0; font-size: max(17px, calc(16.4 * var(--u))); line-height: 1.42; }
+.printout li + li { border-top: 1px solid rgb(20 17 13 / .28); }
+.printout li p + p { color: var(--ink); font-weight: 500; }
+
+@media (max-width: 860px) {
+  .board { --out: 24px; padding-bottom: 56px; }
+  .rail { padding: 0; }
+  .rail button { flex: 1 1 auto; padding: 0 5px; font-size: 15.5px; letter-spacing: 0; }
+  .version > header { grid-template-columns: 1fr; gap: 24px; padding-top: 44px; }
+  .group { padding-top: 60px; }
+  .group h3 { margin-bottom: 26px; }
+  .sheets { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .place, .place:is([data-hang='left'], [data-hang='right']) { display: grid; grid-column: auto; grid-row: auto; grid-template-columns: minmax(0, 1fr); }
+  .place[data-hang] > .slot, .place[data-hang] > .swap { grid-column: 1; grid-row: auto; width: auto; }
+  /* the picture first, and its sheet over the lower edge */
+  .place[data-hang] > .sheet { order: 1; z-index: 1; margin: -12px 0 0 14px; }
+  .sheet .paper { gap: 12px; padding: 38px 20px 24px; }
+  .print .paper { padding: 8px; }
+  .place[data-hang] figcaption { padding: 10px 4px 14px; }
+  .toTheRight img { object-position: 100% 0; }
+  .toTheMiddle img { object-position: 50% 0; }
+  .swap { padding: 16px 12px 24px 0; }
+  .swap .print + .print { inset: 16px 12px auto 0; }
+  .swap .print[data-front='false'] { translate: 12px -14px; }
+  .place[data-hang='right'] .switch { margin-left: 0; }
+  .switch span { flex-basis: 100%; margin: 0 0 12px; }
+  .switch button { flex: 1; }
+  .printout { margin-inline: -8px; }
+  .printout .paper { padding: 30px 34px 34px; }
+  .printout .paper::before, .printout .paper::after { width: 22px; background-size: 22px 24px; }
+  .printout :is(.fixes, ul, li) { display: block; }
+  .printout h4 { position: static; padding: 16px 0 4px; }
+  .printout li { padding: 15px 0; }
+  .printout li p + p { margin-top: 8px; }
+  /* in one column the heads are a key to the two weights of the lines */
+  .printout .heads { display: block; }
+  .heads span { display: block; font: 400 17px/1.5 var(--body); }
+  .heads span:last-child { font-weight: 500; }
+  .table, .table :is(thead, tbody, caption) { display: block; }
+  .table tr { display: grid; grid-template-columns: repeat(4, 1fr); padding: 9px 0; border-top: 1px solid rgb(20 17 13 / .3); }
+  .table :is(th, td) { padding: 0; border: 0; }
+  .table :is(td, thead th:not(:first-child)) { width: auto; text-align: left; }
+  .table tbody th { grid-column: 1 / -1; padding-bottom: 5px; }
+  .table thead th { padding: 0; font-size: 15px; }
+  .table thead th:first-child { display: none; }
+}
+
+/* without JavaScript nothing here pretends to be a control, and both screens are seen */
+@media (scripting: none) {
+  .rail, .switch { display: none; }
+  .swap .print.print { position: relative; inset: auto; translate: none; rotate: none; }
+  .swap .print + .print { margin-top: 24px; }
+}

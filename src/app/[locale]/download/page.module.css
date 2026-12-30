@@ -1,0 +1,65 @@
+/* names of buttons, rows and menus always in the letters of the launcher: they are what to look for on the screen */
+.label { font-family: var(--ui); font-size: 1.05em; font-weight: 400; line-height: 1; color: #fff; }
+h3 .label { line-height: inherit; }
+h3 .label span { display: inline-block; }
+.inline { color: var(--t97); text-decoration: underline 1px; text-underline-offset: .22em; text-decoration-color: #7c7c7c; }
+.inline:hover { text-decoration-color: #fff; }
+
+.get { display: grid; gap: 16px; justify-items: start; margin-top: calc(10 * var(--u)); }
+.get p { color: var(--t89); }
+
+/* the links that stand alone are thin lines, with the room of a finger around them */
+:is(.get, .file, .networks, .keep) :global(.link) { position: relative; }
+:is(.get, .file, .networks, .keep) :global(.link)::before { content: ''; position: absolute; inset: -9px 0 -8px; }
+
+/* ---------- the file ---------- */
+.file { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px calc(60 * var(--u)); }
+.file dl { margin-bottom: calc(26 * var(--u)); border-top: 1px solid var(--line-thin); }
+.file dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: baseline; padding: 11px 8px; border-bottom: 1px solid var(--line-thin); }
+.file dt { color: var(--t70); }
+.file dd { margin: 0; color: var(--t97); overflow-wrap: anywhere; }
+.file small { display: block; color: var(--t70); font-size: max(15.5px, calc(15 * var(--u))); }
+
+/* ---------- networks ---------- */
+.networks li { display: grid; grid-template-columns: calc(200 * var(--u)) minmax(0, 4fr) minmax(0, 6fr); gap: 14px calc(44 * var(--u)); align-items: center; padding: calc(26 * var(--u)) 0; border-top: 1px solid var(--line); }
+.networks svg { width: 100%; fill: none; stroke: #7d8387; stroke-width: 1.2; }
+.networks svg path + path { stroke: #f4f7f8; stroke-width: 1.5; }
+.networks h3 { font: 400 max(20px, calc(21 * var(--u)))/1.25 var(--title); color: var(--t97); }
+.networks li > div { display: grid; gap: 14px; justify-items: start; max-width: 62ch; }
+.firewall { padding-top: calc(24 * var(--u)); border-top: 1px solid var(--line); color: var(--t89); max-width: none; }
+
+/* ---------- F8 ---------- */
+.panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px calc(60 * var(--u)); align-items: start; margin-top: calc(46 * var(--u)); }
+.panel > div { display: grid; gap: 18px; }
+.panel h3, .keep h3, .panel caption { font: 400 max(20px, calc(22 * var(--u)))/1.25 var(--title); color: var(--t97); text-align: left; }
+.panel ul { border-top: 1px solid var(--line-thin); }
+.panel li { padding: 11px 0; border-bottom: 1px solid var(--line-thin); color: var(--t89); }
+.try { display: grid; gap: 10px; justify-items: start; margin-top: 6px; }
+.try p { font-size: max(16px, calc(15.5 * var(--u))); color: var(--t70); }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel caption { padding-bottom: 14px; }
+.panel :is(th, td) { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line-thin); font-weight: 400; text-align: left; vertical-align: baseline; }
+.panel thead th { color: var(--t70); font: 400 max(16px, calc(15.5 * var(--u)))/1.2 var(--ui); border-color: var(--line); }
+.panel tbody th { color: var(--t97); }
+.panel table kbd { margin-right: 3px; }
+
+/* ---------- update, remove, help ---------- */
+.keep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px calc(60 * var(--u)); }
+.keep > div { display: grid; gap: 14px; align-content: start; justify-items: start; padding-top: 20px; border-top: 1px solid var(--line); }
+.keep p { max-width: 62ch; }
+.next li { border-top: 1px solid var(--line); }
+.next li:last-child { border-bottom: 1px solid var(--line); }
+.next a { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4px calc(60 * var(--u)); align-items: baseline; padding-block: calc(24 * var(--u)); transition: background .2s; }
+.next strong { font: 400 max(21px, calc(24 * var(--u)))/1.2 var(--title); color: var(--t97); }
+.next span { padding-right: 48px; }
+.next a::after { content: ''; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border: solid var(--t97); border-width: 1.5px 1.5px 0 0; rotate: 45deg; }
+.next a:hover { background: linear-gradient(90deg, transparent, rgb(255 255 255 / .08)); }
+
+@media (max-width: 860px) {
+  .file, .panel, .keep { grid-template-columns: 1fr; }
+  .networks li { grid-template-columns: 1fr; padding: 26px 0; }
+  .networks svg { width: 190px; }
+  .next a { grid-template-columns: 1fr; padding-block: 20px; }
+}
+/* the panel is at the right of the picture: a phone sees that side */
+@media (max-width: 620px) { .overlay { margin-inline: -24px; } .overlay button img { aspect-ratio: 4 / 5; object-position: 97% 50%; } .overlay p { padding: 0 24px; } .panel :is(th, td) { padding-right: 10px; } }
