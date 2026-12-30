@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env*
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
+# video scripts and work notes, kept on the maintainer's PC only
+/roteiros/
+/notas/
+/scene/cache/
+/scene/textures/
+/scene/__pycache__/

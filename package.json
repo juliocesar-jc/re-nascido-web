@@ -1,0 +1,43 @@
+{
+  "name": "re-nascido-web",
+  "version": "1.0.0",
+  "description": "Site of RE:NASCIDO, an unofficial fan launcher for Resident Evil Re:Verse",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:juliocesar-jc/re-nascido-web",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev -p 3471",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "types": "next typegen && tsc --noEmit",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "2.1.2",
+    "@vercel/analytics": "^2.0.1",
+    "gsap": "3.15.1",
+    "lenis": "1.3.32",
+    "next": "16.5.3",
+    "next-intl": "4.17.5",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "playwright": "1.60.0",
+    "sharp": "0.34.5",
+    "typescript": "6.0.3"
+  }
+}
