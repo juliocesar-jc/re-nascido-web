@@ -335,7 +335,7 @@
       ],
       [
         "El archivo no tiene firma digital",
-        "Por eso Windows puede mostrar un aviso azul al abrirlo. Si el archivo vino de la página del proyecto, comprueba el SHA-256 antes de abrirlo. Si vino de otro lugar, bórralo."
+        "Por eso Windows puede mostrar un aviso azul al abrirlo. Habla de reputación: el archivo es nuevo y pocas personas lo descargaron. No quiere decir que se haya encontrado un virus. Si el archivo vino de la página del proyecto, comprueba el SHA-256 antes de abrirlo. Si vino de otro lugar, bórralo."
       ],
       [
         "Un antivirus puede marcar el archivo",

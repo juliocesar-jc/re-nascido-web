@@ -95,6 +95,7 @@
       "steps": [
         "Do not allow the file, and do not create an exception.",
         "Check where it came from. If it was not the project's page, delete it.",
+        "Update the antivirus and download the file again. If it is no longer flagged, go ahead.",
         "<issue>Open an issue</issue> with the name of the antivirus and the name it gave to the threat."
       ],
       "works": "There is an answer about your case in the issue. Until then, leave the file closed.",

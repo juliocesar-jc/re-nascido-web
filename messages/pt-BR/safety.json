@@ -335,7 +335,7 @@
       ],
       [
         "O arquivo não tem assinatura digital",
-        "Por isso o Windows pode mostrar o aviso “O Windows protegeu o computador”. Se o arquivo veio da página do projeto, confira o SHA-⁠256 antes de abrir. Se veio de outro lugar, apague."
+        "Por isso o Windows pode mostrar o aviso azul “O Windows protegeu o computador”. Ele fala de reputação: o arquivo é novo e pouca gente baixou. Não quer dizer que um vírus foi achado. Se o arquivo veio da página do projeto, confira o SHA-⁠256 antes de abrir. Se veio de outro lugar, apague."
       ],
       [
         "Um antivírus pode acusar o arquivo",

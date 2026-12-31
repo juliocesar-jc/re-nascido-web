@@ -95,6 +95,7 @@
       "steps": [
         "Não libere o arquivo e não crie exceção.",
         "Veja de onde ele veio. Se não foi da página do projeto, apague.",
+        "Atualize o antivírus e baixe o arquivo de novo. Se ele não acusar mais, siga em frente.",
         "<issue>Abra uma issue</issue> com o nome do antivírus e o nome que ele deu à ameaça."
       ],
       "works": "Há uma resposta na issue sobre o seu caso. Até lá, deixe o arquivo fechado.",

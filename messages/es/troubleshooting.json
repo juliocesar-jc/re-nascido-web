@@ -95,6 +95,7 @@
       "steps": [
         "No permitas el archivo ni crees una excepción.",
         "Mira de dónde vino. Si no vino de la página del proyecto, bórralo.",
+        "Actualiza el antivirus y descarga el archivo de nuevo. Si ya no lo detecta, sigue adelante.",
         "<issue>Abre un issue</issue> con el nombre del antivirus y el nombre que le dio a la amenaza."
       ],
       "works": "Hay una respuesta en el issue sobre tu caso. Hasta entonces, deja el archivo cerrado.",

@@ -215,7 +215,7 @@
     "windows-warning": {
       "q": "Windows showed a warning. What now?",
       "a": [
-        "The warning appears because the file has no digital signature. If it came from the <release>project's page</release>, click <b>More info</b> and then <b>Run anyway</b>.",
+        "The blue warning appears because the file has no digital signature and Windows does not know it well yet. It does not mean that a virus was found. If it came from the <release>project's page</release>, click <b>More info</b> and then <b>Run anyway</b>.",
         "If it came from anywhere else, delete it and download it from the project's page."
       ],
       "words": "smartscreen protected your pc blue screen blocked"
@@ -224,7 +224,7 @@
       "q": "My antivirus flagged the file. What do I do?",
       "a": [
         "Don't allow the file and don't create an exception. This has happened with test versions, and nobody can promise it won't happen again.",
-        "<issues>Open an issue on GitHub</issues> with the name of the antivirus and the name it gave to the problem."
+        "Update the antivirus and download it again from the project's page. If it is flagged once more, <issues>open an issue on GitHub</issues> with the name of the antivirus and the name it gave to the problem."
       ],
       "words": "virus defender quarantine false positive malware safe"
     },

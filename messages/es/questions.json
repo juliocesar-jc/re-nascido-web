@@ -215,7 +215,7 @@
     "windows-warning": {
       "q": "Windows mostró un aviso. ¿Y ahora?",
       "a": [
-        "El aviso aparece porque el archivo no tiene firma digital. Si vino de la <release>página del proyecto</release>, haz clic en <b>Más información</b> y después en <b>Ejecutar de todas formas</b>.",
+        "El aviso azul aparece porque el archivo no tiene firma digital y Windows todavía lo conoce poco. No quiere decir que se haya encontrado un virus. Si vino de la <release>página del proyecto</release>, haz clic en <b>Más información</b> y después en <b>Ejecutar de todas formas</b>.",
         "Si vino de otro lugar, bórralo y descárgalo desde la página del proyecto."
       ],
       "words": "smartscreen protegió su pc pantalla azul bloqueado"
@@ -224,7 +224,7 @@
       "q": "El antivirus detectó el archivo. ¿Qué hago?",
       "a": [
         "No permitas el archivo ni crees una excepción. Ya pasó con versiones de prueba, y no se puede prometer que no vuelva a pasar.",
-        "<issues>Abre un issue en GitHub</issues> con el nombre del antivirus y el nombre que le dio al problema."
+        "Actualiza el antivirus y descárgalo de nuevo desde la página del proyecto. Si lo vuelve a detectar, <issues>abre un issue en GitHub</issues> con el nombre del antivirus y el nombre que le dio al problema."
       ],
       "words": "virus defender cuarentena falso positivo malware seguro"
     },

@@ -335,7 +335,7 @@
       ],
       [
         "The file has no digital signature",
-        "That is why Windows may show the notice “Windows protected your PC”. If the file came from the project's page, check its SHA-256 before you open it. If it came from anywhere else, delete it."
+        "That is why Windows may show the blue notice “Windows protected your PC”. It is about reputation: the file is new and few people have downloaded it. It does not mean that a virus was found. If the file came from the project's page, check its SHA-256 before you open it. If it came from anywhere else, delete it."
       ],
       [
         "An antivirus may flag the file",
