@@ -152,7 +152,7 @@
       "key": "O site guarda até duas anotações no seu navegador. Elas valem só na aba aberta, não são enviadas a ninguém e somem quando você fecha a aba.",
       "body": [
         [
-          "<k>re-nascido</k> guarda o que você escolheu no painel do site, que abre com F8: som, movimento e qualidade do 3D. Ela só existe se você mudar alguma escolha.",
+          "<k>re-nascido</k> guarda o que você escolheu no painel do site, que abre com F8: movimento e qualidade do 3D. Ela só existe se você mudar alguma escolha.",
           "<k>re-nascido-mapa</k> guarda a lista das páginas que você abriu aqui, para a planta no fim da página mostrar por onde você já passou."
         ],
         "As duas ficam no <k>sessionStorage</k>, um espaço do próprio navegador que não é cookie. Se o navegador reabrir uma aba fechada, elas podem voltar junto. Como em qualquer site, o navegador também pode guardar cópias de páginas e imagens, para abrir mais rápido da próxima vez.",
@@ -192,11 +192,19 @@
       ]
     }
   },
+  "private": {
+    "removal": "Se o pedido não puder ser público, escreva para <mail></mail>.",
+    "rights": "Se o pedido tiver dados pessoais, escreva para <mail></mail> em vez de abrir uma issue."
+  },
   "changes": {
     "text": "Quando este documento mudar, a data e o que mudou entram nesta lista.",
     "date": "Data",
     "what": "O que mudou",
     "list": [
+      [
+        "2026-12-31",
+        "O painel do site não tem mais som."
+      ],
       [
         "2026-12-30",
         "Primeira versão deste documento."

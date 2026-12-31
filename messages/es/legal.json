@@ -152,7 +152,7 @@
       "key": "El sitio guarda hasta dos notas en tu navegador. Valen solo en la pestaña abierta, no se envían a nadie y desaparecen cuando cierras la pestaña.",
       "body": [
         [
-          "<k>re-nascido</k> guarda lo que elegiste en el panel del sitio, que se abre con F8: sonido, movimiento y calidad del 3D. Solo existe si cambias alguna opción.",
+          "<k>re-nascido</k> guarda lo que elegiste en el panel del sitio, que se abre con F8: movimiento y calidad del 3D. Solo existe si cambias alguna opción.",
           "<k>re-nascido-mapa</k> guarda la lista de las páginas que abriste aquí, para que el plano al final de la página muestre por dónde ya pasaste."
         ],
         "Las dos están en <k>sessionStorage</k>, un espacio del propio navegador que no es una cookie. Si el navegador vuelve a abrir una pestaña cerrada, pueden volver con ella. Como en cualquier sitio, el navegador también puede guardar copias de páginas e imágenes, para abrirlas más rápido la próxima vez.",
@@ -192,11 +192,19 @@
       ]
     }
   },
+  "private": {
+    "removal": "Si la solicitud no puede ser pública, escribe a <mail></mail>.",
+    "rights": "Si la solicitud tiene datos personales, escribe a <mail></mail> en vez de abrir un issue."
+  },
   "changes": {
     "text": "Cuando este documento cambie, la fecha y lo que cambió entran en esta lista.",
     "date": "Fecha",
     "what": "Qué cambió",
     "list": [
+      [
+        "2026-12-31",
+        "El panel del sitio ya no tiene sonido."
+      ],
       [
         "2026-12-30",
         "Primera versión de este documento."

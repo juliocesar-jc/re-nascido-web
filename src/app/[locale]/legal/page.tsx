@@ -8,7 +8,8 @@ import { Summary } from '@/components/Legal/Summary'
 import { Block, Page } from '@/components/Page'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
-import { ISSUES, REPO, VERSION } from '@/project'
+import { CONTACT, ISSUES, REPO } from '@/project'
+import { getRelease } from '@/release'
 import { pageMeta } from '@/seo'
 import s from './page.module.css'
 
@@ -33,7 +34,7 @@ const Pencil = () => <svg className={s.pencil} viewBox="0 0 10 100" preserveAspe
 export default async function Legal({ params }: PageProps<'/[locale]/legal'>) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const t = await getTranslations({ locale, namespace: 'page-legal' }), lang = locale.slice(0, 2)
+  const t = await getTranslations({ locale, namespace: 'page-legal' }), lang = locale.slice(0, 2), version = (await getRelease()).number
   const day = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso))
   const changes = t.raw('changes.list') as [string, string][]
 
@@ -61,7 +62,7 @@ export default async function Legal({ params }: PageProps<'/[locale]/legal'>) {
               <section key={sheet} className={s.sheet} aria-labelledby={`sheet-${sheet}`}>
                 {i === 0 && (
                   <dl className={s.form}>
-                    {(t.raw('form') as string[][]).map(([label], n) => <div key={label}><dt>{label}</dt><dd>{t.rich(`form.${n}.1`, { ...tags, version: VERSION.number, date: day(changes[0][0]) })}</dd></div>)}
+                    {(t.raw('form') as string[][]).map(([label], n) => <div key={label}><dt>{label}</dt><dd>{t.rich(`form.${n}.1`, { ...tags, version, date: day(changes[0][0]) })}</dd></div>)}
                   </dl>
                 )}
                 <h2 id={`sheet-${sheet}`}>{t(`sheets.${sheet}`)}</h2>
@@ -76,6 +77,7 @@ export default async function Legal({ params }: PageProps<'/[locale]/legal'>) {
                       {(t.raw(`${at}.body`) as (string | string[])[]).map((part, n) => Array.isArray(part)
                         ? <ul key={n}>{part.map((_, m) => <li key={m}>{t.rich(`${at}.body.${n}.${m}`, tags)}</li>)}</ul>
                         : <p key={n}>{t.rich(`${at}.body.${n}`, tags)}</p>)}
+                      {CONTACT && t.has(`private.${id}`) && <p>{t.rich(`private.${id}`, { mail: () => <a href={`mailto:${CONTACT}`}>{CONTACT}</a> })}</p>}
                     </section>
                   )
                 })}

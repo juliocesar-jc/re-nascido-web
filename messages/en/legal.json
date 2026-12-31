@@ -152,7 +152,7 @@
       "key": "The site keeps up to two notes in your browser. They belong to the open tab only, are not sent to anyone and are gone when you close the tab.",
       "body": [
         [
-          "<k>re-nascido</k> keeps what you chose in the site panel, which opens with F8: sound, motion and 3D quality. It only exists if you change one of them.",
+          "<k>re-nascido</k> keeps what you chose in the site panel, which opens with F8: motion and 3D quality. It only exists if you change one of them.",
           "<k>re-nascido-mapa</k> keeps the list of pages you opened here, so the floor plan at the end of the page can show where you have been."
         ],
         "Both are in <k>sessionStorage</k>, a space of the browser itself that is not a cookie. If the browser reopens a closed tab, they may come back with it. As with any site, the browser may also keep copies of pages and images, to open them faster next time.",
@@ -192,11 +192,19 @@
       ]
     }
   },
+  "private": {
+    "removal": "If the request cannot be public, write to <mail></mail>.",
+    "rights": "If the request has personal data in it, write to <mail></mail> instead of opening an issue."
+  },
   "changes": {
     "text": "When this document changes, the date and what changed go into this list.",
     "date": "Date",
     "what": "What changed",
     "list": [
+      [
+        "2026-12-31",
+        "The site panel no longer has sound."
+      ],
       [
         "2026-12-30",
         "First version of this document."
