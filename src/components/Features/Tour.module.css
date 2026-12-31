@@ -12,9 +12,14 @@
 .plane > button { outline: none; }
 .plane > button::after { content: none; }
 .plane > button, .plane > button > img { height: 100%; aspect-ratio: auto; object-fit: fill; }
-/* the lit part: everything around it goes dark */
-.plane > i { position: absolute; left: calc(var(--ax) / var(--pw) * 100%); top: calc(var(--ay) / var(--ph) * 100%); width: calc(var(--aw) / var(--pw) * 100%); height: calc(var(--ah) / var(--ph) * 100%); pointer-events: none;
-  outline: 1px solid rgb(255 255 255 / .62); box-shadow: 0 0 0 200vmax rgb(0 0 0 / .55), 0 0 26px rgb(255 255 255 / .1); opacity: 0; transition: left .7s var(--ease), top .7s var(--ease), width .7s var(--ease), height .7s var(--ease), opacity .4s linear; }
+/* the lit part: everything around it goes dark. It is cut out of a layer that never moves: a box that changes its place counts as a jump of the page */
+.plane > i { --l: calc(var(--ax) / var(--pw) * 100%); --t: calc(var(--ay) / var(--ph) * 100%); --r: calc((var(--ax) + var(--aw)) / var(--pw) * 100%); --b: calc((var(--ay) + var(--ah)) / var(--ph) * 100%);
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s linear; }
+.plane > i::before, .plane > i::after { content: ''; position: absolute; inset: 0; transition: clip-path .7s var(--ease); }
+.plane > i::before { background: rgb(0 0 0 / .55); box-shadow: 0 0 0 200vmax rgb(0 0 0 / .55);
+  clip-path: polygon(evenodd, -200vmax -200vmax, 200vmax -200vmax, 200vmax 200vmax, -200vmax 200vmax, -200vmax -200vmax, var(--l) var(--t), var(--r) var(--t), var(--r) var(--b), var(--l) var(--b), var(--l) var(--t)); }
+.plane > i::after { inset: 0; background: rgb(255 255 255 / .62); box-shadow: 0 0 0 1px rgb(255 255 255 / .62);
+  clip-path: polygon(evenodd, calc(var(--l) - 1px) calc(var(--t) - 1px), calc(var(--r) + 1px) calc(var(--t) - 1px), calc(var(--r) + 1px) calc(var(--b) + 1px), calc(var(--l) - 1px) calc(var(--b) + 1px), calc(var(--l) - 1px) calc(var(--t) - 1px), var(--l) var(--t), var(--r) var(--t), var(--r) var(--b), var(--l) var(--b), var(--l) var(--t)); }
 .plane > i[data-on] { opacity: 1; }
 
 .big { display: none; }
@@ -35,7 +40,7 @@
 .speak > [role='group'] { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 0; border-top: 1px solid var(--line-thin); }
 .speak [role='group'] > button { justify-content: center; padding: 0 6px; }
 .speak .still { margin-top: 22px; }
-html[data-motion='paused'] .view :is(.plane, i) { transition: none; }
+html[data-motion='paused'] .view :is(.plane, i, i::before, i::after) { transition: none; }
 
 /* without JavaScript nothing calls the big picture: each part keeps its own */
 @media (scripting: none) { .tour { display: block; } .tour .big { display: none; } .tour .still { display: block; } .speak > [role='group'] { display: none; } }
