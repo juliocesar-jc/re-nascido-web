@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import { isReturn } from '@/motion'
 import { StageTrack, useStages } from './Stages'
 import s from './Walk.module.css'
 
@@ -15,7 +16,7 @@ export function Walk({ children, into }: { children: ReactNode; into?: boolean }
   /** The texts out of their turn stay reachable by keyboard and screen reader: focus walks to them. */
   const walkTo = (part: string, p: number) => (e: React.FocusEvent) => {
     const el = e.currentTarget.closest('section[data-stage]') as HTMLElement
-    if (el.dataset.mode === 'light' || el.dataset.part === part) return
+    if (isReturn(e.target) || el.dataset.mode === 'light' || el.dataset.part === part) return
     scrollTo({ top: el.offsetTop + p * (el.offsetHeight - innerHeight) })
   }
   const levels = t.raw('levels') as string[]

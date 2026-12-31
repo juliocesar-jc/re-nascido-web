@@ -43,7 +43,7 @@
 :is(.table, .list) > summary { cursor: pointer; list-style: none; border-top: 1px solid var(--line-thin); gap: 20px; }
 :is(.table, .list) > summary::-webkit-details-marker { display: none; }
 :is(.table, .list) > summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-top: -4px; border: solid currentColor; border-width: 0 1.4px 1.4px 0; rotate: 45deg; transition: rotate .3s var(--ease); }
-:is(.table, .list)[open] > summary::after { rotate: -135deg; margin-top: 5px; }
+:is(.table, .list)[open]:not([data-closing]) > summary::after { rotate: -135deg; margin-top: 5px; }
 .list dl > div { padding: 12px 0; border-bottom: 1px solid var(--line-thin); }
 .list dt { color: var(--t97); font: 400 max(17px, calc(17 * var(--u)))/1.3 var(--ui); }
 .list dd { color: var(--t70); font-size: max(16px, calc(16 * var(--u))); }

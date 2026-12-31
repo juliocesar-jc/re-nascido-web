@@ -80,7 +80,7 @@ export default function Home() {
           <section className={s.faq} aria-labelledby="faq">
             <Reveal lines><h2 className={s.big} id="faq">{t('faq.title')}</h2></Reveal>
             <div>
-              {(t.raw('faq.items') as string[][]).map(([q, r]) => <details key={q} name="faq"><summary className="row">{q}</summary><p>{r}</p></details>)}
+              {(t.raw('faq.items') as string[][]).map(([q, r], i) => <details key={q} name="faq" open={!i || undefined}><summary className="row">{q}</summary><p>{r}</p></details>)}
               <Link className="link" href="/faq">{t('faq.link')}</Link>
             </div>
           </section>

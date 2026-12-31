@@ -9,6 +9,7 @@ import { useLocale } from 'next-intl'
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { usePathname } from '@/i18n/navigation'
 import type { Route } from '@/i18n/routing'
+import { fold } from '@/fold'
 import { usePreferences } from '@/preferences'
 
 /*
@@ -52,6 +53,19 @@ function visit(route: Route) {
 }
 export const useVisits = () => useSyncExternalStore((f) => { readers.add(f); return () => { readers.delete(f) } }, visits, () => NONE)
 
+/* ---------- keyboard focus that comes back ---------- */
+let before: EventTarget | null = null, last: EventTarget | null = null
+if (typeof window !== 'undefined') addEventListener('focusin', (e) => { before = last; last = e.target }, true)
+/**
+ * True while the focus only returns to where it already was: a dialog that closes, or a window that comes back to the front.
+ * The visitor did not walk there, so the page must not either.
+ */
+export const isReturn = (target: EventTarget) => before === target || !!(before as Element | null)?.closest?.('dialog')
+
+let stop = () => {}
+/** Ends what is left of the glide of the wheel. */
+export const halt = () => stop()
+
 /* ---------- provider ---------- */
 const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab', 'f', 'g', 'F3'])
 
@@ -71,10 +85,21 @@ export function Motion({ children }: { children: ReactNode }) {
     const halt = () => { if (lenis.isScrolling === 'smooth') lenis.scrollTo(lenis.actualScroll, { immediate: true, force: true }) }
     const onKey = (e: KeyboardEvent) => { if (SCROLL_KEYS.has(e.key)) halt() }
     const onClick = (e: MouseEvent) => { if ((e.target as Element).closest?.('a[href*="#"]')) halt() }
+    stop = halt
     lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(raf)
     addEventListener('keydown', onKey, true); addEventListener('click', onClick, true); addEventListener('popstate', halt)
-    return () => { gsap.ticker.remove(raf); lenis.destroy(); removeEventListener('keydown', onKey, true); removeEventListener('click', onClick, true); removeEventListener('popstate', halt) }
+    return () => { stop = () => {}; gsap.ticker.remove(raf); lenis.destroy(); removeEventListener('keydown', onKey, true); removeEventListener('click', onClick, true); removeEventListener('popstate', halt) }
   }, [motion, mouse])
+
+  useEffect(() => {
+    const f = (e: MouseEvent) => {
+      const s = (e.target as Element).closest?.('summary')
+      if (!s || e.defaultPrevented || !(s.parentElement instanceof HTMLDetailsElement)) return
+      e.preventDefault(); halt(); fold(s, motion)
+    }
+    addEventListener('click', f)
+    return () => removeEventListener('click', f)
+  }, [motion])
 
   // fonts, pictures, the 3D mode, an open answer or another language change the height: measure again, once it is quiet
   useEffect(() => {

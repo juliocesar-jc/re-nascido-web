@@ -61,11 +61,6 @@ export function Questions({ topics }: { topics: Topic[] }) {
     if (open) setAddress(`#${id}`)
     else if (location.hash === `#${id}`) setAddress('')
   }
-  // the answer that closes above must not push the question away from the finger
-  const hold = (e: MouseEvent<HTMLElement>) => {
-    const el = e.currentTarget, top = el.getBoundingClientRect().top
-    requestAnimationFrame(() => scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' }))
-  }
 
   useGSAP(() => {
     if (!motion) return
@@ -163,7 +158,7 @@ export function Questions({ topics }: { topics: Topic[] }) {
                   <li key={q.id} hidden={!q.on}>
                     {/* one name for all: a room with one lantern has one open answer */}
                     <details id={q.id} name="question" onToggle={onToggle}>
-                      <summary onClick={hold}><h3>{q.question}</h3><i /></summary>
+                      <summary><h3>{q.question}</h3><i /></summary>
                       <div className={s.answer}>{q.answer}<Copy id={q.id} /></div>
                     </details>
                   </li>

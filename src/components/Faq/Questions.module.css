@@ -51,7 +51,7 @@
 .sheet h2 { position: relative; z-index: 1; padding-bottom: calc(16 * var(--u)); color: var(--ink); font: 400 clamp(25px, calc(30 * var(--u)), 44px)/1.12 var(--title); letter-spacing: -.02em; scroll-margin-top: calc(52px + 60 * var(--u)); outline: none; }
 
 /* ---------- a question ---------- */
-.sheet details { --out: calc(25 * var(--u)); position: relative; z-index: 1; color: var(--ink); scroll-margin-top: calc(52px + 30 * var(--u)); interpolate-size: allow-keywords; }
+.sheet details { --out: calc(25 * var(--u)); position: relative; z-index: 1; color: var(--ink); scroll-margin-top: calc(52px + 30 * var(--u)); }
 .sheet details::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(21 16 10 / .3); }
 .sheet summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: calc(56 * var(--u)); padding: calc(13 * var(--u)) 0; cursor: pointer; list-style: none; }
 .sheet summary::-webkit-details-marker { display: none; }
@@ -61,13 +61,15 @@
 .sheet summary i { position: relative; flex: none; width: 15px; height: 15px; }
 .sheet summary i::before, .sheet summary i::after { content: ''; position: absolute; inset: 6.7px 0 auto; height: 1.6px; background: currentColor; transition: rotate .45s var(--ease); }
 .sheet summary i::after { rotate: 90deg; }
-.sheet details[open] summary i::after { rotate: 0deg; }
+.sheet details[open]:not([data-closing]) summary i::after { rotate: 0deg; }
 
 /* the open answer comes out of the dark: over the thin dark, on the brightest piece of paper */
 .sheet details[open] { z-index: 3; }
 .sheet details[open]::before { height: auto; inset: 16px calc(4px - var(--out)) -10px; z-index: -1; background: rgb(20 10 0 / .5); filter: blur(14px); }
 .sheet details::after { content: ''; position: absolute; z-index: -1; inset: -4px calc(-1 * var(--out)) -8px; scale: 1 -1; background: url(/map/paper.webp) 55% 8% / auto max(1450px, 112%) #e0cfaa; background-blend-mode: screen; box-shadow: inset 0 0 calc(46 * var(--u)) rgb(120 78 20 / .2); mask: url(/map/paper.webp) 0 0 / 100% 100%; opacity: 0; }
 .sheet details[open]::after { opacity: 1; transition: opacity .35s linear; }
+.sheet details[data-closing]::after { opacity: 0; }
+.sheet details[data-closing]::before { opacity: 0; transition: opacity .35s linear; }
 .sheet li:has(> details[open]) + li > details::before { opacity: 0; }
 .answer { padding: 2px 0 calc(16 * var(--u)); }
 .answer > p { max-width: 62ch; font-size: max(17.5px, calc(18 * var(--u))); line-height: 1.52; }
@@ -81,10 +83,7 @@
 .copy button { min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .copy button:hover { text-decoration-thickness: 2px; }
 
-/* opening unrolls the paper; what closes because another one opened closes at once */
-.sheet details::details-content { block-size: 0; overflow: clip; overflow-clip-margin: 24px; }
-.sheet details[open]::details-content { block-size: auto; }
-.room:not([data-still]) details[open]::details-content { transition: block-size .5s var(--ease), content-visibility .5s allow-discrete; }
+/* opening unrolls the paper: src/fold.ts */
 
 .empty { position: relative; z-index: 3; padding: calc(40 * var(--u)) 0 40svh; }
 .empty p { color: var(--t89); font: 400 clamp(22px, calc(26 * var(--u)), 38px)/1.25 var(--title); letter-spacing: -.015em; max-width: 24em; }

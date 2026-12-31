@@ -57,7 +57,7 @@
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-left: 16px; border: solid #a3a3a3; border-width: 0 1.4px 1.4px 0; rotate: 45deg; transition: rotate .3s var(--ease); }
 .faq details[open] summary { color: #fff; }
-.faq details[open] summary::after { rotate: 225deg; }
+.faq details[open]:not([data-closing]) summary::after { rotate: 225deg; }
 .faq details p { padding: 14px calc(20 * var(--u)) 28px; max-width: 62ch; }
 .faq > div > a { margin-top: 30px; }
 
