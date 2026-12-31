@@ -179,6 +179,7 @@
     "next": "Next detail",
     "close": "Close detail",
     "choose": "Choose",
+    "invite": "Click an item",
     "leave": "Close",
     "of": "{n} of {total}",
     "caption": "RE:NASCIDO screens, with example names. Game images: Capcom.",
@@ -314,7 +315,7 @@
       "end": "Made by fans, free and open source. So the light doesn't go out again."
     },
     "notes": [
-      "the server went down in june",
+      "the server went down on june 29, 2025",
       "is anyone there?",
       "the light is back",
       "follow it to the gate",
@@ -330,7 +331,7 @@
     "value": "{n}% of the picture with RE:NASCIDO",
     "connecting": "Connecting to server",
     "dead": "No response",
-    "since": "Last response: June 2025",
+    "since": "Last response: June 29, 2025",
     "illustration": "Illustration",
     "alt": "A real match: a creature with a glowing body closes in on the player in a ruined corridor.",
     "caption": "The dark side is our own illustration, not a screen from the game. The lit side is a real match. Game images: Capcom."

@@ -179,6 +179,7 @@
     "next": "Detalle siguiente",
     "close": "Cerrar detalle",
     "choose": "Elegir",
+    "invite": "Haz clic en uno",
     "leave": "Cerrar",
     "of": "{n} de {total}",
     "caption": "Pantallas de RE:NASCIDO, con nombres de ejemplo. Imágenes del juego: Capcom.",
@@ -314,7 +315,7 @@
       "end": "Hecho por fans, gratis y con el código abierto. Para que la luz no se apague otra vez."
     },
     "notes": [
-      "el servidor cayó en junio",
+      "el servidor cayó el 29/06/2025",
       "¿hay alguien ahí?",
       "la luz volvió",
       "sigue hasta el portón",
@@ -330,7 +331,7 @@
     "value": "{n}% de la imagen con RE:NASCIDO",
     "connecting": "Conectando al servidor",
     "dead": "Sin respuesta",
-    "since": "Última respuesta: junio de 2025",
+    "since": "Última respuesta: 29/06/2025",
     "illustration": "Ilustración",
     "alt": "Partida real: una criatura con el cuerpo en brasas avanza hacia el jugador en un pasillo destruido.",
     "caption": "El lado oscuro es una ilustración nuestra, no una pantalla del juego. El lado encendido es una partida real. Imágenes del juego: Capcom."

@@ -7,6 +7,7 @@ import gsap from 'gsap'
 import { usePreferences } from '@/preferences'
 import { SHOTS, SPOTS, type Spot } from '@/scene/terminal-spots'
 import { useDrag } from '@/drag'
+import { isReturn, useMotion } from '@/motion'
 import { StageTrack, useStages } from './Stages'
 import s from './Explore.module.css'
 
@@ -25,8 +26,8 @@ function crop({ area: [x, y, w, h] }: Spot) {
  * and takes the camera to that part of the screen (src/scene/terminal.ts reads the numbers written here).
  */
 export function Explore({ from, into }: { from?: 'focus'; into?: boolean }) {
-  const t = useTranslations('explore'), locale = useLocale(), { mode, data } = useStages(), { motion } = usePreferences()
-  const [open, setOpen] = useState(-1), [ready, setReady] = useState(false), [narrow, setNarrow] = useState(false)
+  const t = useTranslations('explore'), locale = useLocale(), { mode, data } = useStages(), { motion } = usePreferences(), calm = !useMotion()
+  const [open, setOpen] = useState(-1), [ready, setReady] = useState(false), [narrow, setNarrow] = useState(false), [alone, setAlone] = useState(true)
   const list = useRef<HTMLUListElement>(null), track = useRef<HTMLElement | null>(null), bySwipe = useRef(false), aim = useRef(-1), light = mode === 'light'
   useDrag(list, narrow && !light)
   const items = SPOTS.map((x) => { const [name, text, alt] = t.raw(`items.${x.id}`) as string[]; return { ...x, name, text, alt } })
@@ -56,9 +57,13 @@ export function Explore({ from, into }: { from?: 'focus'; into?: boolean }) {
     return () => { g.kill() }
   }, [shown, light, motion, data])
 
+  const near = useRef(false)
   const onProgress = useCallback((p: number, el: HTMLElement) => {
     track.current = el
     setReady(p >= READY)
+    // whoever arrives finds the first part already on the screen
+    if (p >= READY && !near.current) setOpen((o) => Math.max(0, o))
+    near.current = p >= READY
     if (p < READY - .04) setOpen(-1)
   }, [])
 
@@ -68,7 +73,14 @@ export function Explore({ from, into }: { from?: 'focus'; into?: boolean }) {
     if (!el || light || ready) return
     scrollTo({ top: scrollY + el.getBoundingClientRect().top + (el.offsetHeight - innerHeight) * (READY + .12), behavior: 'instant' })
   }
-  const slide = (i: number) => { const l = list.current, c = l?.children[i] as HTMLElement | undefined; if (l && c && narrow) { aim.current = i; l.scrollTo({ left: c.offsetLeft - (l.clientWidth - c.offsetWidth) / 2, behavior: motion ? 'smooth' : 'instant' }) } }
+  const slide = useCallback((i: number) => { const l = list.current, c = l?.children[i] as HTMLElement | undefined; if (l && c && narrow) { aim.current = i; l.scrollTo({ left: c.offsetLeft - (l.clientWidth - c.offsetWidth) / 2, behavior: motion ? 'smooth' : 'instant' }) } }, [narrow, motion])
+  const touch = () => setAlone(false)
+  // until somebody touches it, it shows one part after another, once, so that nobody takes the list for a drawing
+  useEffect(() => {
+    if (!alone || !ready || light || !motion || calm || shown < 0) return
+    const id = setTimeout(() => { if (shown < SPOTS.length - 1) { setOpen(shown + 1); slide(shown + 1) } else setAlone(false) }, 6500)
+    return () => clearTimeout(id)
+  }, [alone, ready, light, motion, calm, shown, slide])
   const choose = (i: number) => { setOpen(i); if (i >= 0) slide(i) }
   const move = (d: number) => { const n = (shown + d + items.length) % items.length; choose(shown < 0 ? (d > 0 ? 0 : items.length - 1) : n); return n }
 
@@ -103,20 +115,20 @@ export function Explore({ from, into }: { from?: 'focus'; into?: boolean }) {
         <h2 className="h2" id="explore-title">{t('title')}</h2>
         <p>{t('lead')}</p>
       </div>
-      <div className={s.viewer} role="group" aria-label={t('label')} data-open={shown >= 0 || undefined} onKeyDown={onKey} onFocus={arrive}>
+      <div className={s.viewer} role="group" aria-label={t('label')} data-open={shown >= 0 || undefined} onKeyDown={onKey} onFocus={(e) => { if (!isReturn(e.target)) arrive() }} onPointerDownCapture={touch} onWheelCapture={(e) => { if (e.deltaX) touch() }} onKeyDownCapture={touch}>
         {/* above the list: a row that opens pushes down what is under it, and these buttons must stay under the pointer */}
         {!light && (
           <div className={s.nav}>
             <button type="button" onClick={() => move(-1)} aria-label={t('previous')}><svg viewBox="0 0 16 16" width="16" aria-hidden="true"><path d="M3 10.5 8 5.5l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></button>
             <button type="button" onClick={() => move(1)} aria-label={t('next')}><svg viewBox="0 0 16 16" width="16" aria-hidden="true"><path d="m3 5.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></button>
-            <span className={s.count} aria-live="polite">{shown >= 0 ? <><span className="visually-hidden">{items[shown].name}, </span>{t('of', { n: shown + 1, total: items.length })}</> : null}</span>
-            <span className={s.hint} aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd>{t('choose')}</span>
+            <span className={s.count} aria-live={alone ? 'off' : 'polite'}>{shown >= 0 ? <><span className="visually-hidden">{items[shown].name}, </span>{t('of', { n: shown + 1, total: items.length })}</> : null}</span>
+            {alone ? <span className={s.invite}>{t('invite')}</span> : <span className={s.hint} aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd>{t('choose')}</span>}
             <button type="button" className={s.close} onClick={close} disabled={shown < 0} aria-label={t('close')}><kbd>Esc</kbd>{t('leave')}</button>
           </div>
         )}
         <ul ref={list} className={s.list} onScroll={onSlide} onPointerDown={() => { aim.current = -1 }} onWheel={() => { aim.current = -1 }}>
           {items.map((x, i) => (
-            <li key={x.id} data-on={i === shown || undefined}>
+            <li key={x.id} data-on={i === shown || undefined} data-next={(!light && alone && i === shown + 1 && shown >= 0) || undefined}>
               <h3>
                 {light ? x.name : (
                   <button type="button" className="row" id={`explore-${x.id}`} data-on={i === shown || undefined} aria-expanded={i === shown} aria-controls={`explore-text-${x.id}`} onClick={() => choose(i === shown && !narrow ? -1 : i)}>

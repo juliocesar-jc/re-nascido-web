@@ -21,7 +21,7 @@ const LIGHTER = ['bots', 'f8']
 
 /**
  * Wide panels side by side. The strip scrolls by itself, by drag, touch, buttons and arrows. The first one in sight plays its clip
- * and fills its mark below. It waits while somebody is over it, focused on it, has pressed pause, or it is out of the window.
+ * and fills its mark below. It waits while the keyboard is on it, somebody has pressed pause, or it is out of the window.
  */
 export function Highlights({ id = 'highlights' }: { id?: string }) {
   const short = useShort(), t = useTranslations('highlights'), motion = useMotion()
@@ -99,13 +99,12 @@ export function Highlights({ id = 'highlights' }: { id?: string }) {
     go(nearest(l, l.scrollLeft - d.v * 240))
   }
 
-  const hold = { onPointerEnter: (e: PointerEvent) => { if (e.pointerType === 'mouse') setHeld(true) }, onPointerLeave: () => setHeld(false) }
   return (
     <section className={s.section} aria-labelledby={id}>
       <h2 className={s.title} id={id}>{t('title')}</h2>
       <div className={s.carousel} role="group" aria-roledescription="carousel" aria-label={t('region')} onKeyDown={onKey}
         onFocus={(e) => { if ((e.target as Element).matches(':focus-visible')) setHeld(true) }} onBlur={() => setHeld(false)}>
-        <ul ref={strip} className={s.strip} tabIndex={0} aria-label={t('region')} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} {...hold}>
+        <ul ref={strip} className={s.strip} tabIndex={0} aria-label={t('region')} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           {CLIPS.map(([k], i) => {
             const [name, text, alt] = t.raw(`items.${k}`) as string[], clip = `/clips/${k}${SPOKEN.includes(k) ? `-${short}` : ''}`
             return (
