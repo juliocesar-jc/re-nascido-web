@@ -38,7 +38,8 @@ npm run build
 O teste percorre o site como um visitante: abre cada link e aperta cada botão nos três idiomas, no computador e no celular. Deixe o `npm run dev` aberto em outro terminal e rode:
 
 ```bash
-npx playwright install chromium-headless-shell
+npx playwright install chromium firefox
+npm run e2e
 npm run check
 ```
 
@@ -51,9 +52,13 @@ npm run check
 | `src/scene` | O 3D no navegador: câmera, luz, chuva, fogo e lanternas |
 | `scene` | Os modelos do cenário e o cálculo da luz, em Python |
 | `messages` | Os textos, um arquivo por página e por idioma |
-| `src/project.ts` | Versão, tamanho e endereço do download |
+| `src/release.ts` | Lê no GitHub a versão publicada: número, tamanho, SHA-256 e endereço do download |
+| `src/project.ts` | Endereços do projeto e a versão de reserva, usada se o GitHub não responder na hora de gerar o site |
+| `e2e/` | Testes que usam o site como uma pessoa usaria |
 
-Quando sai uma versão nova do launcher, basta mudar `src/project.ts` e a página de novidades.
+Quando sai uma versão nova do launcher, o botão e os dados do download mudam sozinhos em até 20 minutos. A página de novidades mostra o número e o link; as notas dela são escritas à mão.
+
+Com a variável `CONTACT_EMAIL`, o aviso legal mostra um contato privado. Sem ela, não mostra nada.
 
 Ao trocar uma imagem das páginas, dê a ela um nome novo: as versões reduzidas ficam guardadas por até um mês.
 
