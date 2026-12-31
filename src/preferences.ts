@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from 'react'
 
 /** Choices of the site panel. They live in this device only, for the current tab. */
-export interface Preferences { sound: boolean; motion: boolean; quality: 'auto' | 'light' | 'full' }
+export interface Preferences { motion: boolean; quality: 'auto' | 'light' | 'full' }
 
-const DEFAULTS: Preferences = { sound: false, motion: true, quality: 'auto' }
+const DEFAULTS: Preferences = { motion: true, quality: 'auto' }
 const KEY = 're-nascido'
 let current = DEFAULTS
 let loaded = false
@@ -16,7 +16,6 @@ function read() {
   loaded = true
   try {
     const v = JSON.parse(sessionStorage.getItem(KEY) ?? '{}')
-    // sound never starts by itself: browsers block it, and nobody wants it
     current = { ...DEFAULTS, motion: v.motion !== false, quality: v.quality === 'light' || v.quality === 'full' ? v.quality : 'auto' }
   } catch { /* private mode: keep the defaults */ }
   return current

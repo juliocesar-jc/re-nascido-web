@@ -223,7 +223,7 @@
     },
     "hidden": "If nothing shows up, the game may be in exclusive fullscreen. In its video options, use borderless window mode. The key can be changed in <b>Options > System</b>.",
     "try": "Open this site's panel",
-    "tryNote": "This site has an F8 panel too, with sound, motion and language.",
+    "tryNote": "This site has an F8 panel too, with motion, quality and language.",
     "keys": "Keyboard, mouse and controller",
     "action": "Action",
     "keyboard": "Keyboard and mouse",

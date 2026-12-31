@@ -31,11 +31,9 @@
   "panel": {
     "title": "Panel del sitio",
     "closes": "Esc cierra",
-    "sound": "Sonido ambiente",
     "motion": "Movimiento",
     "quality": "Calidad del 3D",
     "on": "activado",
-    "off": "desactivado",
     "paused": "pausado",
     "auto": "automática",
     "light": "ligera",

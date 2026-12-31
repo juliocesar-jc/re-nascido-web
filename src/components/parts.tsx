@@ -6,10 +6,11 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { useLocale, useTranslations } from 'next-intl'
 import { getPathname, Link, usePathname } from '@/i18n/navigation'
 import { routing, type Route } from '@/i18n/routing'
+import { halt } from '@/motion'
 import { setPreferences, usePreferences } from '@/preferences'
-import { TRAILER, VERSION } from '@/project'
-import { startSound, stopSound } from '@/sound'
+import { TRAILER } from '@/project'
 import { Ecg } from './Ecg'
+import { useRelease } from './Release'
 import s from './parts.module.css'
 
 const openPanel = () => dispatchEvent(new Event('panel'))
@@ -93,12 +94,11 @@ export function Panel() {
   const t = useTranslations('panel'), tn = useTranslations('nav')
   const dlg = useRef<HTMLDialogElement>(null), p = usePreferences(), locale = useLocale(), route = usePathname(), go = useGo()
   useEffect(() => {
-    const toggle = () => { const d = dlg.current; if (d?.open) d.close(); else d?.showModal() }
+    const toggle = () => { const d = dlg.current; if (d?.open) return d.close(); halt(); d?.showModal() }
     const onKey = (e: globalThis.KeyboardEvent) => { if (e.key === 'F8' && !e.repeat) { e.preventDefault(); toggle() } }
     addEventListener('panel', toggle); addEventListener('keydown', onKey)
     return () => { removeEventListener('panel', toggle); removeEventListener('keydown', onKey) }
   }, [])
-  useEffect(() => { if (p.sound) startSound(); else stopSound(); return stopSound }, [p.sound])
   const onArrow = (e: KeyboardEvent) => {
     const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
     if (!d) return
@@ -114,7 +114,6 @@ export function Panel() {
       <div>
         <p className={s.top}><Image src="/logo.webp" alt="RE:NASCIDO" width={1200} height={321} sizes="190px" /><span>{t('closes')}</span></p>
         <h2>{t('title')}</h2>
-        <button type="button" onClick={() => setPreferences({ sound: !p.sound })}>{t('sound')}<b>{t(p.sound ? 'on' : 'off')}</b></button>
         <button type="button" onClick={() => setPreferences({ motion: !p.motion })}>{t('motion')}<b>{t(p.motion ? 'on' : 'paused')}</b></button>
         <button type="button" onClick={() => setPreferences({ quality: q[p.quality] })}>{t('quality')}<b>{t(p.quality)}</b></button>
         <button type="button" onClick={() => { dlg.current?.close(); go.replace(getPathname({ locale: next, href: route }) + location.hash, { scroll: false }) }}>{tn('language')}<b>{locale.slice(0, 2).toUpperCase()}</b></button>
@@ -172,6 +171,6 @@ export function Trailer() {
 
 /** The one red button of the page: from the title it leads to the steps, at the gate it is the file itself. */
 export function Download({ final }: { final?: boolean }) {
-  const t = useTranslations()
-  return final ? <a className="red" href={VERSION.file}>{t('download.button')}</a> : <Link className="red" href="/download">{t('title.button')}</Link>
+  const t = useTranslations(), { file } = useRelease()
+  return final ? <a className="red" href={file}>{t('download.button')}</a> : <Link className="red" href="/download">{t('title.button')}</Link>
 }

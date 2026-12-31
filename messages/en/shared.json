@@ -31,11 +31,9 @@
   "panel": {
     "title": "Site panel",
     "closes": "Esc closes",
-    "sound": "Ambient sound",
     "motion": "Motion",
     "quality": "3D quality",
     "on": "on",
-    "off": "off",
     "paused": "paused",
     "auto": "automatic",
     "light": "light",

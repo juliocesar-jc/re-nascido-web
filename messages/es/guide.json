@@ -223,7 +223,7 @@
     },
     "hidden": "Si no aparece nada, puede que el juego esté en pantalla completa exclusiva. Usa ventana sin bordes en las opciones de video. La tecla se cambia en <b>Opciones > Sistema</b>.",
     "try": "Abrir el panel de este sitio",
-    "tryNote": "Este sitio también tiene un panel en F8, con sonido, movimiento e idioma.",
+    "tryNote": "Este sitio también tiene un panel en F8, con movimiento, calidad e idioma.",
     "keys": "Teclado, ratón y mando",
     "action": "Acción",
     "keyboard": "Teclado y ratón",

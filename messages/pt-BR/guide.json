@@ -223,7 +223,7 @@
     },
     "hidden": "Se nada aparecer, o jogo pode estar em tela cheia exclusiva. Use janela sem bordas nas opções de vídeo do jogo. A tecla muda em <b>Opções > Sistema</b>.",
     "try": "Abrir o painel deste site",
-    "tryNote": "O site também tem um painel no F8, com som, movimento e idioma.",
+    "tryNote": "O site também tem um painel no F8, com movimento, qualidade e idioma.",
     "keys": "Teclado, mouse e controle",
     "action": "Ação",
     "keyboard": "Teclado e mouse",
