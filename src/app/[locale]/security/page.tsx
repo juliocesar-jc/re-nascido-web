@@ -9,17 +9,18 @@ import { Check } from '@/components/Security/Check'
 import { Paths } from '@/components/Security/Paths'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
-import { ISSUES, REPO, VERSION } from '@/project'
+import { DESCRIBED, ISSUES, REPO } from '@/project'
+import { getRelease } from '@/release'
 import { pageMeta } from '@/seo'
 import s from './page.module.css'
 
-/** Parts of the code that this page talks about, in the tag of the published version. */
+/** Parts of the code that this page talks about, in the tag of the version that its texts describe. */
 const CODE = [
   ['keeper', 'tree', 'src/internal/keeper'], ['tracker', 'tree', 'src/internal/tracker'], ['firewall', 'blob', 'src/internal/panel/elevate_windows.go'],
   ['door', 'tree', 'src/internal/door'], ['update', 'tree', 'src/internal/update'], ['setup', 'tree', 'src/internal/setup'],
   ['privacy', 'blob', 'src/internal/httpapi/privacy.go'], ['build', 'blob', 'build.ps1'],
 ] as const
-const at = (kind: 'tree' | 'blob', path = '') => `${REPO}/${kind}/v${VERSION.number}${path && `/${path}`}`
+const at = (kind: 'tree' | 'blob', path = '') => `${REPO}/${kind}/v${DESCRIBED}${path && `/${path}`}`
 /** A path breaks between folders, never in the middle of a name. */
 const code = { c: (x: ReactNode) => <code>{String(x).split(/(?<=.[\\.])(?=\w{4})/).map((part) => <span key={part}>{part}</span>)}</code> }
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/security
 export default async function Security({ params }: PageProps<'/[locale]/security'>) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const t = await getTranslations({ locale, namespace: 'page-safety' }), version = VERSION.number
+  const t = await getTranslations({ locale, namespace: 'page-safety' }), release = await getRelease()
   const head = t.raw('changes.head') as string[], groups = t.raw('changes.groups') as { name: string; note?: string; rows: string[][] }[]
   const list = (key: string) => t.raw(key) as string[], pairs = (key: string) => t.raw(key) as [string, string][]
 
@@ -89,14 +90,14 @@ export default async function Security({ params }: PageProps<'/[locale]/security
 
       <Block id="check" title={t('check.title')} intro={<p>{t('check.intro')}</p>}>
         <Check />
-        <p className={s.after}><a className="link" href={VERSION.page}>{t('check.release', { version })}</a></p>
+        <p className={s.after}><a className="link" href={release.page}>{t('check.release', { version: release.number })}</a></p>
       </Block>
 
-      <Block id="code" title={t('code.title')} intro={<><p>{t('code.intro', { version })}</p><p>{t('code.licenseText')}</p></>}>
+      <Block id="code" title={t('code.title')} intro={<><p>{t('code.intro', { version: DESCRIBED })}</p><p>{t('code.licenseText')}</p></>}>
         <ul className={s.code}>
           {CODE.map(([key, kind, path]) => <li key={key}><a href={at(kind, path)}><span>{t(`code.items.${key}`)}</span><code>{path}</code></a></li>)}
         </ul>
-        <p className={s.after}><a className="link" href={at('tree')}>{t('code.all', { version })}</a><a className="link" href={at('blob', 'LICENSE')}>{t('code.license')}</a></p>
+        <p className={s.after}><a className="link" href={at('tree')}>{t('code.all', { version: DESCRIBED })}</a><a className="link" href={at('blob', 'LICENSE')}>{t('code.license')}</a></p>
       </Block>
 
       <Block id="test" title={t('test.title')} intro={<p>{t('test.text')}</p>}>

@@ -66,19 +66,32 @@ function Group({ kind, n, children }: { kind: Kind; n: number; children: ReactNo
   )
 }
 
+function Heading({ number, date, text }: { number: string; date: string; text: string[] }) {
+  const t = useTranslations('page-news'), format = useFormatter()
+  return (
+    <header>
+      <h2 id={number}><a href={`#${number}`}><span className="visually-hidden">{t('version')} </span>{number}</a></h2>
+      <div>
+        <p className={s.date}><time dateTime={date}>{format.dateTime(new Date(date), { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
+        {text.map((x) => <p key={x}>{x}</p>)}
+        <a className="link" href={`${REPO}/releases/tag/v${number}`}>{t('release', { number })}</a>
+      </div>
+    </header>
+  )
+}
+
+/** A version that is out but has no notes in this site yet. */
+export function VersionLink({ number, date }: { number: string; date: string }) {
+  const t = useTranslations('page-news')
+  return <section className={s.version} aria-labelledby={number}><Heading number={number} date={date} text={[t('elsewhere')]} /></section>
+}
+
 /** Everything about one version: its number, which is also its address, and its notes. */
 export function VersionNotes({ version: { number, key, date, ...notes } }: { version: Version }) {
-  const t = useTranslations('page-news'), format = useFormatter(), fixes = t.raw(`${key}.fixed`) as Fixes
+  const t = useTranslations('page-news'), fixes = t.raw(`${key}.fixed`) as Fixes
   return (
     <section className={s.version} aria-labelledby={number}>
-      <header>
-        <h2 id={number}><a href={`#${number}`}><span className="visually-hidden">{t('version')} </span>{number}</a></h2>
-        <div>
-          <p className={s.date}><time dateTime={date}>{format.dateTime(new Date(date), { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
-          {(t.raw(`${key}.text`) as string[]).map((x) => <p key={x}>{x}</p>)}
-          <a className="link" href={`${REPO}/releases/tag/v${number}`}>{t('release', { number })}</a>
-        </div>
-      </header>
+      <Heading number={number} date={date} text={t.raw(`${key}.text`) as string[]} />
       {(['new', 'changed'] as const).map((kind) => notes[kind].length > 0 && (
         <Group key={kind} kind={kind} n={notes[kind].length}>
           <div className={s.sheets}>

@@ -1,5 +1,5 @@
 import { hasLocale, useFormatter, useLocale, useTranslations } from 'next-intl'
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, use, type ReactNode } from 'react'
 import { PasswordBox, Warning } from '@/components/Download/Drawings'
 import { Path, type Step, type View } from '@/components/Download/Path'
 import { Proof } from '@/components/Download/Proof'
@@ -9,7 +9,8 @@ import { Capture, Download, PanelButton } from '@/components/parts'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { Reveal } from '@/motion'
-import { ISSUES, VERSION } from '@/project'
+import { ISSUES } from '@/project'
+import { getRelease } from '@/release'
 import { pageMeta } from '@/seo'
 import s from './page.module.css'
 
@@ -46,14 +47,14 @@ export default function Guide() {
       : { drawing: view }
     return { id, title: t.rich(`${k}.title`, tags), text: t.rich(`${k}.text`, tags), view: beside }
   }
-  const caption = t('play.caption'), drawing = t('play.drawing'), mb = VERSION.megabytes
+  const caption = t('play.caption'), drawing = t('play.drawing'), release = use(getRelease()), mb = release.megabytes
   const line = (name: string, value: ReactNode, note?: string) => <div><dt>{t(`file.${name}`)}</dt><dd>{value}{note && <small>{note}</small>}</dd></div>
 
   return (
     <Page title={t('title')} lead={<p>{t('lead')}</p>} words="guide" still="still-page-guide" mood="alert" aside={
       <div className={s.get}>
         <Download final />
-        <p>{t('facts', { version: VERSION.number, size: f.number(mb) })}</p>
+        <p>{t('facts', { version: release.number, size: f.number(mb) })}</p>
         <a className="link" href="#play">{t('already')}</a>
       </div>
     }>
@@ -63,9 +64,9 @@ export default function Guide() {
             <h3 className="group-title">{t('file.about')}</h3>
             <dl>
               {line('name', 'RE-NASCIDO.exe')}
-              {line('version', VERSION.number)}
+              {line('version', release.number)}
               {line('size', t('file.sizeValue', { size: f.number(mb) }), t('file.sizeWindows', { size: f.number(mb * 1e6 / 2 ** 20, { maximumFractionDigits: 1 }) }))}
-              {line('date', <time dateTime={VERSION.date}>{f.dateTime(new Date(VERSION.date), { dateStyle: 'long', timeZone: 'UTC' })}</time>)}
+              {line('date', <time dateTime={release.date}>{f.dateTime(new Date(release.date), { dateStyle: 'long', timeZone: 'UTC' })}</time>)}
             </dl>
             <h3 className="group-title">{t('file.need')}</h3>
             <dl>
@@ -73,9 +74,9 @@ export default function Guide() {
               {line('game', t('file.gameValue'))}
               {line('network', t('file.networkValue'))}
             </dl>
-            <p><a className="link" href={VERSION.page}>{t('file.release')}</a></p>
+            <p><a className="link" href={release.page}>{t('file.release')}</a></p>
           </div>
-          <Proof sha={VERSION.sha256} command={'Get-FileHash .\\RE-NASCIDO.exe'} />
+          <Proof sha={release.sha256} command={'Get-FileHash .\\RE-NASCIDO.exe'} />
         </div>
       </Block>
 

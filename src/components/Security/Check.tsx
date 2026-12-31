@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { VERSION } from '@/project'
+import { useRelease } from '../Release'
 import s from './Check.module.css'
 
 /** Far above the published file: nobody needs to wait for the sum of a film picked by mistake. */
@@ -29,7 +29,7 @@ function Copy({ text, label }: { text: string; label: string }) {
 
 /** The published sum, and two ways to compare it with a file: in this browser, or with a command of Windows. */
 export function Check() {
-  const t = useTranslations('page-safety.check'), version = VERSION.number, [got, setGot] = useState<Result | null>(null), turn = useRef(0)
+  const t = useTranslations('page-safety.check'), { number: version, sha256 } = useRelease(), [got, setGot] = useState<Result | null>(null), turn = useRef(0)
   const read = async (file?: File) => {
     if (!file) return
     const mine = ++turn.current, { name } = file
@@ -38,18 +38,18 @@ export function Check() {
     let next: Result
     try {
       const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()))].map((b) => b.toString(16).padStart(2, '0')).join('')
-      next = { is: sum === VERSION.sha256 ? 'same' : 'different', name, sum }
+      next = { is: sum === sha256 ? 'same' : 'different', name, sum }
     } catch { next = { is: 'fail' } }
     // the answer about an older choice does not cover the one of the last file
     if (mine === turn.current) setGot(next)
   }
-  const sum = got && 'sum' in got ? got.sum : undefined, groups = VERSION.sha256.match(/.{8}/g)!
+  const sum = got && 'sum' in got ? got.sum : undefined, groups = sha256.match(/.{8}/g)!
   return (
     <div className={s.check}>
       <div className={s.published}>
         <h3>{t('hash', { version })}</h3>
         <p className={s.sum}><code data-is={got?.is}>{groups.map((g, i) => <span key={i} data-equal={(sum && sum.slice(i * 8, i * 8 + 8) === g) || undefined}>{g}</span>)}</code></p>
-        <Copy text={VERSION.sha256} label={t('copyHash')} />
+        <Copy text={sha256} label={t('copyHash')} />
       </div>
       <div className={s.here}>
         <h3>{t('here')}</h3>

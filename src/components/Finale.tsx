@@ -1,10 +1,12 @@
 'use client'
 
-import { useRef, type CSSProperties } from 'react'
+import { useRef, type CSSProperties, type FocusEvent } from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import { REPO, VERSION } from '@/project'
+import { isReturn } from '@/motion'
+import { REPO } from '@/project'
 import { Download } from './parts'
+import { useRelease } from './Release'
 import { StageTrack, useStages } from './Stages'
 import s from './Finale.module.css'
 
@@ -14,10 +16,11 @@ const i = (n: number) => ({ '--i': n }) as CSSProperties
 
 /** End of the page: the blue gate opens, and beside it is everything needed to download. */
 export function Finale({ from }: { from?: 'dark' }) {
-  const t = useTranslations(), f = useFormatter(), box = useRef<HTMLDivElement>(null), { mode } = useStages()
+  const t = useTranslations(), f = useFormatter(), version = useRelease(), box = useRef<HTMLDivElement>(null), { mode } = useStages()
   // someone who gets here with the keyboard is taken to where the doors are open
-  const onFocus = () => {
+  const onFocus = (e: FocusEvent) => {
     const b = box.current!
+    if (isReturn(e.target)) return
     if (mode === '3d' && b.querySelector('section')!.dataset.part === '0') b.scrollIntoView({ block: 'end', behavior: 'instant' })
   }
   return (
@@ -30,8 +33,8 @@ export function Finale({ from }: { from?: 'dark' }) {
           <p className={s.lead} style={i(1)}>{t('download.text')}</p>
           <div className={s.button} style={i(2)}><Download final /></div>
           <p className={s.file} style={i(3)}>
-            <span>RE-NASCIDO.exe</span><span>{t('download.version', { number: VERSION.number })}</span>
-            <span>{f.number(VERSION.megabytes)} MB</span>
+            <span>RE-NASCIDO.exe</span><span>{t('download.version', { number: version.number })}</span>
+            <span>{f.number(version.megabytes)} MB</span>
           </p>
           <div className={s.needs} style={i(4)}>
             <p>{t('download.needs')}</p>

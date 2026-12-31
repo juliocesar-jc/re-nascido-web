@@ -16,6 +16,7 @@
   },
   "version": "Versão",
   "release": "Ver a {number} no GitHub",
+  "elsewhere": "As notas desta versão estão no GitHub.",
   "before": "O que acontecia",
   "now": "Como ficou",
   "v1-0-0": {

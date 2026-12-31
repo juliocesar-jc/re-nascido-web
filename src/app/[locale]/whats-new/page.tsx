@@ -6,10 +6,11 @@ import { Block, Page } from '@/components/Page'
 import { Download } from '@/components/parts'
 import { Screen } from '@/components/Screen'
 import { Board } from '@/components/WhatsNew/Board'
-import { countFixes, VersionNotes, type Fixes } from '@/components/WhatsNew/Notes'
+import { countFixes, VersionLink, VersionNotes, type Fixes } from '@/components/WhatsNew/Notes'
 import { VERSIONS } from '@/components/WhatsNew/versions'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
+import { getReleases, newer } from '@/release'
 import { pageMeta } from '@/seo'
 import s from './page.module.css'
 
@@ -22,12 +23,14 @@ export default async function WhatsNew({ params }: PageProps<'/[locale]/whats-ne
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const t = await getTranslations({ locale, namespace: 'page-news' })
+  // what came out after the last version written here still shows up, with the way to its notes
+  const after = (await getReleases()).filter((x) => newer(x.number, VERSIONS[0].number))
   const sum = (f: (v: (typeof VERSIONS)[number]) => number) => VERSIONS.reduce((n, v) => n + f(v), 0)
   const counts = { new: sum((v) => v.new.length), changed: sum((v) => v.changed.length), fixed: sum((v) => countFixes(t.raw(`${v.key}.fixed`) as Fixes)) }
 
   return (
     <Page title={t('title')} lead={<p>{t('lead')}</p>} words="news" still="still-page-news" mood="board" aside={<a className={`link ${s.tap}`} href="#updates">{t('jump')}</a>}>
-      <Board counts={counts}>{VERSIONS.map((v) => <VersionNotes key={v.number} version={v} />)}</Board>
+      <Board counts={counts}>{after.map((x) => <VersionLink key={x.number} number={x.number} date={x.date} />)}{VERSIONS.map((v) => <VersionNotes key={v.number} version={v} />)}</Board>
 
       <Block id="updates" title={t('updates.title')} intro={<p>{t('updates.intro')}</p>}>
         <div className={s.updates}>

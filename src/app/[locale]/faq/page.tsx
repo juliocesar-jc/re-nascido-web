@@ -8,7 +8,7 @@ import { Block, Page } from '@/components/Page'
 import { Screen } from '@/components/Screen'
 import { Link } from '@/i18n/navigation'
 import { routing, type Route } from '@/i18n/routing'
-import { ISSUES, REPO, SITE, VERSION } from '@/project'
+import { ISSUES, REPO, SITE } from '@/project'
 import { address, pageMeta } from '@/seo'
 import s from './page.module.css'
 
@@ -28,7 +28,7 @@ const SCREENS: Record<string, string> = { 'steam-or-folder': 'options-game', alo
 
 /* tags of the texts that are links */
 const INSIDE = { features: '/features', download: '/download', news: '/whats-new', security: '/security', legal: '/legal' } satisfies Record<string, Route>
-const OUTSIDE = { repo: REPO, issues: ISSUES, release: VERSION.page, radmin: 'https://www.radmin-vpn.com' }
+const OUTSIDE = { repo: REPO, issues: ISSUES, release: `${REPO}/releases/latest`, radmin: 'https://www.radmin-vpn.com' }
 type Tags<T> = Record<string, (words: T) => T>
 const TAGS = [...Object.keys(INSIDE), ...Object.keys(OUTSIDE), 'b']
 const plain: Tags<string> = Object.fromEntries(TAGS.map((k) => [k, (c: string) => c]))

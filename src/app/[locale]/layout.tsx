@@ -10,6 +10,8 @@ import { common } from '@/i18n/common'
 import { getPathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { OPEN, SITE } from '@/project'
+import { ReleaseProvider } from '@/components/Release'
+import { getRelease } from '@/release'
 import { TERRITORY } from '@/seo'
 import '../globals.css'
 
@@ -52,8 +54,10 @@ export default async function Layout({ children, params }: LayoutProps<'/[locale
     <html lang={locale} className={`${cutive.variable} ${saira.variable} ${hind.variable}`}>
       <body>
         <NextIntlClientProvider messages={common(await getMessages())}>
-          <Motion>{children}</Motion>
-          <Panel />
+          <ReleaseProvider release={await getRelease()}>
+            <Motion>{children}</Motion>
+            <Panel />
+          </ReleaseProvider>
         </NextIntlClientProvider>
         {/* counts visits without cookies; the script only exists on Vercel */}
         {process.env.VERCEL && <Analytics />}
